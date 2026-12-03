@@ -1,0 +1,74 @@
+[
+  {
+    "address": "Du3Ysj1wKbxPKkuPPnvzQLQh8oMSVifs3jGZjJWXFmHN",
+    "label": "Marinade Treasury Reserve (SOL PDA)",
+    "category": "Liquid Staking DAO",
+    "notes": "Verified from Marinade Finance official contract addresses documentation (docs.marinade.finance)."
+  },
+  {
+    "address": "B1aLzaNMeFVAyQ6f3XbbUyKcH2YPHu2fqiEagmiF23VR",
+    "label": "Marinade Treasury mSOL Account",
+    "category": "Liquid Staking DAO",
+    "notes": "Verified from Marinade Finance official contract addresses documentation (docs.marinade.finance)."
+  },
+  {
+    "address": "FsrqQfLGdFVtySSSsyZJUzVBA9bvGZSKyhp7nsJCqgJe",
+    "label": "Marinade DAO Governance Authority",
+    "category": "Liquid Staking DAO",
+    "notes": "Verified from Marinade Finance MNDE Governance documentation (docs.marinade.finance/governance)."
+  },
+  {
+    "address": "B3q4P4XSmycvoHLaiEjchsGDafFPhKokvHvNRuW29N1y",
+    "label": "Jupiter JupUSD Custodian Reserves",
+    "category": "DEX & Stablecoin Protocol",
+    "notes": "Verified from Jupiter Developer Platform JupUSD documentation (developers.jup.ag/docs/jupusd)."
+  },
+  {
+    "address": "CkzLnD9r4d4ZZofsgNVo2VNunxDmte5YJ4vfAgMfBZNA",
+    "label": "Jupiter JupUSD Program Reserves",
+    "category": "DEX & Stablecoin Protocol",
+    "notes": "Verified from Jupiter Developer Platform JupUSD documentation (developers.jup.ag/docs/jupusd)."
+  },
+  {
+    "address": "31wgH9Czzd3qgquTGxVxtxJuzBd8Fm4xEo8rPX7CNfhM",
+    "label": "Jupiter JupUSD Multisig Authority",
+    "category": "DEX & Stablecoin Protocol",
+    "notes": "Verified from Jupiter Developer Platform JupUSD documentation (developers.jup.ag/docs/jupusd)."
+  },
+  {
+    "address": "45T6edhmWjPCvuFP3DgviupKswYxwJ52v3fmUgE7q6E9",
+    "label": "Jito Restaking Vault Admin",
+    "category": "MEV & Restaking DAO",
+    "notes": "Verified from Jito Restaking vault details (jito.network/restaking/vaults)."
+  },
+  {
+    "address": "899YG3yk4F66ZgbNWLHriZHTXSKk9e1kvsKEquW7L6Mo",
+    "label": "Marinade Realms DAO Account",
+    "category": "Governance Realm",
+    "notes": "Verified from Marinade Finance governance documentation (docs.marinade.finance)."
+  },
+  {
+    "address": "3JLPCS1qM2zRw3Dp6V4hZnYHd4toMNPkNesXdX9tg6KM",
+    "label": "Marinade mSOL Auth PDA",
+    "category": "Liquid Staking Protocol",
+    "notes": "Verified from Marinade Finance contract addresses documentation (docs.marinade.finance)."
+  },
+  {
+    "address": "7GgPYjS5Dza89wV6FpZ23kUJRG5vbQ1GM25ezspYFSoE",
+    "label": "Marinade mSOL-SOL LP Leg Account",
+    "category": "Liquidity Pool Reserve",
+    "notes": "Verified from Marinade Finance contract addresses documentation (docs.marinade.finance)."
+  },
+  {
+    "address": "UefNb6z6yvArqe4cJHTXCqStRsKmWhGxnZzuHbikP5Q",
+    "label": "Marinade SOL LP Leg Account",
+    "category": "Liquidity Pool Reserve",
+    "notes": "Verified from Marinade Finance contract addresses documentation (docs.marinade.finance)."
+  },
+  {
+    "address": "7i6ELgCKhZewDPg4P91w9FYpWKrSx7ptiNrUCrBarHff",
+    "label": "Jupiter JupUSD Custody Subaccount",
+    "category": "DEX & Stablecoin Protocol",
+    "notes": "Verified from Jupiter Developer Platform JupUSD documentation (developers.jup.ag/docs/jupusd)."
+  }
+]
