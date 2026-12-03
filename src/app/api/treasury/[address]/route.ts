@@ -4,7 +4,7 @@ import { HeliusApiError, validateSolanaAddress } from '@/lib/helius';
 import { buildTreasuryReport } from '@/lib/treasury';
 
 export async function GET(
-  _request: Request,
+  request: Request,
   context: { params: Promise<{ address: string }> },
 ): Promise<NextResponse> {
   const { address } = await context.params;
@@ -18,8 +18,34 @@ export async function GET(
     );
   }
 
+  const { searchParams } = new URL(request.url);
+  const atParam = searchParams.get('at');
+  let valuationTimestamp: string | undefined;
+
+  if (atParam !== null && atParam.trim() !== '') {
+    const parsedMs = Date.parse(atParam);
+    if (Number.isNaN(parsedMs)) {
+      return NextResponse.json(
+        { error: 'Invalid valuation timestamp (?at=).' },
+        { status: 400 },
+      );
+    }
+    valuationTimestamp = new Date(parsedMs).toISOString();
+  }
+
+  const lockedParam = searchParams.get('locked');
+  const lockedMints = lockedParam
+    ? lockedParam
+        .split(',')
+        .map((m) => m.trim())
+        .filter(Boolean)
+    : undefined;
+
   try {
-    const report = await buildTreasuryReport(address);
+    const report = await buildTreasuryReport(address, {
+      valuationTimestamp,
+      lockedMints,
+    });
     return NextResponse.json(report, { status: 200 });
   } catch (error) {
     if (error instanceof MissingProviderKeyError) {

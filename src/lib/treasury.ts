@@ -15,7 +15,9 @@ import type {
   PoolDepthSummary,
   TokenizedEquityEntry,
   TreasuryApiResponse,
+  ValuationPolicy,
 } from '@/lib/types';
+import { valueTreasuryHoldings } from '@/lib/valuation';
 
 export const DUST_POOL_QUERY_THRESHOLD_USD = 100;
 
@@ -25,6 +27,9 @@ const EQUITY_BY_MINT = new Map<string, TokenizedEquityEntry>(
 
 export interface TreasuryEnrichmentOptions {
   valuationTimestamp?: string;
+  lockedMints?: string[];
+  whitelistedMints?: string[];
+  policy?: Partial<ValuationPolicy>;
   fetchFn?: typeof fetch;
   dbPath?: string;
   nowSec?: number;
@@ -124,12 +129,23 @@ export async function buildTreasuryReport(
   enrichedHoldings.sort((a, b) => b.spotUsd - a.spotUsd);
   const totalSpotUsd = enrichedHoldings.reduce((sum, h) => sum + h.spotUsd, 0);
 
+  const { valuedHoldings, quarantinedDust, valuation } = valueTreasuryHoldings(enrichedHoldings, {
+    valuationDate: new Date(valuationTimestamp),
+    lockedMints: options.lockedMints,
+    whitelistedMints: options.whitelistedMints,
+    policy: options.policy,
+  });
+
   return {
     address: normalizedAddress,
     fetchedAt,
     valuationTimestamp,
     holdings: enrichedHoldings,
     totalSpotUsd,
+    valuedHoldings,
+    quarantinedDust,
+    valuation,
+    policyHash: valuation.policyHash,
     meta: {
       cacheHits,
       cacheMisses,

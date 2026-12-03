@@ -51,15 +51,6 @@ export interface TreasuryApiMeta {
   providerWarnings: string[];
 }
 
-export interface TreasuryApiResponse {
-  address: string;
-  fetchedAt: string;
-  valuationTimestamp: string;
-  holdings: EnrichedHolding[];
-  totalSpotUsd: number;
-  meta: TreasuryApiMeta;
-}
-
 export type Asc820Level = 1 | 2 | 3;
 
 export interface ValuationPolicy {
@@ -71,6 +62,7 @@ export interface ValuationPolicy {
   anomalousRatioThreshold: number;
   spotToDepthThreshold: number;
   spotToVolumeThreshold: number;
+  offHoursEquitySpreadHaircut: number;
   maxHaircut: number;
 }
 
@@ -82,6 +74,50 @@ export interface ValuedHolding extends EnrichedHolding {
   isAnomalous: boolean;
   markedLockedInUi: boolean;
   classificationNote: string;
+}
+
+export interface LarvWaterfallBreakdown {
+  grossSpotUsd: number;
+  dustQuarantineDeductionUsd: number;
+  anomalousDeductionUsd: number;
+  thinDepthDeductionUsd: number;
+  offHoursEquityDeductionUsd: number;
+  lockedDeductionUsd: number;
+  illiquidFloorDeductionUsd: number;
+  finalLarvUsd: number;
+}
+
+export interface TreasuryValuationSummary {
+  totalSpotUsd: number;
+  quarantinedDustSpotUsd: number;
+  totalLarvUsd: number;
+  totalHaircutUsd: number;
+  totalHaircutPct: number;
+  realizableRatio: number;
+  level1Usd: number;
+  level2Usd: number;
+  level3Usd: number;
+  level1Pct: number;
+  level2Pct: number;
+  level3Pct: number;
+  anomalousCount: number;
+  offHoursDowngradeCount: number;
+  policyHash: string;
+  policy: ValuationPolicy;
+  waterfall: LarvWaterfallBreakdown;
+}
+
+export interface TreasuryApiResponse {
+  address: string;
+  fetchedAt: string;
+  valuationTimestamp: string;
+  holdings: EnrichedHolding[];
+  totalSpotUsd: number;
+  valuedHoldings: ValuedHolding[];
+  quarantinedDust: ValuedHolding[];
+  valuation: TreasuryValuationSummary;
+  policyHash: string;
+  meta: TreasuryApiMeta;
 }
 
 export type LpPricingSource = 'coingecko_liquidity_events' | 'helius_rpc_plus_cg_history';
