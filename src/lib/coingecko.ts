@@ -66,6 +66,8 @@ export interface CoinGeckoLiquidityEventRaw {
   token_b_symbol: string;
   token_b_amount: string | number;
   volume_in_usd: string | number;
+  maker_address?: string;
+  tx_from_address?: string;
 }
 
 function assertServerSide(): void {
