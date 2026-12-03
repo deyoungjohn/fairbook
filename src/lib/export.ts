@@ -331,3 +331,13 @@ export function openPrintableAuditReport(html: string): void {
   win.focus();
   win.print();
 }
+
+export async function generateSaltedAuditProofJson(
+  report: TreasuryApiResponse,
+  lpSummaries: LpCostBasisSummary[] = [],
+  nonces?: string[],
+): Promise<string> {
+  const { buildAuditProofPackage } = await import('@/lib/merkle');
+  const pkg = await buildAuditProofPackage(report, lpSummaries, nonces);
+  return JSON.stringify(pkg, null, 2);
+}

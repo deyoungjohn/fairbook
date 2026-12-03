@@ -1,13 +1,14 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { AttestMemoButton } from '@/components/AttestMemoButton';
 import { HoldingsAsc820Table } from '@/components/HoldingsAsc820Table';
 import { LarvWaterfallChart } from '@/components/LarvWaterfallChart';
 import { LpCostBasisTable } from '@/components/LpCostBasisTable';
 import { buildDemoTreasuryReport, DEMO_HOLDINGS } from '@/lib/demo-treasury';
 import {
   downloadFile,
-  generateAuditProofJson,
+  generateSaltedAuditProofJson,
   generateGaapCsv,
   generatePrintableAuditHtml,
   openPrintableAuditReport,
@@ -259,25 +260,15 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
           </button>
           <button
             type="button"
-            onClick={() =>
-              downloadFile(
-                generateAuditProofJson(liveReport, lpList),
-                'fairbook-audit-proof.json',
-                'application/json',
-              )
-            }
+            onClick={async () => {
+              const json = await generateSaltedAuditProofJson(liveReport, lpList);
+              downloadFile(json, 'fairbook-audit-proof.json', 'application/json');
+            }}
             className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20"
           >
             Export JSON Proof
           </button>
-          <button
-            type="button"
-            disabled
-            title="Onchain Solana spl-memo attestation activates in Phase 5."
-            className="cursor-not-allowed rounded-lg border border-slate-800 bg-slate-900/50 px-3 py-1.5 text-xs font-medium text-slate-500"
-          >
-            Attest on Solana Mainnet (Phase 5)
-          </button>
+          <AttestMemoButton report={liveReport} lpSummaries={lpList} />
         </div>
       </div>
 
