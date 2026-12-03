@@ -122,6 +122,8 @@ export interface TreasuryApiResponse {
 
 export type LpPricingSource = 'coingecko_liquidity_events' | 'helius_rpc_plus_cg_history';
 
+export type CostBasisMethod = 'fifo' | 'weighted_avg';
+
 export interface LpPositionInput {
   walletAddress: string;
   poolAddress: string;
@@ -139,6 +141,19 @@ export interface NormalizedLpEvent {
   tokenBAmount: number;
   totalUsdValue: number;
   pricingSource: LpPricingSource;
+}
+
+export interface LpCostBasisSummary {
+  method: CostBasisMethod;
+  events: NormalizedLpEvent[];
+  pricingSource: LpPricingSource;
+  totalAddedUsd: number;
+  totalRemovedUsd: number;
+  remainingCostBasisUsd: number;
+  realizedPnlUsd: number;
+  unrealizedPnlUsd: number | null;
+  eventCount: number;
+  scopeNote: string;
 }
 
 export interface FairbookMemoCert {
