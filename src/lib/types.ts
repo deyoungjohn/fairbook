@@ -165,3 +165,55 @@ export interface FairbookMemoCert {
   larv_usd: number;
   policy_hash: string;
 }
+
+export type LeaderboardDataSource = 'sqlite_live' | 'seeded_demo';
+export type CorporateBenchmarkSource = 'coingecko_live' | 'seeded_benchmark';
+
+export interface LeaderboardDaoRow {
+  address: string;
+  label: string;
+  category: string;
+  spotUsd: number;
+  larvUsd: number;
+  haircutUsd: number;
+  haircutPct: number;
+  realizableRatio: number;
+  level1Pct: number;
+  level2Pct: number;
+  level3Pct: number;
+  anomalousFlags: number;
+  offHoursDowngrades: number;
+  updatedAt: string;
+  dataSource: LeaderboardDataSource;
+}
+
+export interface LeaderboardAggregates {
+  treasuryCount: number;
+  totalSpotUsd: number;
+  totalLarvUsd: number;
+  totalHaircutUsd: number;
+  aggregateHaircutPct: number;
+  aggregateRealizableRatio: number;
+  totalAnomalousFlags: number;
+}
+
+export interface CorporateTreasuryBenchmark {
+  name: string;
+  symbol: string;
+  country: string;
+  coinId: 'solana' | 'bitcoin';
+  totalHoldings: number;
+  totalEntryValueUsd: number;
+  totalCurrentValueUsd: number;
+  percentageOfTotalSupply: number;
+}
+
+export interface LeaderboardApiResponse {
+  daos: LeaderboardDaoRow[];
+  aggregates: LeaderboardAggregates;
+  corporateBenchmarks: CorporateTreasuryBenchmark[];
+  dataSource: LeaderboardDataSource;
+  corporateSource: CorporateBenchmarkSource;
+  updatedAt: string;
+  warnings: string[];
+}
