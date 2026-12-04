@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:secrets": "node scripts/secret-scan.mjs"
   },
   "dependencies": {
     "@solana/web3.js": "^1.95.8",
