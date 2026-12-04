@@ -96,7 +96,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
         <div className="max-w-3xl">
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
             Solana DAO{' '}
-            <span className="font-serif italic font-normal text-[#057bfc] dark:text-[#60a5fa]">
+            <span className="font-serif italic font-normal text-[#057bfc]">
               Spot-vs.-LARV
             </span>{' '}
             Leaderboard
@@ -134,14 +134,14 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
             <Link
               key={dao.address}
               href={`/app/workstation/${dao.address}`}
-              className="rounded-full border border-slate-200 bg-[#f5f8ff] px-3 py-1.5 font-medium text-slate-700 transition-colors hover:border-[#057bfc] hover:text-[#057bfc] dark:border-slate-700 dark:bg-[#161f31] dark:text-slate-200 dark:hover:border-[#60a5fa] dark:hover:text-[#60a5fa]"
+              className="rounded-full border border-slate-200 bg-[#f5f8ff] px-3 py-1.5 font-medium text-slate-700 transition-colors hover:border-[#057bfc] hover:text-[#057bfc] dark:border-slate-700 dark:bg-[#161f31] dark:text-slate-200 dark:hover:border-[#057bfc] dark:hover:text-[#057bfc]"
             >
               {dao.label}
             </Link>
           ))}
           <Link
             href="/app/verifier"
-            className="ml-auto rounded-full border border-[#057bfc]/30 bg-[#f5f8ff] px-3.5 py-1.5 font-semibold text-[#057bfc] transition-colors hover:bg-[#057bfc] hover:text-white dark:border-[#3b93ff]/30 dark:bg-[#161f31] dark:text-[#60a5fa] dark:hover:bg-[#057bfc] dark:hover:text-white"
+            className="ml-auto rounded-full border border-[#057bfc]/30 bg-[#f5f8ff] px-3.5 py-1.5 font-semibold text-[#057bfc] transition-colors hover:bg-[#057bfc] hover:text-white dark:border-[#057bfc]/40 dark:bg-[#161f31] text-[#057bfc] dark:hover:bg-[#057bfc] dark:hover:text-white"
           >
             1-Byte Tamper Verifier &rarr;
           </Link>
@@ -163,11 +163,11 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
           </div>
           <p className="text-sm font-medium text-white sm:text-base">
             Across <strong>{agg.treasuryCount}</strong> public Solana treasuries,{' '}
-            <strong className="font-mono tabular-nums">{fmtMillions(agg.totalSpotUsd)}</strong> in
+            <strong className="tabular-nums">{fmtMillions(agg.totalSpotUsd)}</strong> in
             headline Spot NAV shrinks to{' '}
-            <strong className="font-mono tabular-nums">{fmtMillions(agg.totalLarvUsd)}</strong> in
+            <strong className="tabular-nums">{fmtMillions(agg.totalLarvUsd)}</strong> in
             Liquidity-Adjusted Realizable Value (
-            <strong className="font-mono tabular-nums underline decoration-white/60 underline-offset-4">
+            <strong className="tabular-nums underline decoration-white/60 underline-offset-4">
               {(agg.aggregateHaircutPct * 100).toFixed(1)}% haircut
             </strong>
             ).
@@ -228,7 +228,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
                 onClick={() => handleSort(key)}
                 className={`rounded-full px-3 py-1 font-medium transition-colors ${
                   sortKey === key
-                    ? 'bg-[#f5f8ff] text-[#057bfc] ring-1 ring-[#057bfc]/25 dark:bg-[#161f31] dark:text-[#60a5fa] dark:ring-[#3b93ff]/30'
+                    ? 'bg-[#f5f8ff] text-[#057bfc] ring-1 ring-[#057bfc]/25 dark:bg-[#161f31] text-[#057bfc] dark:ring-[#057bfc]/40'
                     : 'bg-white text-slate-600 ring-1 ring-slate-200/80 hover:text-slate-900 dark:bg-[#111827] dark:text-slate-400 dark:ring-slate-800 dark:hover:text-slate-200'
                 }`}
               >
@@ -281,13 +281,13 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
                         </code>
                       </div>
                     </td>
-                    <td className="py-3.5 pr-4 text-right font-mono text-xs tabular-nums text-slate-700 dark:text-slate-200">
+                    <td className="py-3.5 pr-4 text-right text-xs tabular-nums text-slate-700 dark:text-slate-200">
                       {fmtCompactUsd(dao.spotUsd)}
                     </td>
-                    <td className="py-3.5 pr-4 text-right font-mono text-xs font-semibold tabular-nums text-[#057bfc] dark:text-[#60a5fa]">
+                    <td className="py-3.5 pr-4 text-right text-xs font-semibold tabular-nums text-[#057bfc]">
                       {fmtCompactUsd(dao.larvUsd)}
                     </td>
-                    <td className="py-3.5 pr-4 text-right font-mono text-xs tabular-nums text-rose-600 dark:text-rose-400">
+                    <td className="py-3.5 pr-4 text-right text-xs tabular-nums text-rose-600 dark:text-rose-400">
                       -{(dao.haircutPct * 100).toFixed(1)}%
                     </td>
                     <td className="py-3.5 pr-4">
@@ -298,7 +298,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
                             className={`h-full ${ratioBarColor}`}
                           />
                         </div>
-                        <span className="font-mono text-xs tabular-nums text-slate-700 dark:text-slate-200">
+                        <span className="text-xs tabular-nums text-slate-700 dark:text-slate-200">
                           {ratioPct.toFixed(1)}%
                         </span>
                       </div>
@@ -312,7 +312,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
                         <div style={{ width: `${dao.level2Pct}%` }} className="bg-amber-500" />
                         <div style={{ width: `${dao.level3Pct}%` }} className="bg-rose-500" />
                       </div>
-                      <div className="mt-1 font-mono text-[10px] tabular-nums text-slate-500 dark:text-slate-400">
+                      <div className="mt-1 text-[10px] tabular-nums text-slate-500 dark:text-slate-400">
                         {dao.level1Pct.toFixed(0)} / {dao.level2Pct.toFixed(0)} /{' '}
                         {dao.level3Pct.toFixed(0)}
                       </div>
@@ -348,7 +348,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
               <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Solana DAO Aggregate Realizable Ratio
               </div>
-              <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#057bfc] dark:text-[#60a5fa]">
+              <div className="mt-1 text-2xl font-bold tabular-nums text-[#057bfc]">
                 {(agg.aggregateRealizableRatio * 100).toFixed(2)}%
               </div>
               <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
@@ -361,13 +361,13 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   CoinGecko Public Treasuries Benchmark
                 </span>
-                <span className="rounded-full bg-[#f5f8ff] px-2.5 py-0.5 text-[10px] font-semibold text-[#057bfc] dark:bg-[#161f31] dark:text-[#60a5fa]">
+                <span className="rounded-full bg-[#f5f8ff] px-2.5 py-0.5 text-[10px] font-semibold text-[#057bfc] dark:bg-[#161f31] text-[#057bfc]">
                   {initialData.corporateSource === 'coingecko_live'
                     ? 'CoinGecko Live'
                     : 'Seeded Benchmark'}
                 </span>
               </div>
-              <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
+              <div className="mt-1 text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
                 {initialData.corporateBenchmarks.length} Public Companies
               </div>
               <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
@@ -399,7 +399,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
                     <td className="py-3 pr-4 font-semibold text-slate-900 dark:text-white">
                       {corp.name}
                     </td>
-                    <td className="py-3 pr-4 font-mono text-xs text-slate-600 dark:text-slate-300">
+                    <td className="py-3 pr-4 text-xs text-slate-600 dark:text-slate-300">
                       {corp.symbol}
                     </td>
                     <td className="py-3 pr-4 text-xs text-slate-500 dark:text-slate-400">
@@ -409,20 +409,20 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-xs font-medium uppercase ${
                           corp.coinId === 'solana'
-                            ? 'bg-[#f5f8ff] text-[#057bfc] dark:bg-[#161f31] dark:text-[#60a5fa]'
+                            ? 'bg-[#f5f8ff] text-[#057bfc] dark:bg-[#161f31] text-[#057bfc]'
                             : 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300'
                         }`}
                       >
                         {corp.coinId}
                       </span>
                     </td>
-                    <td className="py-3 pr-4 text-right font-mono text-xs tabular-nums text-slate-700 dark:text-slate-200">
+                    <td className="py-3 pr-4 text-right text-xs tabular-nums text-slate-700 dark:text-slate-200">
                       {corp.totalHoldings.toLocaleString('en-US')}
                     </td>
-                    <td className="py-3 pr-4 text-right font-mono text-xs font-semibold tabular-nums text-[#057bfc] dark:text-[#60a5fa]">
+                    <td className="py-3 pr-4 text-right text-xs font-semibold tabular-nums text-[#057bfc]">
                       {fmtCompactUsd(corp.totalCurrentValueUsd)}
                     </td>
-                    <td className="py-3 text-right font-mono text-xs tabular-nums text-slate-600 dark:text-slate-300">
+                    <td className="py-3 text-right text-xs tabular-nums text-slate-600 dark:text-slate-300">
                       {corp.percentageOfTotalSupply.toFixed(3)}%
                     </td>
                   </tr>

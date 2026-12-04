@@ -188,7 +188,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
             <strong>Demo Snapshot Mode:</strong> Displaying deterministic offline treasury fixture
             for interactive ASC 820 &amp; LARV modeling (server API keys not configured or offline).
           </div>
-          <span className="rounded bg-amber-500/20 px-2 py-0.5 font-mono text-[11px]">
+          <span className="rounded bg-amber-500/20 px-2 py-0.5 text-[11px]">
             OFFLINE FIXTURE
           </span>
         </div>
@@ -285,7 +285,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
                   setValuationIso(new Date(`${e.target.value}:00Z`).toISOString());
                 }
               }}
-              className="ml-2 rounded-md border border-slate-200 dark:border-slate-700 bg-[#f5f8ff] dark:bg-[#161f31] px-2.5 py-1 font-mono text-xs text-slate-900 dark:text-slate-100 focus:border-emerald-500 focus:outline-none"
+              className="ml-2 rounded-md border border-slate-200 dark:border-slate-700 bg-[#f5f8ff] dark:bg-[#161f31] px-2.5 py-1 text-xs text-slate-900 dark:text-slate-100 focus:border-emerald-500 focus:outline-none"
             />
           </label>
 
@@ -332,7 +332,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white shadow-sm dark:bg-[#111827] p-4">
           <div className="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Gross Spot NAV</div>
-          <div className="mt-1 font-mono text-xl font-bold tabular-nums text-slate-900 dark:text-white">
+          <div className="mt-1 text-xl font-bold tabular-nums text-slate-900 dark:text-white">
             {fmtUsd(v.waterfall.grossSpotUsd)}
           </div>
           <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
@@ -342,7 +342,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
 
         <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white shadow-sm dark:bg-[#111827] p-4">
           <div className="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Realizable LARV</div>
-          <div className="mt-1 font-mono text-xl font-bold tabular-nums text-emerald-700 dark:text-emerald-400">
+          <div className="mt-1 text-xl font-bold tabular-nums text-emerald-700 dark:text-emerald-400">
             {fmtUsd(v.totalLarvUsd)}
           </div>
           <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
@@ -352,7 +352,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
 
         <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white shadow-sm dark:bg-[#111827] p-4">
           <div className="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Haircut</div>
-          <div className="mt-1 font-mono text-xl font-bold tabular-nums text-rose-400">
+          <div className="mt-1 text-xl font-bold tabular-nums text-rose-400">
             {(v.totalHaircutPct * 100).toFixed(2)}%
           </div>
           <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
@@ -362,7 +362,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
 
         <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white shadow-sm dark:bg-[#111827] p-4">
           <div className="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Realizable Ratio</div>
-          <div className="mt-1 font-mono text-xl font-bold tabular-nums text-[#057bfc] dark:text-[#60a5fa]">
+          <div className="mt-1 text-xl font-bold tabular-nums text-[#057bfc]">
             {(v.realizableRatio * 100).toFixed(2)}%
           </div>
           <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
@@ -391,7 +391,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
               title={`Level 3: ${v.level3Pct.toFixed(1)}%`}
             />
           </div>
-          <div className="mt-2 flex justify-between font-mono text-[11px] tabular-nums text-slate-600 dark:text-slate-300">
+          <div className="mt-2 flex justify-between text-[11px] tabular-nums text-slate-600 dark:text-slate-300">
             <span className="text-emerald-700 dark:text-emerald-300">L1 {v.level1Pct.toFixed(0)}%</span>
             <span className="text-amber-700 dark:text-amber-300">L2 {v.level2Pct.toFixed(0)}%</span>
             <span className="text-rose-700 dark:text-rose-300">L3 {v.level3Pct.toFixed(0)}%</span>

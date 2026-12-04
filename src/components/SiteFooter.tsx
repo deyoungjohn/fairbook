@@ -22,14 +22,14 @@ export function SiteFooter() {
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/app" className="transition-colors hover:text-[#057bfc] dark:hover:text-[#60a5fa]">
+                <Link href="/app" className="transition-colors hover:text-[#057bfc] dark:hover:text-[#057bfc]">
                   DAO Leaderboard
                 </Link>
               </li>
               <li>
                 <Link
                   href="/app/workstation"
-                  className="transition-colors hover:text-[#057bfc] dark:hover:text-[#60a5fa]"
+                  className="transition-colors hover:text-[#057bfc] dark:hover:text-[#057bfc]"
                 >
                   Treasury Workstation
                 </Link>
@@ -37,7 +37,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/app/verifier"
-                  className="transition-colors hover:text-[#057bfc] dark:hover:text-[#60a5fa]"
+                  className="transition-colors hover:text-[#057bfc] dark:hover:text-[#057bfc]"
                 >
                   Audit Verifier
                 </Link>
@@ -53,7 +53,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/user-guide"
-                  className="transition-colors hover:text-[#057bfc] dark:hover:text-[#60a5fa]"
+                  className="transition-colors hover:text-[#057bfc] dark:hover:text-[#057bfc]"
                 >
                   User Guide
                 </Link>
@@ -61,7 +61,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/docs"
-                  className="transition-colors hover:text-[#057bfc] dark:hover:text-[#60a5fa]"
+                  className="transition-colors hover:text-[#057bfc] dark:hover:text-[#057bfc]"
                 >
                   Methodology &amp; API Docs
                 </Link>
@@ -69,7 +69,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/docs#fl-001"
-                  className="transition-colors hover:text-[#057bfc] dark:hover:text-[#60a5fa]"
+                  className="transition-colors hover:text-[#057bfc] dark:hover:text-[#057bfc]"
                 >
                   LP DEX Coverage Gate
                 </Link>

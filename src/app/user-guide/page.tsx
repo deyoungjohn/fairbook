@@ -75,7 +75,7 @@ export default function UserGuidePage() {
         <div className="max-w-2xl">
           <h1 className="text-4xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-[42px]">
             Fairbook{' '}
-            <span className="font-serif italic font-normal text-[#057bfc] dark:text-[#60a5fa]">
+            <span className="font-serif italic font-normal text-[#057bfc]">
               User Guide
             </span>
           </h1>
@@ -93,7 +93,7 @@ export default function UserGuidePage() {
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#f5f8ff] font-mono text-sm font-bold text-[#057bfc] dark:bg-[#161f31] dark:text-[#60a5fa]">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#f5f8ff] text-sm font-bold text-[#057bfc] dark:bg-[#161f31] text-[#057bfc]">
                     {item.step}
                   </span>
                   <h2 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
@@ -102,7 +102,7 @@ export default function UserGuidePage() {
                 </div>
                 <Link
                   href={item.href}
-                  className="rounded-full border border-slate-200 bg-[#f9f9f9] px-4 py-1.5 text-xs font-semibold text-[#057bfc] transition-colors hover:border-[#057bfc] dark:border-slate-700 dark:bg-[#161f31] dark:text-[#60a5fa]"
+                  className="rounded-full border border-slate-200 bg-[#f9f9f9] px-4 py-1.5 text-xs font-semibold text-[#057bfc] transition-colors hover:border-[#057bfc] dark:border-slate-700 dark:bg-[#161f31] text-[#057bfc]"
                 >
                   {item.cta} →
                 </Link>

@@ -51,7 +51,7 @@ export default function DocsPage() {
         <div className="max-w-2xl">
           <h1 className="text-4xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-[42px]">
             Technical{' '}
-            <span className="font-serif italic font-normal text-[#057bfc] dark:text-[#60a5fa]">
+            <span className="font-serif italic font-normal text-[#057bfc]">
               Documentation
             </span>
           </h1>
@@ -81,7 +81,7 @@ export default function DocsPage() {
                 <a
                   key={item.href}
                   href={item.href}
-                  className="block rounded-xl px-2.5 py-1.5 text-slate-600 transition-colors hover:bg-[#f5f8ff] hover:text-[#057bfc] dark:text-slate-300 dark:hover:bg-[#161f31] dark:hover:text-[#60a5fa]"
+                  className="block rounded-xl px-2.5 py-1.5 text-slate-600 transition-colors hover:bg-[#f5f8ff] hover:text-[#057bfc] dark:text-slate-300 dark:hover:bg-[#161f31] dark:hover:text-[#057bfc]"
                 >
                   {item.label}
                 </a>
@@ -124,7 +124,7 @@ export default function DocsPage() {
                   </p>
                 </div>
               </div>
-              <div className="mt-5 rounded-2xl border border-slate-200 bg-[#f9f9f9] p-4 font-mono text-xs text-slate-800 dark:border-slate-800 dark:bg-[#0b0f17] dark:text-slate-200">
+              <div className="mt-5 rounded-2xl border border-slate-200 bg-[#f9f9f9] p-4 text-xs text-slate-800 dark:border-slate-800 dark:bg-[#0b0f17] dark:text-slate-200">
                 LARV = SpotValue × (1 − SlippageHaircut) × (1 − LockedDLOM)
               </div>
             </section>
@@ -153,11 +153,11 @@ export default function DocsPage() {
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
                     {ENDPOINTS.map((row) => (
                       <tr key={row.endpoint}>
-                        <td className="py-3 pr-4 font-mono text-[11px] text-[#057bfc] dark:text-[#60a5fa]">
+                        <td className="py-3 pr-4 font-mono text-[11px] text-[#057bfc]">
                           {row.endpoint}
                         </td>
                         <td className="py-3 pr-4 text-slate-600 dark:text-slate-300">{row.purpose}</td>
-                        <td className="py-3 text-right font-mono tabular-nums text-slate-500 dark:text-slate-400">
+                        <td className="py-3 text-right tabular-nums text-slate-500 dark:text-slate-400">
                           {row.ttl}
                         </td>
                       </tr>
@@ -176,9 +176,9 @@ export default function DocsPage() {
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 Helius Enhanced Transactions cover standard Solana LP events reliably for verified
-                Raydium, Orca, and Meteora programs. Under guardrail <span className="font-mono font-semibold">FL-001</span>,
+                Raydium, Orca, and Meteora programs. Under guardrail <span className="font-semibold">FL-001</span>,
                 the LP reconciler strictly gates unsupported DEX programs or out-of-window events
-                and labels them as <span className="font-mono">UNSUPPORTED_DEX</span> rather than
+                and labels them as <span className="">UNSUPPORTED_DEX</span> rather than
                 producing silent zero-basis entries.
               </p>
             </section>

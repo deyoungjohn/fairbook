@@ -192,7 +192,7 @@ export function LpCostBasisTable({
             type="text"
             value={poolAddress}
             onChange={(e) => setPoolAddress(e.target.value)}
-            className="mt-1 w-full rounded-md border border-slate-200 dark:border-slate-700 bg-[#f5f8ff] dark:bg-[#161f31] px-2.5 py-1.5 font-mono text-xs text-slate-900 dark:text-slate-100 focus:border-emerald-500 focus:outline-none"
+            className="mt-1 w-full rounded-md border border-slate-200 dark:border-slate-700 bg-[#f5f8ff] dark:bg-[#161f31] px-2.5 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:border-emerald-500 focus:outline-none"
             required
           />
         </div>
@@ -232,7 +232,7 @@ export function LpCostBasisTable({
               step="any"
               value={currentValueInput}
               onChange={(e) => setCurrentValueInput(e.target.value)}
-              className="mt-1 w-full rounded-md border border-slate-200 dark:border-slate-700 bg-[#f5f8ff] dark:bg-[#161f31] px-2.5 py-1.5 font-mono text-xs text-slate-900 dark:text-slate-100 focus:border-emerald-500 focus:outline-none"
+              className="mt-1 w-full rounded-md border border-slate-200 dark:border-slate-700 bg-[#f5f8ff] dark:bg-[#161f31] px-2.5 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:border-emerald-500 focus:outline-none"
             />
           </div>
           <button
@@ -255,26 +255,26 @@ export function LpCostBasisTable({
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
         <div className="rounded-lg border border-slate-200/80 dark:border-slate-800 bg-[#f5f8ff] dark:bg-slate-950/60 p-3">
           <div className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Added</div>
-          <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-slate-900 dark:text-white">
+          <div className="mt-1 text-sm font-semibold tabular-nums text-slate-900 dark:text-white">
             {fmtUsd(summary.totalAddedUsd)}
           </div>
         </div>
         <div className="rounded-lg border border-slate-200/80 dark:border-slate-800 bg-[#f5f8ff] dark:bg-slate-950/60 p-3">
           <div className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Removed</div>
-          <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-slate-900 dark:text-white">
+          <div className="mt-1 text-sm font-semibold tabular-nums text-slate-900 dark:text-white">
             {fmtUsd(summary.totalRemovedUsd)}
           </div>
         </div>
         <div className="rounded-lg border border-slate-200/80 dark:border-slate-800 bg-[#f5f8ff] dark:bg-slate-950/60 p-3">
           <div className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Remaining Basis</div>
-          <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#057bfc] dark:text-[#60a5fa]">
+          <div className="mt-1 text-sm font-semibold tabular-nums text-[#057bfc]">
             {fmtUsd(summary.remainingCostBasisUsd)}
           </div>
         </div>
         <div className="rounded-lg border border-slate-200/80 dark:border-slate-800 bg-[#f5f8ff] dark:bg-slate-950/60 p-3">
           <div className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Realized PnL</div>
           <div
-            className={`mt-1 font-mono text-sm font-semibold tabular-nums ${
+            className={`mt-1 text-sm font-semibold tabular-nums ${
               summary.realizedPnlUsd >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-400'
             }`}
           >
@@ -284,7 +284,7 @@ export function LpCostBasisTable({
         <div className="rounded-lg border border-slate-200/80 dark:border-slate-800 bg-[#f5f8ff] dark:bg-slate-950/60 p-3">
           <div className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Unrealized PnL</div>
           <div
-            className={`mt-1 font-mono text-sm font-semibold tabular-nums ${
+            className={`mt-1 text-sm font-semibold tabular-nums ${
               (summary.unrealizedPnlUsd ?? 0) >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-400'
             }`}
           >
@@ -331,15 +331,15 @@ export function LpCostBasisTable({
                       {ev.kind}
                     </span>
                   </td>
-                  <td className="py-2.5 pr-4 text-right font-mono text-xs tabular-nums text-slate-700 dark:text-slate-200">
+                  <td className="py-2.5 pr-4 text-right text-xs tabular-nums text-slate-700 dark:text-slate-200">
                     {ev.tokenAAmount.toLocaleString('en-US', { maximumFractionDigits: 4 })}{' '}
                     {ev.tokenASymbol}
                   </td>
-                  <td className="py-2.5 pr-4 text-right font-mono text-xs tabular-nums text-slate-700 dark:text-slate-200">
+                  <td className="py-2.5 pr-4 text-right text-xs tabular-nums text-slate-700 dark:text-slate-200">
                     {ev.tokenBAmount.toLocaleString('en-US', { maximumFractionDigits: 4 })}{' '}
                     {ev.tokenBSymbol}
                   </td>
-                  <td className="py-2.5 pr-4 text-right font-mono text-xs font-semibold tabular-nums text-slate-900 dark:text-white">
+                  <td className="py-2.5 pr-4 text-right text-xs font-semibold tabular-nums text-slate-900 dark:text-white">
                     {fmtUsd(ev.totalUsdValue)}
                   </td>
                   <td className="py-2.5 pr-4">
@@ -350,7 +350,7 @@ export function LpCostBasisTable({
                       href={`https://solscan.io/tx/${ev.txHash}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-[#057bfc] dark:text-[#60a5fa] hover:underline"
+                      className="text-[#057bfc] hover:underline"
                     >
                       {ev.txHash.slice(0, 8)}...
                     </a>
