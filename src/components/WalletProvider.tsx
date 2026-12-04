@@ -86,8 +86,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     setConnecting(true);
     try {
       const res = await provider.connect();
-      const pkRaw =
-        (res && 'publicKey' in res && res.publicKey) || provider.publicKey;
+      const pkRaw = (res && 'publicKey' in res && res.publicKey) || provider.publicKey;
       if (!pkRaw) {
         throw new Error(`${providerName} did not return a public key.`);
       }
@@ -184,13 +183,13 @@ export function WalletHeaderButton() {
     const addr = publicKey.toBase58();
     return (
       <div className="flex items-center gap-2">
-        <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300">
+        <span className="rounded-full border border-[#057bfc]/25 bg-[#f5f8ff] px-3 py-1 font-mono text-xs text-[#057bfc] dark:border-[#3b93ff]/30 dark:bg-[#161f31] dark:text-[#60a5fa]">
           {walletName}: {addr.slice(0, 4)}...{addr.slice(-4)}
         </span>
         <button
           type="button"
           onClick={() => disconnect()}
-          className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs text-slate-300 hover:border-slate-500"
+          className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-500"
         >
           Disconnect
         </button>
@@ -204,14 +203,14 @@ export function WalletHeaderButton() {
         type="button"
         disabled={connecting}
         onClick={() => setMenuOpen((o) => !o)}
-        className="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 disabled:opacity-50"
+        className="whitespace-nowrap rounded-full bg-[#057bfc] px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#2467fd] disabled:opacity-50"
       >
         {connecting ? 'Connecting...' : 'Connect Wallet'}
       </button>
 
       {menuOpen && (
-        <div className="absolute right-0 z-30 mt-2 w-56 rounded-xl border border-slate-700 bg-[#0f1522] p-2 shadow-xl">
-          <div className="px-2 py-1 text-[11px] font-medium uppercase tracking-wider text-slate-400">
+        <div className="absolute right-0 z-30 mt-2 w-56 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl dark:border-slate-700 dark:bg-[#111827]">
+          <div className="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Solana Wallets (Memo Only)
           </div>
           {(['Phantom', 'Solflare', 'Backpack'] as SupportedWalletName[]).map((name) => {
@@ -229,16 +228,22 @@ export function WalletHeaderButton() {
                     setError(err instanceof Error ? err.message : 'Connection failed');
                   }
                 }}
-                className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs text-slate-200 hover:bg-slate-800"
+                className="flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-left text-xs font-medium text-slate-700 transition-colors hover:bg-[#f5f8ff] dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 <span>{name}</span>
-                <span className={installed ? 'text-emerald-400' : 'text-slate-500'}>
+                <span
+                  className={
+                    installed
+                      ? 'text-[#057bfc] dark:text-[#60a5fa]'
+                      : 'text-slate-400 dark:text-slate-500'
+                  }
+                >
                   {installed ? 'Detected' : 'Install'}
                 </span>
               </button>
             );
           })}
-          {error && <p className="mt-1 px-2 text-[11px] text-rose-400">{error}</p>}
+          {error && <p className="mt-1 px-2 text-[11px] text-rose-600 dark:text-rose-400">{error}</p>}
         </div>
       )}
     </div>

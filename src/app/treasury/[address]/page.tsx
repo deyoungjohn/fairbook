@@ -1,5 +1,6 @@
-import daoWatchlist from '@/data/dao-watchlist.json';
+import { AppShell } from '@/components/AppShell';
 import { TreasuryWorkstation } from '@/components/TreasuryWorkstation';
+import daoWatchlist from '@/data/dao-watchlist.json';
 import type { DaoWatchlistEntry } from '@/lib/types';
 
 export default async function TreasuryPage({
@@ -12,5 +13,9 @@ export default async function TreasuryPage({
     (entry) => entry.address === address,
   );
 
-  return <TreasuryWorkstation address={address} initialLabel={watchlistEntry?.label} />;
+  return (
+    <AppShell>
+      <TreasuryWorkstation address={address} initialLabel={watchlistEntry?.label} />
+    </AppShell>
+  );
 }

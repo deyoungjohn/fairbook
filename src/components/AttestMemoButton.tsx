@@ -22,7 +22,9 @@ export function AttestMemoButton({ report, lpSummaries = [] }: AttestMemoButtonP
 
   async function handleAttest() {
     if (!connected || !publicKey) {
-      setErrorMsg('Connect Phantom, Solflare, or Backpack in the header to sign a read-only spl-memo transaction.');
+      setErrorMsg(
+        'Connect Phantom, Solflare, or Backpack in the header to sign a read-only spl-memo transaction.',
+      );
       return;
     }
 
@@ -66,37 +68,40 @@ export function AttestMemoButton({ report, lpSummaries = [] }: AttestMemoButtonP
         onClick={handleAttest}
         disabled={submitting}
         title="Signs a read-only Solana spl-memo transaction (~0.000005 SOL fee). Zero token approvals or transfers."
-        className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 disabled:opacity-50"
+        className="rounded-full bg-[#057bfc] px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#2467fd] disabled:opacity-50"
       >
         {submitting ? 'Attesting...' : 'Attest on Solana Mainnet'}
       </button>
 
       <Link
-        href="/verify/demo"
-        className="rounded-lg border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-300 hover:bg-sky-500/20"
+        href="/app/verifier"
+        className="rounded-full border border-[#057bfc]/30 bg-[#f5f8ff] px-3.5 py-1.5 text-xs font-semibold text-[#057bfc] transition-colors hover:bg-[#057bfc] hover:text-white dark:border-[#3b93ff]/30 dark:bg-[#161f31] dark:text-[#60a5fa] dark:hover:bg-[#057bfc] dark:hover:text-white"
       >
-        Preview in Verifier (Demo)
+        Preview in Verifier
       </Link>
 
       {txSig && (
-        <div className="flex items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-xs text-emerald-200">
+        <div className="flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-50 px-3 py-1 text-xs text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-200">
           <span>Confirmed:</span>
           <a
             href={`https://solscan.io/tx/${txSig}`}
             target="_blank"
             rel="noreferrer"
-            className="font-mono text-sky-300 hover:underline"
+            className="font-mono text-[#057bfc] hover:underline dark:text-[#60a5fa]"
           >
             Solscan
           </a>
           <span>·</span>
-          <Link href={`/verify/${txSig}`} className="font-semibold text-emerald-300 hover:underline">
+          <Link
+            href={`/app/verifier/${txSig}`}
+            className="font-semibold text-emerald-700 hover:underline dark:text-emerald-300"
+          >
             Verify Proof
           </Link>
         </div>
       )}
 
-      {errorMsg && <span className="text-xs text-amber-300">{errorMsg}</span>}
+      {errorMsg && <span className="text-xs text-amber-600 dark:text-amber-300">{errorMsg}</span>}
     </div>
   );
 }
