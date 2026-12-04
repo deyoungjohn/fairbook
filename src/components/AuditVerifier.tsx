@@ -160,7 +160,7 @@ export function AuditVerifier({ txSig }: AuditVerifierProps) {
   return (
     <div className="space-y-6">
       {onchain.isDemo && (
-        <div className="rounded-xl border border-[#057bfc]/25 dark:border-[#057bfc]/30 bg-[#f5f8ff] dark:bg-[#057bfc]/10 px-4 py-3 text-xs text-[#057bfc] dark:text-slate-200">
+        <div className="rounded-xl border border-[#2a8ffa]/25 dark:border-[#2a8ffa]/30 bg-[#f5f8ff] dark:bg-[#2a8ffa]/10 px-4 py-3 text-xs text-[#2a8ffa] dark:text-slate-200">
           <strong>Demo Verification Mode:</strong> Loaded deterministic offline Solana Memo
           certificate and matching salted <code>fairbook-audit-proof.json</code>. Try clicking{' '}
           <strong>Simulate 1-Byte Tamper</strong> below.
@@ -206,7 +206,7 @@ export function AuditVerifier({ txSig }: AuditVerifierProps) {
               <button
                 type="button"
                 onClick={handleResetCleanProof}
-                className="rounded-lg bg-[#057bfc] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#2467fd]"
+                className="rounded-lg bg-[#2a8ffa] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#1b7ef0]"
               >
                 Reset Clean Proof
               </button>
@@ -224,7 +224,7 @@ export function AuditVerifier({ txSig }: AuditVerifierProps) {
               href={onchain.solscanUrl}
               target="_blank"
               rel="noreferrer"
-              className="text-xs font-medium text-[#057bfc] hover:underline"
+              className="text-xs font-medium text-[#2a8ffa] hover:underline"
             >
               View on Solscan &rarr;
             </a>
@@ -264,7 +264,7 @@ export function AuditVerifier({ txSig }: AuditVerifierProps) {
           </div>
           <div>
             <dt className="uppercase tracking-wider text-slate-500 dark:text-slate-400">Onchain Merkle Root</dt>
-            <dd className="mt-1 break-all font-mono text-[#057bfc]">{onchain.cert.merkle_root}</dd>
+            <dd className="mt-1 break-all font-mono text-[#2a8ffa]">{onchain.cert.merkle_root}</dd>
           </div>
         </dl>
 

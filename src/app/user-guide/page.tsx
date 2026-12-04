@@ -75,7 +75,7 @@ export default function UserGuidePage() {
         <div className="max-w-2xl">
           <h1 className="text-4xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-[42px]">
             Fairbook{' '}
-            <span className="font-serif italic font-normal text-[#057bfc]">
+            <span className="font-serif italic font-normal text-[#2a8ffa]">
               User Guide
             </span>
           </h1>
@@ -93,7 +93,7 @@ export default function UserGuidePage() {
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#f5f8ff] text-sm font-bold text-[#057bfc] dark:bg-[#111111] text-[#057bfc]">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#f5f8ff] text-sm font-bold text-[#2a8ffa] dark:bg-[#111111] text-[#2a8ffa]">
                     {item.step}
                   </span>
                   <h2 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
@@ -102,7 +102,7 @@ export default function UserGuidePage() {
                 </div>
                 <Link
                   href={item.href}
-                  className="rounded-full border border-slate-200 bg-[#f9f9f9] px-4 py-1.5 text-xs font-semibold text-[#057bfc] transition-colors hover:border-[#057bfc] dark:border-neutral-800 dark:bg-[#111111] text-[#057bfc]"
+                  className="rounded-full border border-slate-200 bg-[#f9f9f9] px-4 py-1.5 text-xs font-semibold text-[#2a8ffa] transition-colors hover:border-[#2a8ffa] dark:border-neutral-800 dark:bg-[#111111] text-[#2a8ffa]"
                 >
                   {item.cta} →
                 </Link>
@@ -121,7 +121,7 @@ export default function UserGuidePage() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#057bfc] to-[#2467fd] p-7 text-white">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#2a8ffa] to-[#1b7ef0] p-7 text-white">
           <div>
             <h2 className="text-xl font-semibold">Need the underlying formulas and API contracts?</h2>
             <p className="mt-1 text-sm text-white/90">
@@ -130,7 +130,7 @@ export default function UserGuidePage() {
           </div>
           <Link
             href="/docs"
-            className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#057bfc] transition-colors hover:bg-slate-50"
+            className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#2a8ffa] transition-colors hover:bg-slate-50"
           >
             Read Technical Docs
           </Link>

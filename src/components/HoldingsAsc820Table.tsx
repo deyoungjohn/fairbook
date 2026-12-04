@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { getTokenIconPath } from '@/lib/icons';
 import type { Asc820Level, ValuedHolding } from '@/lib/types';
 
 interface HoldingsAsc820TableProps {
@@ -107,6 +108,14 @@ export function HoldingsAsc820Table({
                   <tr key={h.mint} className="hover:bg-[#f5f8ff]/60 dark:bg-[#111111]/40">
                     <td className="py-3 pr-4">
                       <div className="flex flex-wrap items-center gap-1.5">
+                        {getTokenIconPath(h.symbol) && (
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img
+                            src={getTokenIconPath(h.symbol)!}
+                            alt={h.symbol}
+                            className="h-5 w-5 shrink-0 rounded-full object-contain"
+                          />
+                        )}
                         <span className="font-semibold text-slate-900 dark:text-white">{h.symbol}</span>
                         <span className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 dark:text-slate-300">
                           {h.tokenProgram === 'token-2022' ? 'Token-2022' : 'SPL'}

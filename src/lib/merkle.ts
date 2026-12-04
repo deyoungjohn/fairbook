@@ -100,7 +100,7 @@ export async function generateSaltHexAsync(bytes = 32): Promise<string> {
 export async function sha256Hex(input: string): Promise<string> {
   const encoded = new TextEncoder().encode(input);
   const webCrypto = await getWebCrypto();
-  const digest = await webCrypto.subtle.digest('SHA-256', encoded);
+  const digest = await webCrypto.subtle.digest('SHA-256', new Uint8Array(encoded));
   return Array.from(new Uint8Array(digest))
     .map((b) => b.toString(16).padStart(2, '0'))
     .join('');

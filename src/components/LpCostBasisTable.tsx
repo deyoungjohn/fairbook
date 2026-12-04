@@ -238,7 +238,7 @@ export function LpCostBasisTable({
           <button
             type="submit"
             disabled={loading}
-            className="rounded-md bg-[#057bfc] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#2467fd] disabled:opacity-50"
+            className="rounded-md bg-[#2a8ffa] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1b7ef0] disabled:opacity-50"
           >
             {loading ? 'Loading...' : 'Reconcile'}
           </button>
@@ -267,7 +267,7 @@ export function LpCostBasisTable({
         </div>
         <div className="rounded-lg border border-slate-200/80 dark:border-neutral-800 bg-[#f5f8ff] dark:bg-slate-950/60 p-3">
           <div className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Remaining Basis</div>
-          <div className="mt-1 text-sm font-semibold tabular-nums text-[#057bfc]">
+          <div className="mt-1 text-sm font-semibold tabular-nums text-[#2a8ffa]">
             {fmtUsd(summary.remainingCostBasisUsd)}
           </div>
         </div>
@@ -350,7 +350,7 @@ export function LpCostBasisTable({
                       href={`https://solscan.io/tx/${ev.txHash}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-[#057bfc] hover:underline"
+                      className="text-[#2a8ffa] hover:underline"
                     >
                       {ev.txHash.slice(0, 8)}...
                     </a>

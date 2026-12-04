@@ -65,7 +65,7 @@ export function SiteHeader({ mode }: SiteHeaderProps) {
                 href={item.href}
                 className={`whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
                   scrolled
-                    ? 'text-slate-700 hover:bg-white hover:text-[#057bfc] dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white'
+                    ? 'text-slate-700 hover:bg-white hover:text-[#2a8ffa] dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white'
                     : 'text-white/95 hover:bg-white/15 hover:text-white'
                 }`}
               >
@@ -80,8 +80,8 @@ export function SiteHeader({ mode }: SiteHeaderProps) {
               href="/app"
               className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold shadow-sm transition-colors ${
                 scrolled
-                  ? 'bg-[#057bfc] text-white hover:bg-[#2467fd]'
-                  : 'bg-white text-[#057bfc] hover:bg-slate-50'
+                  ? 'bg-[#2a8ffa] text-white hover:bg-[#1b7ef0]'
+                  : 'bg-white text-[#2a8ffa] hover:bg-slate-50'
               }`}
             >
               Launch App
@@ -108,7 +108,7 @@ export function SiteHeader({ mode }: SiteHeaderProps) {
                 href={item.href}
                 className={`whitespace-nowrap text-sm font-medium transition-colors ${
                   active
-                    ? 'text-[#057bfc]'
+                    ? 'text-[#2a8ffa]'
                     : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
                 }`}
               >
@@ -122,7 +122,7 @@ export function SiteHeader({ mode }: SiteHeaderProps) {
           <ThemeToggle />
           <Link
             href="/app"
-            className="whitespace-nowrap rounded-full bg-[#057bfc] px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#2467fd]"
+            className="whitespace-nowrap rounded-full bg-[#2a8ffa] px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1b7ef0]"
           >
             Launch App
           </Link>

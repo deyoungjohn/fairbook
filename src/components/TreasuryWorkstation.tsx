@@ -169,7 +169,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
         <button
           type="button"
           onClick={loadDemoSnapshot}
-          className="rounded-lg bg-[#057bfc] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2467fd]"
+          className="rounded-lg bg-[#2a8ffa] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1b7ef0]"
         >
           Load Demo Snapshot
         </button>
@@ -264,7 +264,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
               const json = await generateSaltedAuditProofJson(liveReport, lpList);
               downloadFile(json, 'fairbook-audit-proof.json', 'application/json');
             }}
-            className="rounded-lg border border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-[#2467fd]/20"
+            className="rounded-lg border border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-[#1b7ef0]/20"
           >
             Export JSON Proof
           </button>
@@ -362,7 +362,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
 
         <div className="rounded-xl border border-slate-200/80 dark:border-neutral-800 bg-white shadow-sm dark:bg-[#0a0a0a] p-4">
           <div className="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Realizable Ratio</div>
-          <div className="mt-1 text-xl font-bold tabular-nums text-[#057bfc]">
+          <div className="mt-1 text-xl font-bold tabular-nums text-[#2a8ffa]">
             {(v.realizableRatio * 100).toFixed(2)}%
           </div>
           <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">

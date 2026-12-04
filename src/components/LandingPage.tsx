@@ -5,13 +5,14 @@ import { useState } from 'react';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 
-const PARTNERS = [
-  'CoinGecko Analyst',
-  'Helius DAS',
-  'Solana Mainnet',
-  'Marinade DAO',
-  'Jupiter',
-  'Jito Network',
+const PARTNERS: Array<{ first: string; second: string; style: string }> = [
+  { first: 'Coin', second: 'Gecko', style: 'tracking-tight' },
+  { first: 'Gecko', second: 'Terminal', style: 'tracking-tight' },
+  { first: 'HELIUS', second: '', style: 'tracking-[0.18em] uppercase text-xs' },
+  { first: 'SOLANA', second: '', style: 'tracking-[0.22em] uppercase text-xs' },
+  { first: 'Marinade', second: '.finance', style: 'tracking-tight' },
+  { first: 'JUPITER', second: '', style: 'tracking-[0.16em] uppercase text-xs' },
+  { first: 'JITO', second: 'NETWORK', style: 'tracking-[0.14em] uppercase text-xs' },
 ];
 
 const VALUE_PROPS = [
@@ -74,15 +75,47 @@ type IntegrationTab = 'All' | 'Pricing' | 'On-Chain' | 'Accounting' | 'Attestati
 const INTEGRATION_RAIL: {
   name: string;
   category: Exclude<IntegrationTab, 'All'>;
-  short: string;
+  kind: 'wordmark' | 'image' | 'csv' | 'memo';
+  label?: string;
+  src?: string;
 }[] = [
-  { name: 'CoinGecko', category: 'Pricing', short: 'CG' },
-  { name: 'GeckoTerminal', category: 'Pricing', short: 'GT' },
-  { name: 'Helius DAS', category: 'On-Chain', short: 'HL' },
-  { name: 'Solana RPC', category: 'On-Chain', short: 'SOL' },
-  { name: 'GAAP CSV', category: 'Accounting', short: 'CSV' },
-  { name: 'SPL Memo', category: 'Attestation', short: 'MEMO' },
+  { name: 'CoinGecko', category: 'Pricing', kind: 'wordmark', label: 'CG' },
+  { name: 'GeckoTerminal', category: 'Pricing', kind: 'wordmark', label: 'GT' },
+  { name: 'Helius DAS', category: 'On-Chain', kind: 'wordmark', label: 'HL' },
+  { name: 'Solana RPC', category: 'On-Chain', kind: 'image', src: '/icons/tokens/sol.svg' },
+  { name: 'GAAP CSV', category: 'Accounting', kind: 'csv' },
+  { name: 'SPL Memo', category: 'Attestation', kind: 'memo' },
 ];
+
+function IntegrationBadge({ item }: { item: (typeof INTEGRATION_RAIL)[number] }) {
+  if (item.kind === 'image' && item.src) {
+    return (
+      /* eslint-disable-next-line @next/next/no-img-element */
+      <img src={item.src} alt={item.name} className="h-6 w-6 object-contain" />
+    );
+  }
+  if (item.kind === 'csv') {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-5 w-5 text-[#2a8ffa]">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <path d="M14 2v6h6M8 13h8M8 17h5" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (item.kind === 'memo') {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-5 w-5 text-[#2a8ffa]">
+        <path d="M12 3l7 3v5c0 5-3.2 8.7-7 10-3.8-1.3-7-5-7-10V6l7-3z" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M9 12l2 2 4-4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  return (
+    <span className="text-xs font-extrabold tracking-tight text-slate-800 dark:text-white">
+      {item.label}
+    </span>
+  );
+}
 
 const FAQS = [
   {
@@ -119,8 +152,8 @@ export function LandingPage() {
     <div className="min-h-screen bg-[#f9f9f9] text-slate-900 dark:bg-black dark:text-slate-100">
       <SiteHeader mode="landing" />
 
-      {/* SECTION 1: Full-Bleed Azure-Sky Hero (Vibrant #057bfc in BOTH Light & Dark Mode) */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#057bfc] via-[#2a8ffa] to-[#f9f9f9] pt-28 pb-24 dark:from-[#057bfc] dark:via-[#2a8ffa] dark:to-black">
+      {/* SECTION 1: Full-Bleed Azure-Sky Hero (Vibrant #2a8ffa in BOTH Light & Dark Mode) */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#2a8ffa] via-[#2a8ffa] to-[#f9f9f9] pt-28 pb-24 dark:from-[#2a8ffa] dark:via-[#2a8ffa] dark:to-black">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_at_20%_25%,rgba(255,255,255,0.22),transparent_55%),radial-gradient(ellipse_at_78%_28%,rgba(255,255,255,0.18),transparent_50%)]"
@@ -142,13 +175,13 @@ export function LandingPage() {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href="/app"
-                  className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#057bfc] shadow-sm transition-colors hover:bg-slate-50"
+                  className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#2a8ffa] shadow-sm transition-colors hover:bg-slate-50"
                 >
                   Open Leaderboard
                 </Link>
                 <Link
                   href="/app/workstation"
-                  className="inline-flex items-center justify-center rounded-full bg-[#057bfc] px-6 py-3 text-sm font-semibold text-white ring-1 ring-white/35 transition-colors hover:bg-[#2467fd]"
+                  className="inline-flex items-center justify-center rounded-full bg-[#2a8ffa] px-6 py-3 text-sm font-semibold text-white ring-1 ring-white/35 transition-colors hover:bg-[#1b7ef0]"
                 >
                   Inspect Workstation
                 </Link>
@@ -162,7 +195,7 @@ export function LandingPage() {
                   {/* Mini Sidebar matching in-app SaaS shell */}
                   <div className="hidden border-r border-slate-200/80 bg-[#f9f9f9] p-4 dark:border-neutral-800 dark:bg-[#050505] sm:col-span-4 sm:block">
                     <div className="flex items-center gap-2 pb-4">
-                      <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#057bfc] text-[10px] font-bold text-white">
+                      <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#2a8ffa] text-[10px] font-bold text-white">
                         FB
                       </span>
                       <span className="text-xs font-semibold text-slate-900 dark:text-white">
@@ -170,7 +203,7 @@ export function LandingPage() {
                       </span>
                     </div>
                     <div className="space-y-1 text-xs">
-                      <div className="rounded-lg bg-[#057bfc] px-2.5 py-2 font-medium text-white">
+                      <div className="rounded-lg bg-[#2a8ffa] px-2.5 py-2 font-medium text-white">
                         Home
                       </div>
                       <div className="rounded-lg px-2.5 py-2 font-medium text-slate-600 dark:text-slate-400">
@@ -202,7 +235,7 @@ export function LandingPage() {
                           Du3Ysj1w...WXFmHN
                         </p>
                       </div>
-                      <span className="rounded-full bg-[#f5f8ff] px-2.5 py-1 text-[11px] font-semibold text-[#057bfc] dark:bg-[#111111]">
+                      <span className="rounded-full bg-[#f5f8ff] px-2.5 py-1 text-[11px] font-semibold text-[#2a8ffa] dark:bg-[#111111]">
                         ASC 820 Ready
                       </span>
                     </div>
@@ -216,7 +249,7 @@ export function LandingPage() {
                           $42.84M
                         </p>
                       </div>
-                      <div className="rounded-2xl bg-gradient-to-br from-[#057bfc] to-[#2467fd] p-3 text-white">
+                      <div className="rounded-2xl bg-gradient-to-br from-[#2a8ffa] to-[#1b7ef0] p-3 text-white">
                         <p className="text-[11px] font-medium text-white/85">Realizable LARV</p>
                         <p className="mt-1 text-base font-semibold tabular-nums">$36.91M</p>
                       </div>
@@ -232,15 +265,17 @@ export function LandingPage() {
 
                     <div className="mt-4 space-y-2">
                       {[
-                        { sym: 'SOL', level: 'Level 1', spot: '$28.10M', larv: '$27.42M', cut: '-2.4%' },
-                        { sym: 'mSOL', level: 'Level 1', spot: '$9.64M', larv: '$8.39M', cut: '-13.0%' },
-                        { sym: 'MNDE', level: 'Level 2', spot: '$5.10M', larv: '$1.10M', cut: '-78.4%' },
+                        { sym: 'SOL', icon: '/icons/tokens/sol.svg', level: 'Level 1', spot: '$28.10M', larv: '$27.42M', cut: '-2.4%' },
+                        { sym: 'mSOL', icon: '/icons/tokens/msol.svg', level: 'Level 1', spot: '$9.64M', larv: '$8.39M', cut: '-13.0%' },
+                        { sym: 'MNDE', icon: '/icons/daos/marinade.svg', level: 'Level 2', spot: '$5.10M', larv: '$1.10M', cut: '-78.4%' },
                       ].map((row) => (
                         <div
                           key={row.sym}
                           className="flex items-center justify-between rounded-xl border border-slate-100 bg-[#f9f9f9] px-3 py-2 text-xs dark:border-neutral-800 dark:bg-black"
                         >
                           <div className="flex items-center gap-2">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={row.icon} alt={row.sym} className="h-4 w-4 rounded-full object-contain" />
                             <span className="font-semibold text-slate-900 dark:text-white">
                               {row.sym}
                             </span>
@@ -273,13 +308,14 @@ export function LandingPage() {
         <p className="text-center text-xs font-medium text-slate-400 dark:text-slate-500">
           Powered by live on-chain and institutional market data
         </p>
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
-          {PARTNERS.map((name) => (
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-9 gap-y-4">
+          {PARTNERS.map((p) => (
             <span
-              key={name}
-              className="text-sm font-semibold tracking-tight text-slate-500 dark:text-slate-400"
+              key={p.first + p.second}
+              className={`inline-flex items-baseline gap-0.5 text-sm text-slate-500 dark:text-neutral-400 ${p.style}`}
             >
-              {name}
+              <strong className="font-bold text-slate-700 dark:text-neutral-200">{p.first}</strong>
+              {p.second && <span className="font-normal text-slate-400 dark:text-neutral-500">{p.second}</span>}
             </span>
           ))}
         </div>
@@ -307,15 +343,15 @@ export function LandingPage() {
               key={item.title}
               className={
                 item.featured
-                  ? 'flex flex-col justify-between rounded-3xl bg-gradient-to-br from-[#057bfc] to-[#2467fd] p-6 text-white shadow-lg shadow-[#057bfc]/20'
+                  ? 'flex flex-col justify-between rounded-3xl bg-gradient-to-br from-[#2a8ffa] to-[#1b7ef0] p-6 text-white shadow-lg shadow-[#2a8ffa]/20'
                   : 'flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-[#f5f8ff] p-6 text-slate-900 dark:border-neutral-800 dark:bg-[#111111] dark:text-slate-100'
               }
             >
               <div
                 className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ${
                   item.featured
-                    ? 'bg-white text-[#057bfc]'
-                    : 'bg-white text-[#057bfc] ring-1 ring-slate-200/80 dark:bg-[#0a0a0a] dark:ring-slate-700'
+                    ? 'bg-white text-[#2a8ffa]'
+                    : 'bg-white text-[#2a8ffa] ring-1 ring-slate-200/80 dark:bg-[#0a0a0a] dark:ring-slate-700'
                 }`}
               >
                 {item.icon}
@@ -398,7 +434,7 @@ export function LandingPage() {
                 { label: 'Headline Spot TVL', pct: '100%', val: '$42.84M', bar: 'bg-slate-400 dark:bg-slate-500' },
                 { label: 'DEX Exit Slippage', pct: '89%', val: '-$4.72M', bar: 'bg-amber-500' },
                 { label: 'Locked Token DLOM', pct: '86%', val: '-$1.21M', bar: 'bg-rose-500' },
-                { label: 'Realizable LARV', pct: '86%', val: '$36.91M', bar: 'bg-[#057bfc]' },
+                { label: 'Realizable LARV', pct: '86%', val: '$36.91M', bar: 'bg-[#2a8ffa]' },
               ].map((step) => (
                 <div key={step.label} className="space-y-1">
                   <div className="flex justify-between text-xs">
@@ -435,7 +471,7 @@ export function LandingPage() {
                   FL-001 DEX Gate Active
                 </p>
               </div>
-              <span className="rounded-full bg-[#057bfc] px-2.5 py-1 text-[11px] font-semibold text-white">
+              <span className="rounded-full bg-[#2a8ffa] px-2.5 py-1 text-[11px] font-semibold text-white">
                 Enforced
               </span>
             </div>
@@ -455,7 +491,7 @@ export function LandingPage() {
               <span className="rounded-full bg-white px-3 py-1.5 text-slate-700 ring-1 ring-slate-200/80 dark:bg-[#0a0a0a] dark:text-slate-200 dark:ring-slate-700">
                 CSV
               </span>
-              <span className="rounded-full bg-[#057bfc] px-3.5 py-1.5 text-white">
+              <span className="rounded-full bg-[#2a8ffa] px-3.5 py-1.5 text-white">
                 Export Proof
               </span>
               <span className="rounded-full bg-white px-3 py-1.5 text-slate-700 ring-1 ring-slate-200/80 dark:bg-[#0a0a0a] dark:text-slate-200 dark:ring-slate-700">
@@ -517,7 +553,7 @@ export function LandingPage() {
                 onClick={() => setActiveTab(tab)}
                 className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                   activeTab === tab
-                    ? 'bg-[#057bfc] text-white'
+                    ? 'bg-[#2a8ffa] text-white'
                     : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
                 }`}
               >
@@ -538,8 +574,8 @@ export function LandingPage() {
                   dim ? 'opacity-35' : 'opacity-100'
                 }`}
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200/80 bg-white text-xs font-bold text-slate-700 shadow-xs dark:border-neutral-800 dark:bg-[#0a0a0a] dark:text-slate-200">
-                  {item.short}
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200/80 bg-white shadow-xs dark:border-neutral-800 dark:bg-[#0a0a0a]">
+                  <IntegrationBadge item={item} />
                 </div>
                 <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   {item.name}
@@ -550,11 +586,11 @@ export function LandingPage() {
 
           {/* Centered Fairbook Hub Square */}
           <div className="flex flex-col items-center gap-1.5 px-2">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#057bfc] to-[#2467fd] shadow-lg shadow-[#057bfc]/30">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2a8ffa] to-[#1b7ef0] shadow-lg shadow-[#2a8ffa]/30">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/fairbook-white.svg" alt="Fairbook" className="h-7 w-auto" />
             </div>
-            <span className="text-[11px] font-semibold text-[#057bfc]">Fairbook Core</span>
+            <span className="text-[11px] font-semibold text-[#2a8ffa]">Fairbook Core</span>
           </div>
 
           {rightIntegrations.map((item) => {
@@ -566,8 +602,8 @@ export function LandingPage() {
                   dim ? 'opacity-35' : 'opacity-100'
                 }`}
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200/80 bg-white text-xs font-bold text-slate-700 shadow-xs dark:border-neutral-800 dark:bg-[#0a0a0a] dark:text-slate-200">
-                  {item.short}
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200/80 bg-white shadow-xs dark:border-neutral-800 dark:bg-[#0a0a0a]">
+                  <IntegrationBadge item={item} />
                 </div>
                 <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   {item.name}
@@ -595,7 +631,7 @@ export function LandingPage() {
               onClick={() => setRoadmapMode('p1')}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                 roadmapMode === 'p1'
-                  ? 'bg-[#057bfc] text-white'
+                  ? 'bg-[#2a8ffa] text-white'
                   : 'text-slate-600 dark:text-slate-300'
               }`}
             >
@@ -606,7 +642,7 @@ export function LandingPage() {
               onClick={() => setRoadmapMode('p2')}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                 roadmapMode === 'p2'
-                  ? 'bg-[#057bfc] text-white'
+                  ? 'bg-[#2a8ffa] text-white'
                   : 'text-slate-600 dark:text-slate-300'
               }`}
             >
@@ -627,7 +663,7 @@ export function LandingPage() {
             <div className="mt-6 flex items-center justify-between gap-4 border-b border-slate-200/80 pb-6 dark:border-neutral-800">
               <Link
                 href="/app"
-                className="inline-flex rounded-full bg-[#057bfc] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2467fd]"
+                className="inline-flex rounded-full bg-[#2a8ffa] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1b7ef0]"
               >
                 Launch App Now
               </Link>
@@ -656,7 +692,7 @@ export function LandingPage() {
             <div className="mt-6 flex items-center justify-between gap-4 border-b border-slate-200/80 pb-6 dark:border-neutral-800">
               <Link
                 href="/docs"
-                className="inline-flex rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:border-[#057bfc] hover:text-[#057bfc] dark:border-neutral-800 dark:bg-[#111111] dark:text-white dark:hover:border-[#057bfc]"
+                className="inline-flex rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:border-[#2a8ffa] hover:text-[#2a8ffa] dark:border-neutral-800 dark:bg-[#111111] dark:text-white dark:hover:border-[#2a8ffa]"
               >
                 Read Technical Docs
               </Link>
@@ -733,12 +769,12 @@ export function LandingPage() {
                 <span className="text-sm font-semibold text-slate-900 dark:text-white">
                   DeFi Risk Committees
                 </span>
-                <span className="text-xs font-semibold text-[#057bfc]">12 DAOs + 24 SOL Corps</span>
+                <span className="text-xs font-semibold text-[#2a8ffa]">12 DAOs + 24 SOL Corps</span>
               </div>
             </div>
           </div>
 
-          {/* Column 3: Compact Light Card + Tall #057bfc Azure Card */}
+          {/* Column 3: Compact Light Card + Tall #2a8ffa Azure Card */}
           <div className="flex flex-col gap-5">
             <div className="rounded-3xl border border-slate-200/80 bg-white p-6 dark:border-neutral-800 dark:bg-[#0a0a0a]">
               <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -749,7 +785,7 @@ export function LandingPage() {
                 Tax &amp; Cost-Basis Ops
               </p>
             </div>
-            <div className="flex flex-1 flex-col justify-between rounded-3xl bg-gradient-to-br from-[#057bfc] to-[#2467fd] p-7 text-white shadow-lg shadow-[#057bfc]/20">
+            <div className="flex flex-1 flex-col justify-between rounded-3xl bg-gradient-to-br from-[#2a8ffa] to-[#1b7ef0] p-7 text-white shadow-lg shadow-[#2a8ffa]/20">
               <p className="text-sm leading-relaxed text-white/95">
                 &ldquo;Toggle locked-token DLOM assumptions and weekend NYSE equity closes in under
                 50ms client-side—without waiting on a fresh RPC or API round-trip during live
@@ -777,7 +813,7 @@ export function LandingPage() {
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <div className="flex h-full flex-col justify-between rounded-3xl bg-gradient-to-br from-[#057bfc] to-[#2467fd] p-7 text-center text-white shadow-lg shadow-[#057bfc]/20">
+            <div className="flex h-full flex-col justify-between rounded-3xl bg-gradient-to-br from-[#2a8ffa] to-[#1b7ef0] p-7 text-center text-white shadow-lg shadow-[#2a8ffa]/20">
               <div className="flex flex-col items-center">
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/20 text-xl font-bold text-white">
                   ?
@@ -793,7 +829,7 @@ export function LandingPage() {
               <div className="mt-7">
                 <Link
                   href="/docs"
-                  className="inline-flex w-full items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#057bfc] transition-colors hover:bg-slate-50"
+                  className="inline-flex w-full items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#2a8ffa] transition-colors hover:bg-slate-50"
                 >
                   Read Documentation
                 </Link>
@@ -816,7 +852,7 @@ export function LandingPage() {
                     className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-slate-900 dark:text-white"
                   >
                     <span>{faq.q}</span>
-                    <span className="shrink-0 text-lg font-medium text-[#057bfc]">
+                    <span className="shrink-0 text-lg font-medium text-[#2a8ffa]">
                       {isOpen ? '−' : '+'}
                     </span>
                   </button>
@@ -833,7 +869,7 @@ export function LandingPage() {
       </section>
 
       {/* SECTION 9: Edge-to-Edge Full-Bleed Cobalt CTA Banner Flush Above Footer */}
-      <section className="mt-8 w-full bg-gradient-to-r from-[#057bfc] via-[#1a71fd] to-[#2467fd] px-6 py-20 text-center text-white">
+      <section className="mt-8 w-full bg-gradient-to-r from-[#2a8ffa] via-[#2a8ffa] to-[#1b7ef0] px-6 py-20 text-center text-white">
         <div className="mx-auto max-w-2xl">
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
             Turn headline Spot TVL into{' '}
@@ -846,7 +882,7 @@ export function LandingPage() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/app"
-              className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#057bfc] shadow-sm transition-colors hover:bg-slate-50"
+              className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#2a8ffa] shadow-sm transition-colors hover:bg-slate-50"
             >
               Open Fairbook App
             </Link>

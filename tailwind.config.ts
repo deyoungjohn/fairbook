@@ -12,8 +12,8 @@ const config: Config = {
       },
       colors: {
         brand: {
-          primary: '#057bfc',
-          secondary: '#2467fd',
+          primary: '#2a8ffa',
+          secondary: '#1b7ef0',
           sky: '#2a8ffa',
         },
         surface: {
