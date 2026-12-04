@@ -135,16 +135,16 @@ export function LarvWaterfallChart({ waterfall }: LarvWaterfallChartProps) {
   const yPos = (val: number) => topPad + chartHeight - (val / scaleMax) * chartHeight;
 
   return (
-    <div className="rounded-xl border border-slate-800 bg-[#0f1522] p-5">
+    <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white shadow-sm dark:bg-[#111827] p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-base font-semibold text-white">Spot-vs.-LARV Waterfall Bridge</h2>
-          <p className="text-xs text-slate-400">
+          <h2 className="text-base font-semibold text-slate-900 dark:text-white">Spot-vs.-LARV Waterfall Bridge</h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Decomposes headline Spot NAV into Liquidity-Adjusted Realizable Value across ASC 820 tiers.
           </p>
         </div>
         <div className="flex items-center gap-4 text-xs">
-          <span className="inline-flex items-center gap-1.5 text-emerald-400">
+          <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
             <span className="h-2.5 w-2.5 rounded-sm bg-emerald-500" />
             Spot / Realizable LARV
           </span>
@@ -172,7 +172,7 @@ export function LarvWaterfallChart({ waterfall }: LarvWaterfallChartProps) {
                 x2={totalWidth}
                 y1={y}
                 y2={y}
-                stroke="#1e293b"
+                className="stroke-slate-200 dark:stroke-slate-800"
                 strokeDasharray="3 3"
                 strokeWidth={1}
               />
@@ -188,11 +188,11 @@ export function LarvWaterfallChart({ waterfall }: LarvWaterfallChartProps) {
 
             const fill =
               step.key === 'gross'
-                ? '#38bdf8'
+                ? '#057bfc'
                 : step.key === 'larv'
                   ? '#10b981'
                   : step.amount === 0
-                    ? '#334155'
+                    ? '#94a3b8'
                     : step.key === 'offhours' || step.key === 'locked'
                       ? '#f59e0b'
                       : '#f43f5e';
@@ -217,7 +217,7 @@ export function LarvWaterfallChart({ waterfall }: LarvWaterfallChartProps) {
                     x2={x}
                     y1={yPos(step.end)}
                     y2={yPos(step.end)}
-                    stroke="#475569"
+                    className="stroke-slate-300 dark:stroke-slate-600"
                     strokeDasharray="2 2"
                     strokeWidth={1}
                   />
@@ -237,7 +237,7 @@ export function LarvWaterfallChart({ waterfall }: LarvWaterfallChartProps) {
                   x={x + barWidth / 2}
                   y={Math.max(12, yTop - 6)}
                   textAnchor="middle"
-                  className="fill-slate-200 text-[10px] font-semibold"
+                  className="fill-slate-800 dark:fill-slate-200 text-[10px] font-semibold"
                 >
                   {valueLabel}
                 </text>
@@ -246,7 +246,7 @@ export function LarvWaterfallChart({ waterfall }: LarvWaterfallChartProps) {
                   x={x + barWidth / 2}
                   y={topPad + chartHeight + 16}
                   textAnchor="middle"
-                  className="fill-slate-300 text-[10px] font-medium"
+                  className="fill-slate-600 dark:fill-slate-300 text-[10px] font-medium"
                 >
                   {step.shortLabel}
                 </text>

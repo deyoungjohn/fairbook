@@ -1,9 +1,5 @@
-import { LeaderboardTable } from '@/components/LeaderboardTable';
-import { getLeaderboardData } from '@/lib/leaderboard';
+import { LandingPage } from '@/components/LandingPage';
 
-export const dynamic = 'force-dynamic';
-
-export default async function HomePage() {
-  const data = await getLeaderboardData();
-  return <LeaderboardTable initialData={data} />;
+export default function HomePage() {
+  return <LandingPage />;
 }
