@@ -75,7 +75,7 @@ export function AttestMemoButton({ report, lpSummaries = [] }: AttestMemoButtonP
 
       <Link
         href="/app/verifier"
-        className="rounded-full border border-[#057bfc]/30 bg-[#f5f8ff] px-3.5 py-1.5 text-xs font-semibold text-[#057bfc] transition-colors hover:bg-[#057bfc] hover:text-white dark:border-[#3b93ff]/30 dark:bg-[#161f31] dark:text-[#60a5fa] dark:hover:bg-[#057bfc] dark:hover:text-white"
+        className="rounded-full border border-[#057bfc]/30 bg-[#f5f8ff] px-3.5 py-1.5 text-xs font-semibold text-[#057bfc] transition-colors hover:bg-[#057bfc] hover:text-white dark:border-[#057bfc]/40 dark:bg-[#161f31] text-[#057bfc] dark:hover:bg-[#057bfc] dark:hover:text-white"
       >
         Preview in Verifier
       </Link>
@@ -87,7 +87,7 @@ export function AttestMemoButton({ report, lpSummaries = [] }: AttestMemoButtonP
             href={`https://solscan.io/tx/${txSig}`}
             target="_blank"
             rel="noreferrer"
-            className="font-mono text-[#057bfc] hover:underline dark:text-[#60a5fa]"
+            className="font-mono text-[#057bfc] hover:underline text-[#057bfc]"
           >
             Solscan
           </a>

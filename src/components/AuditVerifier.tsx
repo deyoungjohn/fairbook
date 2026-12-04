@@ -160,7 +160,7 @@ export function AuditVerifier({ txSig }: AuditVerifierProps) {
   return (
     <div className="space-y-6">
       {onchain.isDemo && (
-        <div className="rounded-xl border border-[#057bfc]/25 dark:border-sky-500/30 bg-[#f5f8ff] dark:bg-sky-500/10 px-4 py-3 text-xs text-[#057bfc] dark:text-sky-200">
+        <div className="rounded-xl border border-[#057bfc]/25 dark:border-[#057bfc]/30 bg-[#f5f8ff] dark:bg-[#057bfc]/10 px-4 py-3 text-xs text-[#057bfc] dark:text-slate-200">
           <strong>Demo Verification Mode:</strong> Loaded deterministic offline Solana Memo
           certificate and matching salted <code>fairbook-audit-proof.json</code>. Try clicking{' '}
           <strong>Simulate 1-Byte Tamper</strong> below.
@@ -224,12 +224,12 @@ export function AuditVerifier({ txSig }: AuditVerifierProps) {
               href={onchain.solscanUrl}
               target="_blank"
               rel="noreferrer"
-              className="text-xs font-medium text-[#057bfc] dark:text-[#60a5fa] hover:underline"
+              className="text-xs font-medium text-[#057bfc] hover:underline"
             >
               View on Solscan &rarr;
             </a>
           ) : (
-            <span className="rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-slate-600 dark:text-slate-300">
+            <span className="rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] text-slate-600 dark:text-slate-300">
               DEMO TX
             </span>
           )}
@@ -242,7 +242,7 @@ export function AuditVerifier({ txSig }: AuditVerifierProps) {
           </div>
           <div>
             <dt className="uppercase tracking-wider text-slate-500 dark:text-slate-400">Block Time (UTC)</dt>
-            <dd className="mt-1 font-mono text-slate-900 dark:text-slate-100">
+            <dd className="mt-1 text-slate-900 dark:text-slate-100">
               {onchain.blockTime
                 ? new Date(onchain.blockTime * 1000).toISOString()
                 : 'Pending'}
@@ -250,11 +250,11 @@ export function AuditVerifier({ txSig }: AuditVerifierProps) {
           </div>
           <div>
             <dt className="uppercase tracking-wider text-slate-500 dark:text-slate-400">Period ID</dt>
-            <dd className="mt-1 font-mono text-slate-900 dark:text-slate-100">{onchain.cert.period_id}</dd>
+            <dd className="mt-1 text-slate-900 dark:text-slate-100">{onchain.cert.period_id}</dd>
           </div>
           <div>
             <dt className="uppercase tracking-wider text-slate-500 dark:text-slate-400">Onchain Spot / LARV</dt>
-            <dd className="mt-1 font-mono font-semibold text-emerald-700 dark:text-emerald-300">
+            <dd className="mt-1 font-semibold text-emerald-700 dark:text-emerald-300">
               {fmtUsd(onchain.cert.spot_usd)} &rarr; {fmtUsd(onchain.cert.larv_usd)}
             </dd>
           </div>
@@ -264,7 +264,7 @@ export function AuditVerifier({ txSig }: AuditVerifierProps) {
           </div>
           <div>
             <dt className="uppercase tracking-wider text-slate-500 dark:text-slate-400">Onchain Merkle Root</dt>
-            <dd className="mt-1 break-all font-mono text-[#057bfc] dark:text-[#60a5fa]">{onchain.cert.merkle_root}</dd>
+            <dd className="mt-1 break-all font-mono text-[#057bfc]">{onchain.cert.merkle_root}</dd>
           </div>
         </dl>
 

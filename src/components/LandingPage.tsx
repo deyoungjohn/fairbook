@@ -18,84 +18,70 @@ const VALUE_PROPS = [
   {
     title: 'FASB ASU 2023-08 Ready',
     description:
-      'Classifies every Solana token into ASC 820 Level 1, 2, or 3 using live pool liquidity and anomalous-trade screening.',
+      'Classifies every Solana token into ASC 820 Level 1, 2, or 3 using live pool depth and anomalous-trade screening.',
     featured: false,
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-5 w-5">
+        <path d="M9 11l3 3L22 4" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" strokeLinecap="round" />
+      </svg>
+    ),
   },
   {
     title: 'Realizable LARV Haircuts',
     description:
       'Separates headline Spot TVL from Liquidity-Adjusted Realizable Value by modeling DEX exit slippage and unlock locks.',
     featured: true,
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-5 w-5">
+        <path d="M3 3v18h18" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M7 15l4-4 4 3 5-7" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
   },
   {
     title: 'Strict LP Cost Basis',
     description:
-      'Reconciles FIFO and Weighted Average LP basis on supported pools while gating unsupported DEXs with explicit coverage flags.',
+      'Reconciles FIFO and Weighted Average LP lots on supported pools while gating unsupported DEXs with explicit flags.',
     featured: false,
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-5 w-5">
+        <path d="M12 2L2 7l10 5 10-5-10-5z" strokeLinejoin="round" />
+        <path d="M2 17l10 5 10-5M2 12l10 5 10-5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
   },
   {
     title: 'On-Chain Memo Proof',
     description:
-      'Publishes a salted Merkle root via read-only spl-memo with zero fund custody so any auditor can verify 1-byte integrity.',
+      'Publishes a salted Merkle root via read-only spl-memo with zero fund custody for instant 1-byte tamper detection.',
     featured: false,
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-5 w-5">
+        <path
+          d="M12 3l7 3v5c0 5-3.2 8.7-7 10-3.8-1.3-7-5-7-10V6l7-3z"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path d="M9 12l2 2 4-4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
   },
 ];
 
 type IntegrationTab = 'All' | 'Pricing' | 'On-Chain' | 'Accounting' | 'Attestation';
 
-const INTEGRATION_ITEMS: { name: string; category: Exclude<IntegrationTab, 'All'>; tag: string }[] = [
-  { name: 'CoinGecko Analyst', category: 'Pricing', tag: 'CG' },
-  { name: 'GeckoTerminal DEX', category: 'Pricing', tag: 'GT' },
-  { name: 'Helius DAS RPC', category: 'On-Chain', tag: 'HL' },
-  { name: 'Solana Mainnet', category: 'On-Chain', tag: 'SOL' },
-  { name: 'GAAP / IFRS CSV', category: 'Accounting', tag: 'CSV' },
-  { name: 'Salted Merkle Proof', category: 'Attestation', tag: 'SHA' },
-  { name: 'SPL Memo v2', category: 'Attestation', tag: 'MEMO' },
-];
-
-const ROLE_PERSPECTIVES = [
-  {
-    role: 'DAO Treasury Stewards',
-    quote:
-      'Show delegates the exact gap between headline Spot TVL and realizable LARV before committing to a quarterly grant budget.',
-    metric: '-18.4% avg haircut surfaced',
-    variant: 'light' as const,
-  },
-  {
-    role: 'External CPA Auditors',
-    quote:
-      'Every position carries an ASC 820 Level 1/2/3 rationale, pool depth snapshot, and a deterministic SHA-256 Merkle proof.',
-    metric: '1-byte tamper detection',
-    variant: 'dark' as const,
-  },
-  {
-    role: 'Protocol Foundations',
-    quote:
-      'Toggle locked-token DLOM and weekend equity closes in under 50ms without waiting on a fresh API round-trip.',
-    metric: '<50ms client recompute',
-    variant: 'azure' as const,
-  },
-  {
-    role: 'DeFi Risk Committees',
-    quote:
-      'Benchmark Solana DAO treasuries side-by-side against CoinGecko Public Treasuries corporate benchmarks.',
-    metric: '12 DAOs + 24 Sol corps',
-    variant: 'light' as const,
-  },
-  {
-    role: 'Tax & Cost-Basis Ops',
-    quote:
-      'Export GAAP/IFRS CSV workpapers, JSON proof bundles, and printable PDF schedules straight from the workstation.',
-    metric: 'FIFO + Weighted Avg',
-    variant: 'light' as const,
-  },
-  {
-    role: 'Governance Delegates',
-    quote:
-      'Verify any attested NAV snapshot directly against Solana Mainnet with zero wallet custody or token approvals.',
-    metric: 'Read-only spl-memo',
-    variant: 'light' as const,
-  },
+const INTEGRATION_RAIL: {
+  name: string;
+  category: Exclude<IntegrationTab, 'All'>;
+  short: string;
+}[] = [
+  { name: 'CoinGecko', category: 'Pricing', short: 'CG' },
+  { name: 'GeckoTerminal', category: 'Pricing', short: 'GT' },
+  { name: 'Helius DAS', category: 'On-Chain', short: 'HL' },
+  { name: 'Solana RPC', category: 'On-Chain', short: 'SOL' },
+  { name: 'GAAP CSV', category: 'Accounting', short: 'CSV' },
+  { name: 'SPL Memo', category: 'Attestation', short: 'MEMO' },
 ];
 
 const FAQS = [
@@ -105,19 +91,19 @@ const FAQS = [
   },
   {
     q: 'How is LARV different from standard Spot TVL?',
-    a: 'Spot TVL multiplies token balance by headline spot price regardless of pool depth or lockups. LARV deducts simulated DEX exit slippage (depth-scaled) and Discounts for Lack of Marketability (DLOM) for locked or vesting allocations.',
+    a: 'Spot TVL multiplies token balance by headline spot price regardless of pool depth or lockups. LARV deducts simulated DEX exit slippage and Discounts for Lack of Marketability (DLOM) for locked or vesting allocations.',
   },
   {
     q: 'What happens when a wallet holds LP tokens from an unsupported DEX?',
-    a: 'Under the FL-001 DEX coverage gate, Fairbook only computes automated FIFO/Weighted Average basis on verified Raydium, Orca, and Meteora pools within supported date bounds. Unsupported LP positions are flagged explicitly rather than silently estimated.',
+    a: 'Under the FL-001 DEX coverage gate, Fairbook computes automated FIFO and Weighted Average basis on verified Raydium, Orca, and Meteora pools within supported date bounds. Unsupported LP positions are flagged explicitly rather than silently estimated.',
   },
   {
     q: 'How does Fairbook handle tokenized equities like TSLAx or SPYx on weekends?',
-    a: 'Tokenized equities follow NYSE market hours. When evaluated on weekends or US market holidays, Fairbook flags the off-hours state and lets auditors toggle between last NYSE close and 24/7 DEX spot price.',
+    a: 'Tokenized equities follow NYSE market hours. Outside regular market hours or on US holidays, Fairbook flags the off-hours state and lets auditors toggle between last NYSE close and 24/7 DEX spot price.',
   },
   {
     q: 'Is Fairbook a CPA firm or formal audit opinion?',
-    a: 'No. Fairbook is an audit-preparation and valuation-analytics workstation designed to produce structured ASC 820 workpapers and verifiable cryptographic proofs for finance teams and independent auditors.',
+    a: 'No. Fairbook is an audit-preparation and valuation-analytics workstation built to produce structured ASC 820 workpapers and verifiable cryptographic proofs for finance teams and independent auditors.',
   },
 ];
 
@@ -126,35 +112,31 @@ export function LandingPage() {
   const [roadmapMode, setRoadmapMode] = useState<'p1' | 'p2'>('p1');
   const [openFaq, setOpenFaq] = useState<number>(0);
 
-  const visibleIntegrations =
-    activeTab === 'All'
-      ? INTEGRATION_ITEMS
-      : INTEGRATION_ITEMS.filter((item) => item.category === activeTab);
+  const leftIntegrations = INTEGRATION_RAIL.slice(0, 3);
+  const rightIntegrations = INTEGRATION_RAIL.slice(3, 6);
 
   return (
     <div className="min-h-screen bg-[#f9f9f9] text-slate-900 dark:bg-[#0b0f17] dark:text-slate-100">
-      {/* SECTION 1: Full-Bleed Azure-Sky Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#057bfc] via-[#2a8ffa] to-[#f9f9f9] pb-20 dark:from-[#06244f] dark:via-[#0b3975] dark:to-[#0b0f17]">
-        {/* Subtle atmospheric cloud-like highlights matching reference */}
+      <SiteHeader mode="landing" />
+
+      {/* SECTION 1: Full-Bleed Azure-Sky Hero (Vibrant #057bfc in BOTH Light & Dark Mode) */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#057bfc] via-[#2a8ffa] to-[#f9f9f9] pt-28 pb-24 dark:from-[#057bfc] dark:via-[#2a8ffa] dark:to-[#0b0f17]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_at_22%_18%,rgba(255,255,255,0.22),transparent_55%),radial-gradient(ellipse_at_78%_30%,rgba(255,255,255,0.16),transparent_50%)]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_at_20%_25%,rgba(255,255,255,0.22),transparent_55%),radial-gradient(ellipse_at_78%_28%,rgba(255,255,255,0.18),transparent_50%)]"
         />
 
-        <SiteHeader mode="landing" />
-
-        <div className="relative z-10 mx-auto max-w-[1200px] px-6 pt-12 pb-8 lg:pt-16">
+        <div className="relative z-10 mx-auto max-w-[1200px] px-6 pt-6 lg:pt-10">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6 space-y-6">
-              <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-[54px] lg:leading-[1.08]">
+            <div className="lg:col-span-5 space-y-6">
+              <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-[52px] lg:leading-[1.08]">
                 Audit-Grade{' '}
                 <span className="font-serif italic font-normal">Fair-Value</span>{' '}
-                Accounting for Solana Treasuries
+                Accounting for Solana
               </h1>
-              <p className="max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
-                Turn raw Solana DAO balances into FASB ASU 2023-08 / ASC 820 schedules,
-                Liquidity-Adjusted Realizable Value (LARV) haircuts, and verifiable on-chain Memo
-                attestations.
+              <p className="max-w-md text-base leading-relaxed text-white/90">
+                Turn raw Solana DAO balances into FASB ASU 2023-08 / ASC 820 schedules, LARV
+                liquidity haircuts, and verifiable on-chain Memo attestations.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -162,82 +144,123 @@ export function LandingPage() {
                   href="/app"
                   className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#057bfc] shadow-sm transition-colors hover:bg-slate-50"
                 >
-                  Open DAO Leaderboard
+                  Open Leaderboard
                 </Link>
                 <Link
                   href="/app/workstation"
-                  className="inline-flex items-center justify-center rounded-full border border-white/35 bg-white/15 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/25"
+                  className="inline-flex items-center justify-center rounded-full bg-[#057bfc] px-6 py-3 text-sm font-semibold text-white ring-1 ring-white/35 transition-colors hover:bg-[#2467fd]"
                 >
                   Inspect Workstation
                 </Link>
               </div>
             </div>
 
-            {/* Right Elevated Dashboard Preview Card */}
-            <div className="lg:col-span-6">
-              <div className="rounded-3xl border border-white/40 bg-white/95 p-5 text-slate-900 shadow-[0_24px_60px_-15px_rgba(5,60,140,0.28)] backdrop-blur-md dark:border-slate-700/80 dark:bg-[#111827]/95 dark:text-slate-100">
-                <div className="flex items-center justify-between border-b border-slate-200/80 pb-3.5 dark:border-slate-800">
-                  <div>
-                    <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                      Treasury Snapshot · Marinade Reserve
-                    </p>
-                    <p className="font-mono text-xs text-slate-400 dark:text-slate-500">
-                      Du3Ysj...FmHN
-                    </p>
-                  </div>
-                  <span className="rounded-full bg-[#f5f8ff] px-3 py-1 text-xs font-semibold text-[#057bfc] dark:bg-[#161f31] dark:text-[#60a5fa]">
-                    ASC 820 Ready
-                  </span>
-                </div>
-
-                <div className="mt-4 grid grid-cols-3 gap-3">
-                  <div className="rounded-2xl bg-[#f5f8ff] p-3.5 dark:bg-[#161f31]">
-                    <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                      Headline Spot
-                    </p>
-                    <p className="mt-1 text-lg font-semibold tabular-nums text-slate-900 dark:text-white">
-                      $42.84M
-                    </p>
-                  </div>
-                  <div className="rounded-2xl bg-gradient-to-br from-[#057bfc] to-[#2467fd] p-3.5 text-white">
-                    <p className="text-[11px] font-medium text-white/80">Realizable LARV</p>
-                    <p className="mt-1 text-lg font-semibold tabular-nums">$36.91M</p>
-                  </div>
-                  <div className="rounded-2xl bg-[#f5f8ff] p-3.5 dark:bg-[#161f31]">
-                    <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                      Total Haircut
-                    </p>
-                    <p className="mt-1 text-lg font-semibold tabular-nums text-rose-600 dark:text-rose-400">
-                      -13.8%
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-4 space-y-2.5">
-                  {[
-                    { sym: 'SOL', level: 'Level 1', spot: '$28.10M', larv: '$27.42M', cut: '-2.4%' },
-                    { sym: 'mSOL', level: 'Level 1', spot: '$9.64M', larv: '$8.39M', cut: '-13.0%' },
-                    { sym: 'MNDE', level: 'Level 2', spot: '$5.10M', larv: '$1.10M', cut: '-78.4%' },
-                  ].map((row) => (
-                    <div
-                      key={row.sym}
-                      className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/70 px-3.5 py-2.5 text-xs dark:border-slate-800 dark:bg-slate-900/60"
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <span className="font-semibold text-slate-900 dark:text-white">{row.sym}</span>
-                        <span className="rounded-md bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600 ring-1 ring-slate-200/80 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">
-                          {row.level}
-                        </span>
+            {/* Right Elevated SaaS Dashboard Preview (Sidebar + Main Panel matching ref) */}
+            <div className="lg:col-span-7 lg:-mr-12">
+              <div className="overflow-hidden rounded-3xl border border-white/50 bg-white/95 text-slate-900 shadow-[0_28px_70px_-18px_rgba(5,60,140,0.32)] backdrop-blur-md dark:border-slate-700/80 dark:bg-[#111827]/95 dark:text-slate-100">
+                <div className="grid grid-cols-12">
+                  {/* Mini Sidebar matching in-app SaaS shell */}
+                  <div className="hidden border-r border-slate-200/80 bg-[#f9f9f9] p-4 dark:border-slate-800 dark:bg-[#0f1522] sm:col-span-4 sm:block">
+                    <div className="flex items-center gap-2 pb-4">
+                      <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#057bfc] text-[10px] font-bold text-white">
+                        FB
+                      </span>
+                      <span className="text-xs font-semibold text-slate-900 dark:text-white">
+                        Fairbook
+                      </span>
+                    </div>
+                    <div className="space-y-1 text-xs">
+                      <div className="rounded-lg bg-[#057bfc] px-2.5 py-2 font-medium text-white">
+                        App Home
                       </div>
-                      <div className="flex items-center gap-4 tabular-nums">
-                        <span className="text-slate-500 dark:text-slate-400">{row.spot}</span>
-                        <span className="font-semibold text-slate-900 dark:text-white">{row.larv}</span>
-                        <span className="w-12 text-right font-medium text-rose-600 dark:text-rose-400">
-                          {row.cut}
-                        </span>
+                      <div className="rounded-lg px-2.5 py-2 font-medium text-slate-600 dark:text-slate-400">
+                        Workstation
+                      </div>
+                      <div className="rounded-lg px-2.5 py-2 font-medium text-slate-600 dark:text-slate-400">
+                        Audit Verifier
+                      </div>
+                      <div className="pt-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                        Exports
+                      </div>
+                      <div className="rounded-lg px-2.5 py-1.5 text-slate-500 dark:text-slate-400">
+                        GAAP / IFRS CSV
+                      </div>
+                      <div className="rounded-lg px-2.5 py-1.5 text-slate-500 dark:text-slate-400">
+                        Salted JSON Proof
                       </div>
                     </div>
-                  ))}
+                  </div>
+
+                  {/* Mini Main Dashboard */}
+                  <div className="col-span-12 p-5 sm:col-span-8">
+                    <div className="flex items-center justify-between border-b border-slate-200/80 pb-3 dark:border-slate-800">
+                      <div>
+                        <p className="text-xs font-semibold text-slate-900 dark:text-white">
+                          Marinade Reserve
+                        </p>
+                        <p className="font-mono text-[11px] text-slate-400 dark:text-slate-500">
+                          Du3Ysj1w...WXFmHN
+                        </p>
+                      </div>
+                      <span className="rounded-full bg-[#f5f8ff] px-2.5 py-1 text-[11px] font-semibold text-[#057bfc] dark:bg-[#161f31]">
+                        ASC 820 Ready
+                      </span>
+                    </div>
+
+                    <div className="mt-4 grid grid-cols-3 gap-2.5">
+                      <div className="rounded-2xl bg-[#f5f8ff] p-3 dark:bg-[#161f31]">
+                        <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                          Spot NAV
+                        </p>
+                        <p className="mt-1 text-base font-semibold tabular-nums text-slate-900 dark:text-white">
+                          $42.84M
+                        </p>
+                      </div>
+                      <div className="rounded-2xl bg-gradient-to-br from-[#057bfc] to-[#2467fd] p-3 text-white">
+                        <p className="text-[11px] font-medium text-white/85">Realizable LARV</p>
+                        <p className="mt-1 text-base font-semibold tabular-nums">$36.91M</p>
+                      </div>
+                      <div className="rounded-2xl bg-[#f5f8ff] p-3 dark:bg-[#161f31]">
+                        <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                          Haircut
+                        </p>
+                        <p className="mt-1 text-base font-semibold tabular-nums text-rose-600 dark:text-rose-400">
+                          -13.8%
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-4 space-y-2">
+                      {[
+                        { sym: 'SOL', level: 'Level 1', spot: '$28.10M', larv: '$27.42M', cut: '-2.4%' },
+                        { sym: 'mSOL', level: 'Level 1', spot: '$9.64M', larv: '$8.39M', cut: '-13.0%' },
+                        { sym: 'MNDE', level: 'Level 2', spot: '$5.10M', larv: '$1.10M', cut: '-78.4%' },
+                      ].map((row) => (
+                        <div
+                          key={row.sym}
+                          className="flex items-center justify-between rounded-xl border border-slate-100 bg-[#f9f9f9] px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#0b0f17]"
+                        >
+                          <div className="flex items-center gap-2">
+                            <span className="font-semibold text-slate-900 dark:text-white">
+                              {row.sym}
+                            </span>
+                            <span className="rounded-md bg-white px-2 py-0.5 text-[10px] font-medium text-slate-600 ring-1 ring-slate-200/80 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700">
+                              {row.level}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-3 tabular-nums">
+                            <span className="text-slate-500 dark:text-slate-400">{row.spot}</span>
+                            <span className="font-semibold text-slate-900 dark:text-white">
+                              {row.larv}
+                            </span>
+                            <span className="w-11 text-right font-medium text-rose-600 dark:text-rose-400">
+                              {row.cut}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -247,14 +270,14 @@ export function LandingPage() {
 
       {/* SECTION 2: Monochrome Ecosystem & Data-Source Strip */}
       <section className="mx-auto max-w-[1200px] px-6 py-10">
-        <p className="text-center text-xs font-medium uppercase tracking-widest text-slate-400 dark:text-slate-500">
+        <p className="text-center text-xs font-medium text-slate-400 dark:text-slate-500">
           Powered by live on-chain and institutional market data
         </p>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
           {PARTNERS.map((name) => (
             <span
               key={name}
-              className="text-sm font-semibold tracking-tight text-slate-400 dark:text-slate-500"
+              className="text-sm font-semibold tracking-tight text-slate-500 dark:text-slate-400"
             >
               {name}
             </span>
@@ -262,16 +285,12 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* SECTION 3: 4-Column Value-Prop Grid with Split Header & Featured Cobalt Card */}
+      {/* SECTION 3: 4-Column Value-Prop Grid with Split Header & Top Icons */}
       <section className="mx-auto max-w-[1200px] px-6 py-16">
         <div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12">
           <div className="md:col-span-7">
             <h2 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-              Built for the gap between{' '}
-              <span className="font-serif italic font-normal text-[#057bfc] dark:text-[#60a5fa]">
-                spot price
-              </span>{' '}
-              and audit reality
+              Smarter Way to Audit Solana Treasuries
             </h2>
           </div>
           <div className="md:col-span-5">
@@ -292,99 +311,89 @@ export function LandingPage() {
                   : 'flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-[#f5f8ff] p-6 text-slate-900 dark:border-slate-800 dark:bg-[#161f31] dark:text-slate-100'
               }
             >
-              <div>
+              <div
+                className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ${
+                  item.featured
+                    ? 'bg-white text-[#057bfc]'
+                    : 'bg-white text-[#057bfc] ring-1 ring-slate-200/80 dark:bg-[#111827] dark:ring-slate-700'
+                }`}
+              >
+                {item.icon}
+              </div>
+              <div className="mt-8">
                 <h3
-                  className={`text-lg font-semibold tracking-tight ${
+                  className={`text-base font-semibold tracking-tight ${
                     item.featured ? 'text-white' : 'text-slate-900 dark:text-white'
                   }`}
                 >
                   {item.title}
                 </h3>
                 <p
-                  className={`mt-3 text-sm leading-relaxed ${
+                  className={`mt-2 text-sm leading-relaxed ${
                     item.featured ? 'text-white/90' : 'text-slate-600 dark:text-slate-300'
                   }`}
                 >
                   {item.description}
                 </p>
               </div>
-              <div className="mt-6">
-                <Link
-                  href="/docs"
-                  className={`inline-flex items-center text-xs font-semibold ${
-                    item.featured
-                      ? 'text-white underline-offset-4 hover:underline'
-                      : 'text-[#057bfc] hover:underline dark:text-[#60a5fa]'
-                  }`}
-                >
-                  Read specification →
-                </Link>
-              </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* SECTION 4: 2 + 3 Asymmetric Bento Feature Showcase */}
-      <section id="features" className="mx-auto max-w-[1200px] px-6 py-16">
+      {/* SECTION 4: 2 + 3 Asymmetric Bento Feature Showcase (Preview on TOP, Text at BOTTOM) */}
+      <section className="mx-auto max-w-[1200px] px-6 py-16">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-            One workstation from raw{' '}
-            <span className="font-serif italic font-normal text-[#057bfc] dark:text-[#60a5fa]">
-              on-chain balances
-            </span>{' '}
-            to verified workpapers
+            Features Built for Audit Readiness
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
             Every calculation runs transparently from CoinGecko Analyst pools and Helius DAS
-            balances, with deterministic exports ready for audit review.
+            balances, with deterministic exports ready for CPA review.
           </p>
         </div>
 
-        {/* Top 2 Wide Cards */}
+        {/* Top 2 Wide Bento Cards */}
         <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-2">
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-[#111827]">
-            <h3 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
-              ASC 820 Fair-Value Classification
-            </h3>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-              Automatically assigns Level 1, Level 2, or Level 3 per asset based on principal-market
-              pool liquidity, anomalous-trade ratios, and lock status.
-            </p>
-            <div className="mt-6 grid grid-cols-3 gap-3 rounded-2xl bg-[#f5f8ff] p-4 dark:bg-[#161f31]">
-              <div>
-                <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Level 1</p>
-                <p className="mt-1 text-lg font-semibold tabular-nums text-slate-900 dark:text-white">
-                  $35.81M
-                </p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">Active liquid pools</p>
+          <div className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#111827]">
+            <div className="rounded-2xl bg-[#f5f8ff] p-5 dark:bg-[#161f31]">
+              <div className="grid grid-cols-3 gap-3">
+                <div className="rounded-xl bg-white p-3.5 ring-1 ring-slate-200/70 dark:bg-[#111827] dark:ring-slate-800">
+                  <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Level 1</p>
+                  <p className="mt-1 text-lg font-semibold tabular-nums text-slate-900 dark:text-white">
+                    $35.81M
+                  </p>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">Active liquid pools</p>
+                </div>
+                <div className="rounded-xl bg-white p-3.5 ring-1 ring-slate-200/70 dark:bg-[#111827] dark:ring-slate-800">
+                  <p className="text-xs font-semibold text-amber-700 dark:text-amber-400">Level 2</p>
+                  <p className="mt-1 text-lg font-semibold tabular-nums text-slate-900 dark:text-white">
+                    $1.10M
+                  </p>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">Thin / off-hours</p>
+                </div>
+                <div className="rounded-xl bg-white p-3.5 ring-1 ring-slate-200/70 dark:bg-[#111827] dark:ring-slate-800">
+                  <p className="text-xs font-semibold text-rose-700 dark:text-rose-400">Level 3</p>
+                  <p className="mt-1 text-lg font-semibold tabular-nums text-slate-900 dark:text-white">
+                    $0.00M
+                  </p>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">Locked / illiquid</p>
+                </div>
               </div>
-              <div>
-                <p className="text-xs font-semibold text-amber-700 dark:text-amber-400">Level 2</p>
-                <p className="mt-1 text-lg font-semibold tabular-nums text-slate-900 dark:text-white">
-                  $1.10M
-                </p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">Thin / locked inputs</p>
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-rose-700 dark:text-rose-400">Level 3</p>
-                <p className="mt-1 text-lg font-semibold tabular-nums text-slate-900 dark:text-white">
-                  $0.00M
-                </p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">Unobservable</p>
-              </div>
+            </div>
+            <div className="mt-5">
+              <h3 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
+                ASC 820 Fair-Value Classification
+              </h3>
+              <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+                Assigns Level 1, Level 2, or Level 3 per asset based on principal-market pool
+                liquidity, anomalous-trade ratios, and lock status.
+              </p>
             </div>
           </div>
 
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-[#111827]">
-            <h3 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
-              Spot-to-LARV Waterfall &amp; Instant Toggles
-            </h3>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-              Inspect exact slippage and DLOM deductions per asset, and toggle lock assumptions or
-              weekend NYSE equity closes in under 50ms client-side.
-            </p>
-            <div className="mt-6 space-y-3 rounded-2xl bg-[#f5f8ff] p-4 dark:bg-[#161f31]">
+          <div className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#111827]">
+            <div className="space-y-3 rounded-2xl bg-[#f5f8ff] p-5 dark:bg-[#161f31]">
               {[
                 { label: 'Headline Spot TVL', pct: '100%', val: '$42.84M', bar: 'bg-slate-400 dark:bg-slate-500' },
                 { label: 'DEX Exit Slippage', pct: '89%', val: '-$4.72M', bar: 'bg-amber-500' },
@@ -404,150 +413,183 @@ export function LandingPage() {
                 </div>
               ))}
             </div>
+            <div className="mt-5">
+              <h3 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
+                Spot-to-LARV Waterfall &amp; Instant Toggles
+              </h3>
+              <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+                Inspect slippage and DLOM deductions per asset, and toggle lock assumptions or
+                weekend NYSE closes in under 50ms client-side.
+              </p>
+            </div>
           </div>
         </div>
 
-        {/* Bottom 3 Compact Cards */}
+        {/* Bottom 3 Compact Bento Cards (Preview on TOP, Text at BOTTOM) */}
         <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#111827]">
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
-              LP Cost-Basis Reconciler
-            </h3>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-              Switch between FIFO and Weighted Average lot accounting across verified Raydium, Orca,
-              and Meteora LP events.
-            </p>
-            <div className="mt-5 flex items-center justify-between rounded-xl bg-[#f5f8ff] px-3.5 py-2.5 text-xs dark:bg-[#161f31]">
-              <span className="font-medium text-slate-600 dark:text-slate-300">FL-001 DEX Gate</span>
-              <span className="font-semibold text-[#057bfc] dark:text-[#60a5fa]">Enforced</span>
+          <div className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#111827]">
+            <div className="flex items-center justify-between rounded-2xl bg-[#f5f8ff] px-4 py-5 text-xs dark:bg-[#161f31]">
+              <div>
+                <p className="font-semibold text-slate-900 dark:text-white">FIFO &amp; Weighted Avg</p>
+                <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                  FL-001 DEX Gate Active
+                </p>
+              </div>
+              <span className="rounded-full bg-[#057bfc] px-2.5 py-1 text-[11px] font-semibold text-white">
+                Enforced
+              </span>
+            </div>
+            <div className="mt-5">
+              <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+                LP Cost-Basis Reconciler
+              </h3>
+              <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+                Reconcile lot accounting across verified Raydium, Orca, and Meteora pools without
+                silent estimation.
+              </p>
             </div>
           </div>
 
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#111827]">
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
-              GAAP / IFRS Exports
-            </h3>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-              Download structured CSV schedules, canonical JSON Proof bundles, or print-ready PDF
-              workpapers in one click.
-            </p>
-            <div className="mt-5 flex gap-2 text-xs font-semibold">
-              <span className="rounded-lg bg-[#f5f8ff] px-2.5 py-1 text-[#057bfc] dark:bg-[#161f31] dark:text-[#60a5fa]">
+          <div className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#111827]">
+            <div className="flex flex-wrap items-center justify-center gap-2 rounded-2xl bg-[#f5f8ff] px-4 py-5 text-xs font-semibold dark:bg-[#161f31]">
+              <span className="rounded-full bg-white px-3 py-1.5 text-slate-700 ring-1 ring-slate-200/80 dark:bg-[#111827] dark:text-slate-200 dark:ring-slate-700">
                 CSV
               </span>
-              <span className="rounded-lg bg-[#f5f8ff] px-2.5 py-1 text-[#057bfc] dark:bg-[#161f31] dark:text-[#60a5fa]">
-                JSON Proof
+              <span className="rounded-full bg-[#057bfc] px-3.5 py-1.5 text-white">
+                Export Proof
               </span>
-              <span className="rounded-lg bg-[#f5f8ff] px-2.5 py-1 text-[#057bfc] dark:bg-[#161f31] dark:text-[#60a5fa]">
+              <span className="rounded-full bg-white px-3 py-1.5 text-slate-700 ring-1 ring-slate-200/80 dark:bg-[#111827] dark:text-slate-200 dark:ring-slate-700">
                 PDF
               </span>
             </div>
+            <div className="mt-5">
+              <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+                GAAP / IFRS Exports
+              </h3>
+              <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+                Download structured CSV workpapers, canonical JSON Proof bundles, or print-ready PDF
+                schedules in one click.
+              </p>
+            </div>
           </div>
 
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#111827]">
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
-              1-Byte Tamper Verifier
-            </h3>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-              Upload any Fairbook JSON Proof against its Solana Mainnet Memo signature to confirm
-              bit-for-bit Merkle root integrity.
-            </p>
-            <div className="mt-5 flex items-center justify-between rounded-xl bg-[#f5f8ff] px-3.5 py-2.5 font-mono text-xs dark:bg-[#161f31]">
-              <span className="text-slate-500 dark:text-slate-400">SHA-256 Root</span>
-              <span className="font-semibold text-emerald-700 dark:text-emerald-400">VERIFIED</span>
+          <div className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#111827]">
+            <div className="flex items-center justify-between rounded-2xl bg-[#f5f8ff] px-4 py-5 text-xs dark:bg-[#161f31]">
+              <div>
+                <p className="font-semibold text-slate-900 dark:text-white">SHA-256 Merkle Root</p>
+                <p className="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                  9f4a...c81e
+                </p>
+              </div>
+              <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-400 dark:ring-emerald-500/30">
+                VERIFIED
+              </span>
+            </div>
+            <div className="mt-5">
+              <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+                1-Byte Tamper Verifier
+              </h3>
+              <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+                Check any Fairbook JSON Proof against its Solana Mainnet Memo signature for
+                bit-for-bit integrity.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 5: Tabbed Integrations & Pipeline Rail */}
-      <section className="mx-auto max-w-[1200px] px-6 py-16">
-        <div className="rounded-3xl border border-slate-200/80 bg-white px-6 py-12 text-center shadow-sm dark:border-slate-800 dark:bg-[#111827]">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
-            Connected to the{' '}
-            <span className="font-serif italic font-normal text-[#057bfc] dark:text-[#60a5fa]">
-              Solana data stack
-            </span>
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-slate-600 dark:text-slate-400">
-            Live pricing, pool liquidity, anomalous-trade feeds, and wallet asset indexes flow into
-            a single SQLite-cached valuation pipeline.
-          </p>
+      {/* SECTION 5: Tabbed Integrations & Single Horizontal Icon Rail */}
+      <section className="mx-auto max-w-[1200px] px-6 py-16 text-center">
+        <h2 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+          Connect with the Solana data stack
+        </h2>
+        <p className="mx-auto mt-3 max-w-xl text-sm text-slate-600 dark:text-slate-400">
+          Live pricing, pool liquidity, anomalous-trade feeds, and wallet asset indexes flow into a
+          single SQLite-cached valuation pipeline.
+        </p>
 
-          <div className="mt-7 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full bg-[#f5f8ff] p-1.5 dark:bg-[#161f31]">
-            {(['All', 'Pricing', 'On-Chain', 'Accounting', 'Attestation'] as IntegrationTab[]).map(
-              (tab) => (
-                <button
-                  key={tab}
-                  type="button"
-                  onClick={() => setActiveTab(tab)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
-                    activeTab === tab
-                      ? 'bg-[#057bfc] text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
-                  }`}
-                >
-                  {tab}
-                </button>
-              ),
-            )}
-          </div>
+        <div className="mt-7 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-slate-200/80 bg-white p-1.5 dark:border-slate-800 dark:bg-[#111827]">
+          {(['All', 'Pricing', 'On-Chain', 'Accounting', 'Attestation'] as IntegrationTab[]).map(
+            (tab) => (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setActiveTab(tab)}
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                  activeTab === tab
+                    ? 'bg-[#057bfc] text-white'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                }`}
+              >
+                {tab}
+              </button>
+            ),
+          )}
+        </div>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            {visibleIntegrations.map((item, idx) => {
-              const isCenter = idx === Math.floor(visibleIntegrations.length / 2);
-              return (
-                <div
-                  key={item.name}
-                  className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-left transition-colors ${
-                    isCenter
-                      ? 'bg-gradient-to-br from-[#057bfc] to-[#2467fd] text-white shadow-md shadow-[#057bfc]/25'
-                      : 'border border-slate-200/80 bg-[#f9f9f9] text-slate-800 dark:border-slate-800 dark:bg-[#0b0f17] dark:text-slate-200'
-                  }`}
-                >
-                  <span
-                    className={`inline-flex h-9 w-9 items-center justify-center rounded-xl font-mono text-xs font-bold ${
-                      isCenter
-                        ? 'bg-white/20 text-white'
-                        : 'bg-[#f5f8ff] text-[#057bfc] dark:bg-[#161f31] dark:text-[#60a5fa]'
-                    }`}
-                  >
-                    {item.tag}
-                  </span>
-                  <div>
-                    <p className="text-xs font-semibold">{item.name}</p>
-                    <p
-                      className={`text-[11px] ${
-                        isCenter ? 'text-white/80' : 'text-slate-500 dark:text-slate-400'
-                      }`}
-                    >
-                      {item.category}
-                    </p>
-                  </div>
+        {/* Single Horizontal Icon Rail Flanking Centered Fairbook Hub */}
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-4 sm:gap-5">
+          {leftIntegrations.map((item) => {
+            const dim = activeTab !== 'All' && item.category !== activeTab;
+            return (
+              <div
+                key={item.name}
+                className={`flex flex-col items-center gap-1.5 transition-opacity ${
+                  dim ? 'opacity-35' : 'opacity-100'
+                }`}
+              >
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200/80 bg-white text-xs font-bold text-slate-700 shadow-xs dark:border-slate-800 dark:bg-[#111827] dark:text-slate-200">
+                  {item.short}
                 </div>
-              );
-            })}
+                <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                  {item.name}
+                </span>
+              </div>
+            );
+          })}
+
+          {/* Centered Fairbook Hub Square */}
+          <div className="flex flex-col items-center gap-1.5 px-2">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#057bfc] to-[#2467fd] shadow-lg shadow-[#057bfc]/30">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/fairbook-white.svg" alt="Fairbook" className="h-7 w-auto" />
+            </div>
+            <span className="text-[11px] font-semibold text-[#057bfc]">Fairbook Core</span>
           </div>
+
+          {rightIntegrations.map((item) => {
+            const dim = activeTab !== 'All' && item.category !== activeTab;
+            return (
+              <div
+                key={item.name}
+                className={`flex flex-col items-center gap-1.5 transition-opacity ${
+                  dim ? 'opacity-35' : 'opacity-100'
+                }`}
+              >
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200/80 bg-white text-xs font-bold text-slate-700 shadow-xs dark:border-slate-800 dark:bg-[#111827] dark:text-slate-200">
+                  {item.short}
+                </div>
+                <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                  {item.name}
+                </span>
+              </div>
+            );
+          })}
         </div>
       </section>
 
-      {/* SECTION 6: 2-Column Access & Roadmap Tiers with Toggle */}
-      <section className="mx-auto max-w-[1200px] px-6 py-16">
-        <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
-          <div>
-            <h2 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
-              Open verification today,{' '}
-              <span className="font-serif italic font-normal text-[#057bfc] dark:text-[#60a5fa]">
-                institutional scale
-              </span>{' '}
-              ahead
-            </h2>
-            <p className="mt-2 max-w-xl text-sm text-slate-600 dark:text-slate-400">
-              Every P1 valuation, export, and attestation feature is open in the app right now.
-            </p>
-          </div>
+      {/* SECTION 6: 2-Column Access & Roadmap Tiers (Centered Header + 2 Light Cards matching ref) */}
+      <section className="mx-auto max-w-[1000px] px-6 py-16">
+        <div className="text-center">
+          <h2 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+            Open Access &amp; Institutional Roadmap
+          </h2>
+          <p className="mx-auto mt-3 max-w-lg text-sm text-slate-600 dark:text-slate-400">
+            Every P1 valuation, export, and attestation feature is live today. Institutional
+            multi-entity workflows are queued for P2.
+          </p>
 
-          <div className="inline-flex rounded-full border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-[#111827]">
+          <div className="mt-6 inline-flex rounded-full border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-[#111827]">
             <button
               type="button"
               onClick={() => setRoadmapMode('p1')}
@@ -574,144 +616,198 @@ export function LandingPage() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="rounded-3xl bg-gradient-to-br from-[#057bfc] to-[#2467fd] p-8 text-white shadow-lg shadow-[#057bfc]/20">
-            <p className="text-xs font-semibold uppercase tracking-wider text-white/80">
-              {roadmapMode === 'p1' ? 'Open Access · Live' : 'P1 Foundation Included'}
+          <div className="rounded-3xl border border-slate-200/80 bg-[#f5f8ff] p-7 dark:border-slate-800 dark:bg-[#111827]">
+            <h3 className="text-xl font-semibold text-slate-900 dark:text-white">
+              DAO Audit Workstation
+            </h3>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+              Full ASC 820 classification, LARV haircuts, LP cost-basis reconciliation, and Solana
+              Mainnet Memo attestation.
             </p>
-            <h3 className="mt-2 text-2xl font-semibold">DAO Audit Workstation</h3>
-            <p className="mt-2 text-sm text-white/90">
-              Full ASC 820 classification, LARV haircuts, LP cost-basis reconciliation, GAAP/IFRS
-              exports, and Solana Mainnet Memo attestation.
-            </p>
-            <ul className="mt-6 space-y-2.5 text-sm text-white/95">
-              <li>• Public 12-DAO Leaderboard + CoinGecko Corporate Benchmarks</li>
-              <li>• Live Helius DAS + CoinGecko Analyst valuation engine</li>
-              <li>• Instant &lt;50ms lock &amp; weekend-equity close toggles</li>
-              <li>• Salted Merkle Tree proof + 1-Byte Tamper Verifier</li>
-            </ul>
-            <div className="mt-8">
+            <div className="mt-6 flex items-center justify-between gap-4 border-b border-slate-200/80 pb-6 dark:border-slate-800">
               <Link
                 href="/app"
-                className="inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#057bfc] transition-colors hover:bg-slate-50"
+                className="inline-flex rounded-full bg-[#057bfc] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2467fd]"
               >
                 Launch App Now
               </Link>
+              <span className="text-lg font-semibold text-slate-900 dark:text-white">
+                {roadmapMode === 'p1' ? 'Open Access' : 'P1 Included'}
+              </span>
             </div>
+            <ul className="mt-6 grid grid-cols-1 gap-2.5 text-xs text-slate-700 dark:text-slate-300 sm:grid-cols-2">
+              <li>• 12-DAO Leaderboard</li>
+              <li>• Corporate Benchmarks</li>
+              <li>• &lt;50ms Client Toggles</li>
+              <li>• GAAP CSV &amp; PDF Export</li>
+              <li>• FL-001 LP DEX Gate</li>
+              <li>• 1-Byte Tamper Verifier</li>
+            </ul>
           </div>
 
-          <div className="rounded-3xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-[#111827]">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              {roadmapMode === 'p2' ? 'Active Engineering Roadmap' : 'P2 Institutional Expansion'}
-            </p>
-            <h3 className="mt-2 text-2xl font-semibold text-slate-900 dark:text-white">
-              Multi-Entity &amp; Scheduled Attestations
+          <div className="rounded-3xl border border-slate-200/80 bg-white p-7 dark:border-slate-800 dark:bg-[#111827]">
+            <h3 className="text-xl font-semibold text-slate-900 dark:text-white">
+              Institutional Governance
             </h3>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-              Built for foundations, multi-sig sub-DAOs, and accounting firms managing quarter-end
-              close across dozens of wallets.
+              Built for protocol foundations, multi-sig sub-DAOs, and accounting firms managing
+              quarter-end close across wallets.
             </p>
-            <ul className="mt-6 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
-              <li>• Multi-wallet consolidated treasury rollups &amp; Squads multisig labels</li>
-              <li>• Expanded CLMM/perps LP decoder coverage beyond Raydium/Orca/Meteora</li>
-              <li>• Automated quarter-end snapshot schedules &amp; ERP ledger webhooks</li>
-              <li>• Historical ASC 820 roll-forward (Level 3 reconciliation schedules)</li>
-            </ul>
-            <div className="mt-8">
+            <div className="mt-6 flex items-center justify-between gap-4 border-b border-slate-200/80 pb-6 dark:border-slate-800">
               <Link
                 href="/docs"
-                className="inline-flex rounded-full border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:border-[#057bfc] hover:text-[#057bfc] dark:border-slate-700 dark:text-slate-100 dark:hover:border-[#60a5fa] dark:hover:text-[#60a5fa]"
+                className="inline-flex rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:border-[#057bfc] hover:text-[#057bfc] dark:border-slate-700 dark:bg-[#161f31] dark:text-white dark:hover:border-[#057bfc]"
               >
-                Explore Technical Docs
+                Read Technical Docs
               </Link>
+              <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+                P2 Roadmap
+              </span>
             </div>
+            <ul className="mt-6 grid grid-cols-1 gap-2.5 text-xs text-slate-700 dark:text-slate-300 sm:grid-cols-2">
+              <li>• Multi-Wallet Rollups</li>
+              <li>• Squads Multisig Labels</li>
+              <li>• Expanded CLMM Decoders</li>
+              <li>• Scheduled Attestations</li>
+              <li>• ERP Ledger Webhooks</li>
+              <li>• Level 3 Roll-Forwards</li>
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* SECTION 7: 3-Column Editorial Spotlight Mosaic (with Signature #0c0c0c & #057bfc Cards) */}
+      {/* SECTION 7: 3-Column Staggered Editorial Mosaic (matching ref placement) */}
       <section className="mx-auto max-w-[1200px] px-6 py-16">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-            Designed for every seat at the{' '}
-            <span className="font-serif italic font-normal text-[#057bfc] dark:text-[#60a5fa]">
-              treasury table
-            </span>
+            Designed for every seat at the treasury table
           </h2>
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+            Clear workpapers for stewards, auditors, delegates, and risk committees.
+          </p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {ROLE_PERSPECTIVES.map((card) => {
-            const cardClasses =
-              card.variant === 'dark'
-                ? 'bg-[#0c0c0c] text-white border border-slate-800'
-                : card.variant === 'azure'
-                  ? 'bg-[#057bfc] text-white border border-[#057bfc]'
-                  : 'bg-white text-slate-900 border border-slate-200/80 dark:bg-[#111827] dark:text-slate-100 dark:border-slate-800';
-            const subText =
-              card.variant === 'light'
-                ? 'text-slate-600 dark:text-slate-300'
-                : 'text-white/85';
-            const metricText =
-              card.variant === 'light'
-                ? 'text-[#057bfc] dark:text-[#60a5fa]'
-                : 'text-white';
-
-            return (
-              <div
-                key={card.role}
-                className={`flex flex-col justify-between rounded-3xl p-6 ${cardClasses}`}
-              >
-                <p className={`text-sm leading-relaxed ${subText}`}>&ldquo;{card.quote}&rdquo;</p>
-                <div className="mt-6 flex items-end justify-between border-t border-current/10 pt-4">
-                  <span className="text-sm font-semibold">{card.role}</span>
-                  <span className={`font-mono text-xs font-semibold tabular-nums ${metricText}`}>
-                    {card.metric}
-                  </span>
-                </div>
+          {/* Column 1: Tall Dark #0c0c0c Card + Compact Light Card */}
+          <div className="flex flex-col gap-5">
+            <div className="flex flex-1 flex-col justify-between rounded-3xl border border-slate-800 bg-[#0c0c0c] p-7 text-white">
+              <p className="text-sm leading-relaxed text-white/90">
+                &ldquo;Every position carries an ASC 820 Level 1, 2, or 3 rationale, principal-market
+                pool depth snapshot, and a deterministic SHA-256 salted Merkle proof ready for
+                independent audit verification.&rdquo;
+              </p>
+              <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-4">
+                <span className="text-sm font-semibold">External CPA Auditors</span>
+                <span className="text-xs font-medium text-white/75">1-byte tamper check</span>
               </div>
-            );
-          })}
+            </div>
+            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 dark:border-slate-800 dark:bg-[#111827]">
+              <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                &ldquo;Verify any attested NAV snapshot directly against Solana Mainnet with zero
+                wallet custody or token approvals.&rdquo;
+              </p>
+              <p className="mt-4 text-xs font-semibold text-slate-900 dark:text-white">
+                Governance Delegates
+              </p>
+            </div>
+          </div>
+
+          {/* Column 2: Compact Light Card + Tall Neutral Card */}
+          <div className="flex flex-col gap-5">
+            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 dark:border-slate-800 dark:bg-[#111827]">
+              <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                &ldquo;Show delegates the exact gap between headline Spot TVL and realizable LARV
+                before committing to a quarterly grant budget.&rdquo;
+              </p>
+              <p className="mt-4 text-xs font-semibold text-slate-900 dark:text-white">
+                DAO Treasury Stewards
+              </p>
+            </div>
+            <div className="flex flex-1 flex-col justify-between rounded-3xl border border-slate-200/80 bg-[#f5f8ff] p-7 dark:border-slate-800 dark:bg-[#161f31]">
+              <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                &ldquo;Benchmark 12 public Solana DAO treasuries side-by-side against CoinGecko
+                Public Treasuries corporate holdings, and export GAAP/IFRS CSV schedules with FIFO
+                and Weighted Average LP cost basis.&rdquo;
+              </p>
+              <div className="mt-8 flex items-center justify-between border-t border-slate-200/80 pt-4 dark:border-slate-700">
+                <span className="text-sm font-semibold text-slate-900 dark:text-white">
+                  DeFi Risk Committees
+                </span>
+                <span className="text-xs font-semibold text-[#057bfc]">12 DAOs + 24 SOL Corps</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Column 3: Compact Light Card + Tall #057bfc Azure Card */}
+          <div className="flex flex-col gap-5">
+            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 dark:border-slate-800 dark:bg-[#111827]">
+              <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                &ldquo;Export GAAP/IFRS CSV workpapers, JSON proof bundles, and printable PDF
+                schedules straight from the workstation.&rdquo;
+              </p>
+              <p className="mt-4 text-xs font-semibold text-slate-900 dark:text-white">
+                Tax &amp; Cost-Basis Ops
+              </p>
+            </div>
+            <div className="flex flex-1 flex-col justify-between rounded-3xl bg-gradient-to-br from-[#057bfc] to-[#2467fd] p-7 text-white shadow-lg shadow-[#057bfc]/20">
+              <p className="text-sm leading-relaxed text-white/95">
+                &ldquo;Toggle locked-token DLOM assumptions and weekend NYSE equity closes in under
+                50ms client-side—without waiting on a fresh RPC or API round-trip during live
+                governance reviews.&rdquo;
+              </p>
+              <div className="mt-8 flex items-center justify-between border-t border-white/15 pt-4">
+                <span className="text-sm font-semibold">Protocol Foundations</span>
+                <span className="text-xs font-medium text-white/85">&lt;50ms recompute</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* SECTION 8: 2-Column FAQ Section */}
-      <section className="mx-auto max-w-[1200px] px-6 py-16">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="flex h-full flex-col justify-between rounded-3xl bg-gradient-to-br from-[#057bfc] to-[#2467fd] p-8 text-white shadow-lg shadow-[#057bfc]/20">
-              <div>
-                <h2 className="text-3xl font-semibold tracking-tight">
-                  Have more questions?
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-white/90">
+      {/* SECTION 8: 2-Column FAQ Section with Centered Heading */}
+      <section className="mx-auto max-w-[1100px] px-6 py-16">
+        <div className="mx-auto max-w-xl text-center">
+          <h2 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+            Your questions answered
+          </h2>
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+            Key methodology, custody, and accounting scope answers for treasury teams.
+          </p>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <div className="flex h-full flex-col justify-between rounded-3xl bg-gradient-to-br from-[#057bfc] to-[#2467fd] p-7 text-center text-white shadow-lg shadow-[#057bfc]/20">
+              <div className="flex flex-col items-center">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/20 text-xl font-bold text-white">
+                  ?
+                </span>
+                <h3 className="mt-5 text-xl font-semibold tracking-tight">
+                  Do you have more questions?
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-white/90">
                   Review our full CoinGecko Analyst endpoint map, ASC 820 methodology, and Solana
-                  Memo schema in the technical documentation.
+                  Memo schema in the docs.
                 </p>
               </div>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-7">
                 <Link
                   href="/docs"
-                  className="inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#057bfc] transition-colors hover:bg-slate-50"
+                  className="inline-flex w-full items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#057bfc] transition-colors hover:bg-slate-50"
                 >
                   Read Documentation
-                </Link>
-                <Link
-                  href="/user-guide"
-                  className="inline-flex rounded-full border border-white/35 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20"
-                >
-                  User Guide
                 </Link>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-7 space-y-3">
+          <div className="lg:col-span-8 space-y-3">
             {FAQS.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
                 <div
                   key={faq.q}
-                  className="rounded-2xl border border-slate-200/80 bg-white dark:border-slate-800 dark:bg-[#111827]"
+                  className="rounded-2xl border border-slate-200/80 bg-[#f5f8ff]/60 dark:border-slate-800 dark:bg-[#111827]"
                 >
                   <button
                     type="button"
@@ -720,7 +816,7 @@ export function LandingPage() {
                     className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-slate-900 dark:text-white"
                   >
                     <span>{faq.q}</span>
-                    <span className="shrink-0 font-mono text-lg text-[#057bfc] dark:text-[#60a5fa]">
+                    <span className="shrink-0 text-lg font-medium text-[#057bfc]">
                       {isOpen ? '−' : '+'}
                     </span>
                   </button>
@@ -736,10 +832,10 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* SECTION 9: Full-Bleed Cobalt CTA Banner + 4-Column Footer */}
-      <section className="mx-auto max-w-[1200px] px-6 pb-20">
-        <div className="rounded-3xl bg-gradient-to-r from-[#057bfc] via-[#1c72fd] to-[#2467fd] px-8 py-14 text-center text-white shadow-xl shadow-[#057bfc]/20">
-          <h2 className="mx-auto max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
+      {/* SECTION 9: Edge-to-Edge Full-Bleed Cobalt CTA Banner Flush Above Footer */}
+      <section className="mt-8 w-full bg-gradient-to-r from-[#057bfc] via-[#1a71fd] to-[#2467fd] px-6 py-20 text-center text-white">
+        <div className="mx-auto max-w-2xl">
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
             Turn headline Spot TVL into{' '}
             <span className="font-serif italic font-normal">audit-ready</span> NAV
           </h2>
@@ -747,7 +843,7 @@ export function LandingPage() {
             Inspect the live 12-DAO Spot-vs.-LARV Leaderboard, test any Solana treasury wallet, or
             verify an attested Merkle proof in seconds.
           </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/app"
               className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#057bfc] shadow-sm transition-colors hover:bg-slate-50"

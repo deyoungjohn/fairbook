@@ -120,13 +120,13 @@ export function HoldingsAsc820Table({
                       <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{h.name}</div>
                       <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{h.classificationNote}</div>
                     </td>
-                    <td className="py-3 pr-4 text-right font-mono text-xs tabular-nums text-slate-700 dark:text-slate-200">
+                    <td className="py-3 pr-4 text-right text-xs tabular-nums text-slate-700 dark:text-slate-200">
                       {h.uiAmount.toLocaleString('en-US', { maximumFractionDigits: 4 })}
                     </td>
-                    <td className="py-3 pr-4 text-right font-mono text-xs tabular-nums text-slate-700 dark:text-slate-200">
+                    <td className="py-3 pr-4 text-right text-xs tabular-nums text-slate-700 dark:text-slate-200">
                       {fmtUsd(h.spotUsd)}
                     </td>
-                    <td className="py-3 pr-4 text-right font-mono text-xs tabular-nums text-slate-600 dark:text-slate-300">
+                    <td className="py-3 pr-4 text-right text-xs tabular-nums text-slate-600 dark:text-slate-300">
                       {fmtUsd(h.usableDepthUsd)}
                     </td>
                     <td className="py-3 pr-4">
@@ -149,10 +149,10 @@ export function HoldingsAsc820Table({
                         )}
                       </div>
                     </td>
-                    <td className="py-3 pr-4 text-right font-mono text-xs tabular-nums text-rose-700 dark:text-rose-300">
+                    <td className="py-3 pr-4 text-right text-xs tabular-nums text-rose-700 dark:text-rose-300">
                       {(h.haircutPct * 100).toFixed(1)}%
                     </td>
-                    <td className="py-3 pr-4 text-right font-mono text-xs font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
+                    <td className="py-3 pr-4 text-right text-xs font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
                       {fmtUsd(h.larvUsd)}
                     </td>
                     <td className="py-3 text-right">

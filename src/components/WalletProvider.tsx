@@ -183,7 +183,7 @@ export function WalletHeaderButton() {
     const addr = publicKey.toBase58();
     return (
       <div className="flex items-center gap-2">
-        <span className="rounded-full border border-[#057bfc]/25 bg-[#f5f8ff] px-3 py-1 font-mono text-xs text-[#057bfc] dark:border-[#3b93ff]/30 dark:bg-[#161f31] dark:text-[#60a5fa]">
+        <span className="rounded-full border border-[#057bfc]/25 bg-[#f5f8ff] px-3 py-1 font-mono text-xs text-[#057bfc] dark:border-[#057bfc]/40 dark:bg-[#161f31] dark:text-[#057bfc]">
           {walletName}: {addr.slice(0, 4)}...{addr.slice(-4)}
         </span>
         <button
@@ -209,7 +209,7 @@ export function WalletHeaderButton() {
       </button>
 
       {menuOpen && (
-        <div className="absolute right-0 z-30 mt-2 w-56 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl dark:border-slate-700 dark:bg-[#111827]">
+        <div className="absolute bottom-full left-0 z-30 mb-2 w-56 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl dark:border-slate-700 dark:bg-[#111827]">
           <div className="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Solana Wallets (Memo Only)
           </div>
@@ -234,7 +234,7 @@ export function WalletHeaderButton() {
                 <span
                   className={
                     installed
-                      ? 'text-[#057bfc] dark:text-[#60a5fa]'
+                      ? 'text-[#057bfc] dark:text-[#057bfc]'
                       : 'text-slate-400 dark:text-slate-500'
                   }
                 >
