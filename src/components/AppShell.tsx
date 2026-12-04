@@ -10,7 +10,7 @@ import { WalletHeaderButton } from '@/components/WalletProvider';
 const WORKSPACE_NAV = [
   {
     href: '/app',
-    label: 'App Home',
+    label: 'Home',
     exact: true,
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="h-4 w-4">
@@ -87,14 +87,14 @@ export function AppShell({ children }: { children: ReactNode }) {
             type="button"
             onClick={() => setMobileOpen(false)}
             aria-label="Close navigation"
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 lg:hidden"
+            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:text-neutral-400 dark:hover:bg-neutral-900 lg:hidden"
           >
             ✕
           </button>
         </div>
 
         <div className="space-y-1">
-          <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+          <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-neutral-500">
             Workspace
           </p>
           <nav aria-label="Workspace navigation" className="space-y-1">
@@ -112,10 +112,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                   className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
                     active
                       ? 'bg-[#057bfc] text-white shadow-sm'
-                      : 'text-slate-600 hover:bg-[#f5f8ff] hover:text-slate-900 dark:text-slate-300 dark:hover:bg-[#161f31] dark:hover:text-white'
+                      : 'text-slate-600 hover:bg-[#f5f8ff] hover:text-slate-900 dark:text-neutral-300 dark:hover:bg-neutral-900 dark:hover:text-white'
                   }`}
                 >
-                  <span className={active ? 'text-white' : 'text-slate-400 dark:text-slate-500'}>
+                  <span className={active ? 'text-white' : 'text-slate-400 dark:text-neutral-500'}>
                     {item.icon}
                   </span>
                   <span>{item.label}</span>
@@ -126,7 +126,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
 
         <div className="space-y-1">
-          <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+          <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-neutral-500">
             Resources
           </p>
           <nav aria-label="Resource navigation" className="space-y-1">
@@ -135,9 +135,9 @@ export function AppShell({ children }: { children: ReactNode }) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-[#f5f8ff] hover:text-slate-900 dark:text-slate-300 dark:hover:bg-[#161f31] dark:hover:text-white"
+                className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-[#f5f8ff] hover:text-slate-900 dark:text-neutral-300 dark:hover:bg-neutral-900 dark:hover:text-white"
               >
-                <span className="text-slate-400 dark:text-slate-500">{item.icon}</span>
+                <span className="text-slate-400 dark:text-neutral-500">{item.icon}</span>
                 <span>{item.label}</span>
               </Link>
             ))}
@@ -145,12 +145,12 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </div>
 
-      <div className="space-y-3 border-t border-slate-200/80 pt-4 dark:border-slate-800">
-        <div className="flex items-center justify-between gap-2 px-1">
-          <WalletHeaderButton />
+      <div className="space-y-3 border-t border-slate-200/80 pt-4 dark:border-neutral-900">
+        <div className="flex items-center justify-between px-1">
+          <span className="text-xs font-medium text-slate-500 dark:text-neutral-400">Theme</span>
           <ThemeToggle />
         </div>
-        <p className="px-1 text-[11px] leading-snug text-slate-400 dark:text-slate-500">
+        <p className="px-1 text-[11px] leading-snug text-slate-400 dark:text-neutral-500">
           Audit-preparation analytics only, not a CPA firm or formal audit opinion.
         </p>
       </div>
@@ -158,24 +158,24 @@ export function AppShell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen bg-[#f9f9f9] text-slate-900 dark:bg-[#0b0f17] dark:text-slate-100 lg:flex">
+    <div className="min-h-screen bg-[#f9f9f9] text-slate-900 dark:bg-black dark:text-slate-100 lg:flex">
       {/* Desktop Fixed SaaS Sidebar (No Top Nav Bar, No Footer) */}
-      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col lg:border-r lg:border-slate-200/80 lg:bg-white dark:lg:border-slate-800 dark:lg:bg-[#0f1522]">
+      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col lg:border-r lg:border-slate-200/80 lg:bg-white dark:lg:border-neutral-900 dark:lg:bg-[#050505]">
         {sidebarContent}
       </aside>
 
       {/* Mobile Drawer Trigger (only visible below lg) */}
-      <div className="flex items-center justify-between border-b border-slate-200/80 bg-white px-4 py-3 dark:border-slate-800 dark:bg-[#0f1522] lg:hidden">
+      <div className="flex items-center justify-between border-b border-slate-200/80 bg-white px-4 py-3 dark:border-neutral-900 dark:bg-[#050505] lg:hidden">
         <Link href="/" aria-label="Fairbook Home">
           <BrandMark size="sm" />
         </Link>
         <div className="flex items-center gap-2">
-          <ThemeToggle />
+          <WalletHeaderButton />
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Open sidebar menu"
-            className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200"
+            className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:border-neutral-800 dark:text-neutral-200"
           >
             Menu
           </button>
@@ -185,18 +185,23 @@ export function AppShell({ children }: { children: ReactNode }) {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/70 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 w-64 bg-white shadow-xl dark:bg-[#0f1522]">
+          <aside className="relative z-10 w-64 bg-white shadow-xl dark:bg-[#050505]">
             {sidebarContent}
           </aside>
         </div>
       )}
 
-      {/* Main App Content Area */}
-      <main className="min-w-0 flex-1 px-5 py-8 sm:px-8 lg:px-10 lg:py-9">
-        <div className="mx-auto w-full max-w-[1160px]">{children}</div>
+      {/* Main App Content Area with Top-Right Connect Wallet Action */}
+      <main className="min-w-0 flex-1 px-5 py-6 sm:px-8 lg:px-10 lg:py-7">
+        <div className="mx-auto w-full max-w-[1160px]">
+          <div className="mb-6 hidden items-center justify-end lg:flex">
+            <WalletHeaderButton />
+          </div>
+          {children}
+        </div>
       </main>
     </div>
   );

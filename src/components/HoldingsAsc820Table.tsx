@@ -39,8 +39,8 @@ export function HoldingsAsc820Table({
   const rows = activeTab === 'active' ? valuedHoldings : quarantinedDust;
 
   return (
-    <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white shadow-sm dark:bg-[#111827] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 dark:border-slate-800 pb-4">
+    <div className="rounded-xl border border-slate-200/80 dark:border-neutral-800 bg-white shadow-sm dark:bg-[#0a0a0a] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 dark:border-neutral-800 pb-4">
         <div>
           <h2 className="text-base font-semibold text-slate-900 dark:text-white">ASC 820 Holdings Classification</h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -48,7 +48,7 @@ export function HoldingsAsc820Table({
           </p>
         </div>
 
-        <div className="inline-flex rounded-lg border border-slate-200/80 dark:border-slate-800 bg-[#f5f8ff] dark:bg-[#0b0f17] p-1 text-xs">
+        <div className="inline-flex rounded-lg border border-slate-200/80 dark:border-neutral-800 bg-[#f5f8ff] dark:bg-black p-1 text-xs">
           <button
             type="button"
             onClick={() => setActiveTab('active')}
@@ -77,7 +77,7 @@ export function HoldingsAsc820Table({
       <div className="mt-4 overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-slate-200/80 dark:border-slate-800 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <tr className="border-b border-slate-200/80 dark:border-neutral-800 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
               <th className="pb-3 pr-4">Asset</th>
               <th className="pb-3 pr-4 text-right">Quantity</th>
               <th className="pb-3 pr-4 text-right">Spot NAV</th>
@@ -89,7 +89,7 @@ export function HoldingsAsc820Table({
               <th className="pb-3 text-right">Lock / Vesting</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70">
+          <tbody className="divide-y divide-slate-100 dark:divide-neutral-800/70">
             {rows.length === 0 ? (
               <tr>
                 <td colSpan={9} className="py-8 text-center text-xs text-slate-500 dark:text-slate-400">
@@ -104,7 +104,7 @@ export function HoldingsAsc820Table({
                   .includes('off-hours');
 
                 return (
-                  <tr key={h.mint} className="hover:bg-[#f5f8ff]/60 dark:bg-slate-900/40">
+                  <tr key={h.mint} className="hover:bg-[#f5f8ff]/60 dark:bg-[#111111]/40">
                     <td className="py-3 pr-4">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="font-semibold text-slate-900 dark:text-white">{h.symbol}</span>
