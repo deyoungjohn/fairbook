@@ -116,11 +116,11 @@ export function LandingPage() {
   const rightIntegrations = INTEGRATION_RAIL.slice(3, 6);
 
   return (
-    <div className="min-h-screen bg-[#f9f9f9] text-slate-900 dark:bg-[#0b0f17] dark:text-slate-100">
+    <div className="min-h-screen bg-[#f9f9f9] text-slate-900 dark:bg-black dark:text-slate-100">
       <SiteHeader mode="landing" />
 
       {/* SECTION 1: Full-Bleed Azure-Sky Hero (Vibrant #057bfc in BOTH Light & Dark Mode) */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#057bfc] via-[#2a8ffa] to-[#f9f9f9] pt-28 pb-24 dark:from-[#057bfc] dark:via-[#2a8ffa] dark:to-[#0b0f17]">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#057bfc] via-[#2a8ffa] to-[#f9f9f9] pt-28 pb-24 dark:from-[#057bfc] dark:via-[#2a8ffa] dark:to-black">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_at_20%_25%,rgba(255,255,255,0.22),transparent_55%),radial-gradient(ellipse_at_78%_28%,rgba(255,255,255,0.18),transparent_50%)]"
@@ -157,10 +157,10 @@ export function LandingPage() {
 
             {/* Right Elevated SaaS Dashboard Preview (Sidebar + Main Panel matching ref) */}
             <div className="lg:col-span-7 lg:-mr-12">
-              <div className="overflow-hidden rounded-3xl border border-white/50 bg-white/95 text-slate-900 shadow-[0_28px_70px_-18px_rgba(5,60,140,0.32)] backdrop-blur-md dark:border-slate-700/80 dark:bg-[#111827]/95 dark:text-slate-100">
+              <div className="overflow-hidden rounded-3xl border border-white/50 bg-white/95 text-slate-900 shadow-[0_28px_70px_-18px_rgba(5,60,140,0.32)] backdrop-blur-md dark:border-neutral-800/80 dark:bg-[#0a0a0a]/95 dark:text-slate-100">
                 <div className="grid grid-cols-12">
                   {/* Mini Sidebar matching in-app SaaS shell */}
-                  <div className="hidden border-r border-slate-200/80 bg-[#f9f9f9] p-4 dark:border-slate-800 dark:bg-[#0f1522] sm:col-span-4 sm:block">
+                  <div className="hidden border-r border-slate-200/80 bg-[#f9f9f9] p-4 dark:border-neutral-800 dark:bg-[#050505] sm:col-span-4 sm:block">
                     <div className="flex items-center gap-2 pb-4">
                       <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#057bfc] text-[10px] font-bold text-white">
                         FB
@@ -171,7 +171,7 @@ export function LandingPage() {
                     </div>
                     <div className="space-y-1 text-xs">
                       <div className="rounded-lg bg-[#057bfc] px-2.5 py-2 font-medium text-white">
-                        App Home
+                        Home
                       </div>
                       <div className="rounded-lg px-2.5 py-2 font-medium text-slate-600 dark:text-slate-400">
                         Workstation
@@ -193,7 +193,7 @@ export function LandingPage() {
 
                   {/* Mini Main Dashboard */}
                   <div className="col-span-12 p-5 sm:col-span-8">
-                    <div className="flex items-center justify-between border-b border-slate-200/80 pb-3 dark:border-slate-800">
+                    <div className="flex items-center justify-between border-b border-slate-200/80 pb-3 dark:border-neutral-800">
                       <div>
                         <p className="text-xs font-semibold text-slate-900 dark:text-white">
                           Marinade Reserve
@@ -202,13 +202,13 @@ export function LandingPage() {
                           Du3Ysj1w...WXFmHN
                         </p>
                       </div>
-                      <span className="rounded-full bg-[#f5f8ff] px-2.5 py-1 text-[11px] font-semibold text-[#057bfc] dark:bg-[#161f31]">
+                      <span className="rounded-full bg-[#f5f8ff] px-2.5 py-1 text-[11px] font-semibold text-[#057bfc] dark:bg-[#111111]">
                         ASC 820 Ready
                       </span>
                     </div>
 
                     <div className="mt-4 grid grid-cols-3 gap-2.5">
-                      <div className="rounded-2xl bg-[#f5f8ff] p-3 dark:bg-[#161f31]">
+                      <div className="rounded-2xl bg-[#f5f8ff] p-3 dark:bg-[#111111]">
                         <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                           Spot NAV
                         </p>
@@ -220,7 +220,7 @@ export function LandingPage() {
                         <p className="text-[11px] font-medium text-white/85">Realizable LARV</p>
                         <p className="mt-1 text-base font-semibold tabular-nums">$36.91M</p>
                       </div>
-                      <div className="rounded-2xl bg-[#f5f8ff] p-3 dark:bg-[#161f31]">
+                      <div className="rounded-2xl bg-[#f5f8ff] p-3 dark:bg-[#111111]">
                         <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                           Haircut
                         </p>
@@ -238,7 +238,7 @@ export function LandingPage() {
                       ].map((row) => (
                         <div
                           key={row.sym}
-                          className="flex items-center justify-between rounded-xl border border-slate-100 bg-[#f9f9f9] px-3 py-2 text-xs dark:border-slate-800 dark:bg-[#0b0f17]"
+                          className="flex items-center justify-between rounded-xl border border-slate-100 bg-[#f9f9f9] px-3 py-2 text-xs dark:border-neutral-800 dark:bg-black"
                         >
                           <div className="flex items-center gap-2">
                             <span className="font-semibold text-slate-900 dark:text-white">
@@ -308,14 +308,14 @@ export function LandingPage() {
               className={
                 item.featured
                   ? 'flex flex-col justify-between rounded-3xl bg-gradient-to-br from-[#057bfc] to-[#2467fd] p-6 text-white shadow-lg shadow-[#057bfc]/20'
-                  : 'flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-[#f5f8ff] p-6 text-slate-900 dark:border-slate-800 dark:bg-[#161f31] dark:text-slate-100'
+                  : 'flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-[#f5f8ff] p-6 text-slate-900 dark:border-neutral-800 dark:bg-[#111111] dark:text-slate-100'
               }
             >
               <div
                 className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ${
                   item.featured
                     ? 'bg-white text-[#057bfc]'
-                    : 'bg-white text-[#057bfc] ring-1 ring-slate-200/80 dark:bg-[#111827] dark:ring-slate-700'
+                    : 'bg-white text-[#057bfc] ring-1 ring-slate-200/80 dark:bg-[#0a0a0a] dark:ring-slate-700'
                 }`}
               >
                 {item.icon}
@@ -355,24 +355,24 @@ export function LandingPage() {
 
         {/* Top 2 Wide Bento Cards */}
         <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-2">
-          <div className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#111827]">
-            <div className="rounded-2xl bg-[#f5f8ff] p-5 dark:bg-[#161f31]">
+          <div className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-neutral-800 dark:bg-[#0a0a0a]">
+            <div className="rounded-2xl bg-[#f5f8ff] p-5 dark:bg-[#111111]">
               <div className="grid grid-cols-3 gap-3">
-                <div className="rounded-xl bg-white p-3.5 ring-1 ring-slate-200/70 dark:bg-[#111827] dark:ring-slate-800">
+                <div className="rounded-xl bg-white p-3.5 ring-1 ring-slate-200/70 dark:bg-[#0a0a0a] dark:ring-slate-800">
                   <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Level 1</p>
                   <p className="mt-1 text-lg font-semibold tabular-nums text-slate-900 dark:text-white">
                     $35.81M
                   </p>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400">Active liquid pools</p>
                 </div>
-                <div className="rounded-xl bg-white p-3.5 ring-1 ring-slate-200/70 dark:bg-[#111827] dark:ring-slate-800">
+                <div className="rounded-xl bg-white p-3.5 ring-1 ring-slate-200/70 dark:bg-[#0a0a0a] dark:ring-slate-800">
                   <p className="text-xs font-semibold text-amber-700 dark:text-amber-400">Level 2</p>
                   <p className="mt-1 text-lg font-semibold tabular-nums text-slate-900 dark:text-white">
                     $1.10M
                   </p>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400">Thin / off-hours</p>
                 </div>
-                <div className="rounded-xl bg-white p-3.5 ring-1 ring-slate-200/70 dark:bg-[#111827] dark:ring-slate-800">
+                <div className="rounded-xl bg-white p-3.5 ring-1 ring-slate-200/70 dark:bg-[#0a0a0a] dark:ring-slate-800">
                   <p className="text-xs font-semibold text-rose-700 dark:text-rose-400">Level 3</p>
                   <p className="mt-1 text-lg font-semibold tabular-nums text-slate-900 dark:text-white">
                     $0.00M
@@ -392,8 +392,8 @@ export function LandingPage() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#111827]">
-            <div className="space-y-3 rounded-2xl bg-[#f5f8ff] p-5 dark:bg-[#161f31]">
+          <div className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-neutral-800 dark:bg-[#0a0a0a]">
+            <div className="space-y-3 rounded-2xl bg-[#f5f8ff] p-5 dark:bg-[#111111]">
               {[
                 { label: 'Headline Spot TVL', pct: '100%', val: '$42.84M', bar: 'bg-slate-400 dark:bg-slate-500' },
                 { label: 'DEX Exit Slippage', pct: '89%', val: '-$4.72M', bar: 'bg-amber-500' },
@@ -427,8 +427,8 @@ export function LandingPage() {
 
         {/* Bottom 3 Compact Bento Cards (Preview on TOP, Text at BOTTOM) */}
         <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
-          <div className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#111827]">
-            <div className="flex items-center justify-between rounded-2xl bg-[#f5f8ff] px-4 py-5 text-xs dark:bg-[#161f31]">
+          <div className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-neutral-800 dark:bg-[#0a0a0a]">
+            <div className="flex items-center justify-between rounded-2xl bg-[#f5f8ff] px-4 py-5 text-xs dark:bg-[#111111]">
               <div>
                 <p className="font-semibold text-slate-900 dark:text-white">FIFO &amp; Weighted Avg</p>
                 <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
@@ -450,15 +450,15 @@ export function LandingPage() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#111827]">
-            <div className="flex flex-wrap items-center justify-center gap-2 rounded-2xl bg-[#f5f8ff] px-4 py-5 text-xs font-semibold dark:bg-[#161f31]">
-              <span className="rounded-full bg-white px-3 py-1.5 text-slate-700 ring-1 ring-slate-200/80 dark:bg-[#111827] dark:text-slate-200 dark:ring-slate-700">
+          <div className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-neutral-800 dark:bg-[#0a0a0a]">
+            <div className="flex flex-wrap items-center justify-center gap-2 rounded-2xl bg-[#f5f8ff] px-4 py-5 text-xs font-semibold dark:bg-[#111111]">
+              <span className="rounded-full bg-white px-3 py-1.5 text-slate-700 ring-1 ring-slate-200/80 dark:bg-[#0a0a0a] dark:text-slate-200 dark:ring-slate-700">
                 CSV
               </span>
               <span className="rounded-full bg-[#057bfc] px-3.5 py-1.5 text-white">
                 Export Proof
               </span>
-              <span className="rounded-full bg-white px-3 py-1.5 text-slate-700 ring-1 ring-slate-200/80 dark:bg-[#111827] dark:text-slate-200 dark:ring-slate-700">
+              <span className="rounded-full bg-white px-3 py-1.5 text-slate-700 ring-1 ring-slate-200/80 dark:bg-[#0a0a0a] dark:text-slate-200 dark:ring-slate-700">
                 PDF
               </span>
             </div>
@@ -473,8 +473,8 @@ export function LandingPage() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#111827]">
-            <div className="flex items-center justify-between rounded-2xl bg-[#f5f8ff] px-4 py-5 text-xs dark:bg-[#161f31]">
+          <div className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-neutral-800 dark:bg-[#0a0a0a]">
+            <div className="flex items-center justify-between rounded-2xl bg-[#f5f8ff] px-4 py-5 text-xs dark:bg-[#111111]">
               <div>
                 <p className="font-semibold text-slate-900 dark:text-white">SHA-256 Merkle Root</p>
                 <p className="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-400">
@@ -508,7 +508,7 @@ export function LandingPage() {
           single SQLite-cached valuation pipeline.
         </p>
 
-        <div className="mt-7 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-slate-200/80 bg-white p-1.5 dark:border-slate-800 dark:bg-[#111827]">
+        <div className="mt-7 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-slate-200/80 bg-white p-1.5 dark:border-neutral-800 dark:bg-[#0a0a0a]">
           {(['All', 'Pricing', 'On-Chain', 'Accounting', 'Attestation'] as IntegrationTab[]).map(
             (tab) => (
               <button
@@ -538,7 +538,7 @@ export function LandingPage() {
                   dim ? 'opacity-35' : 'opacity-100'
                 }`}
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200/80 bg-white text-xs font-bold text-slate-700 shadow-xs dark:border-slate-800 dark:bg-[#111827] dark:text-slate-200">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200/80 bg-white text-xs font-bold text-slate-700 shadow-xs dark:border-neutral-800 dark:bg-[#0a0a0a] dark:text-slate-200">
                   {item.short}
                 </div>
                 <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -566,7 +566,7 @@ export function LandingPage() {
                   dim ? 'opacity-35' : 'opacity-100'
                 }`}
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200/80 bg-white text-xs font-bold text-slate-700 shadow-xs dark:border-slate-800 dark:bg-[#111827] dark:text-slate-200">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200/80 bg-white text-xs font-bold text-slate-700 shadow-xs dark:border-neutral-800 dark:bg-[#0a0a0a] dark:text-slate-200">
                   {item.short}
                 </div>
                 <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -589,7 +589,7 @@ export function LandingPage() {
             multi-entity workflows are queued for P2.
           </p>
 
-          <div className="mt-6 inline-flex rounded-full border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-[#111827]">
+          <div className="mt-6 inline-flex rounded-full border border-slate-200 bg-white p-1 dark:border-neutral-800 dark:bg-[#0a0a0a]">
             <button
               type="button"
               onClick={() => setRoadmapMode('p1')}
@@ -616,7 +616,7 @@ export function LandingPage() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="rounded-3xl border border-slate-200/80 bg-[#f5f8ff] p-7 dark:border-slate-800 dark:bg-[#111827]">
+          <div className="rounded-3xl border border-slate-200/80 bg-[#f5f8ff] p-7 dark:border-neutral-800 dark:bg-[#0a0a0a]">
             <h3 className="text-xl font-semibold text-slate-900 dark:text-white">
               DAO Audit Workstation
             </h3>
@@ -624,7 +624,7 @@ export function LandingPage() {
               Full ASC 820 classification, LARV haircuts, LP cost-basis reconciliation, and Solana
               Mainnet Memo attestation.
             </p>
-            <div className="mt-6 flex items-center justify-between gap-4 border-b border-slate-200/80 pb-6 dark:border-slate-800">
+            <div className="mt-6 flex items-center justify-between gap-4 border-b border-slate-200/80 pb-6 dark:border-neutral-800">
               <Link
                 href="/app"
                 className="inline-flex rounded-full bg-[#057bfc] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2467fd]"
@@ -645,7 +645,7 @@ export function LandingPage() {
             </ul>
           </div>
 
-          <div className="rounded-3xl border border-slate-200/80 bg-white p-7 dark:border-slate-800 dark:bg-[#111827]">
+          <div className="rounded-3xl border border-slate-200/80 bg-white p-7 dark:border-neutral-800 dark:bg-[#0a0a0a]">
             <h3 className="text-xl font-semibold text-slate-900 dark:text-white">
               Institutional Governance
             </h3>
@@ -653,10 +653,10 @@ export function LandingPage() {
               Built for protocol foundations, multi-sig sub-DAOs, and accounting firms managing
               quarter-end close across wallets.
             </p>
-            <div className="mt-6 flex items-center justify-between gap-4 border-b border-slate-200/80 pb-6 dark:border-slate-800">
+            <div className="mt-6 flex items-center justify-between gap-4 border-b border-slate-200/80 pb-6 dark:border-neutral-800">
               <Link
                 href="/docs"
-                className="inline-flex rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:border-[#057bfc] hover:text-[#057bfc] dark:border-slate-700 dark:bg-[#161f31] dark:text-white dark:hover:border-[#057bfc]"
+                className="inline-flex rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:border-[#057bfc] hover:text-[#057bfc] dark:border-neutral-800 dark:bg-[#111111] dark:text-white dark:hover:border-[#057bfc]"
               >
                 Read Technical Docs
               </Link>
@@ -701,7 +701,7 @@ export function LandingPage() {
                 <span className="text-xs font-medium text-white/75">1-byte tamper check</span>
               </div>
             </div>
-            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 dark:border-slate-800 dark:bg-[#111827]">
+            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 dark:border-neutral-800 dark:bg-[#0a0a0a]">
               <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 &ldquo;Verify any attested NAV snapshot directly against Solana Mainnet with zero
                 wallet custody or token approvals.&rdquo;
@@ -714,7 +714,7 @@ export function LandingPage() {
 
           {/* Column 2: Compact Light Card + Tall Neutral Card */}
           <div className="flex flex-col gap-5">
-            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 dark:border-slate-800 dark:bg-[#111827]">
+            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 dark:border-neutral-800 dark:bg-[#0a0a0a]">
               <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 &ldquo;Show delegates the exact gap between headline Spot TVL and realizable LARV
                 before committing to a quarterly grant budget.&rdquo;
@@ -723,13 +723,13 @@ export function LandingPage() {
                 DAO Treasury Stewards
               </p>
             </div>
-            <div className="flex flex-1 flex-col justify-between rounded-3xl border border-slate-200/80 bg-[#f5f8ff] p-7 dark:border-slate-800 dark:bg-[#161f31]">
+            <div className="flex flex-1 flex-col justify-between rounded-3xl border border-slate-200/80 bg-[#f5f8ff] p-7 dark:border-neutral-800 dark:bg-[#111111]">
               <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                 &ldquo;Benchmark 12 public Solana DAO treasuries side-by-side against CoinGecko
                 Public Treasuries corporate holdings, and export GAAP/IFRS CSV schedules with FIFO
                 and Weighted Average LP cost basis.&rdquo;
               </p>
-              <div className="mt-8 flex items-center justify-between border-t border-slate-200/80 pt-4 dark:border-slate-700">
+              <div className="mt-8 flex items-center justify-between border-t border-slate-200/80 pt-4 dark:border-neutral-800">
                 <span className="text-sm font-semibold text-slate-900 dark:text-white">
                   DeFi Risk Committees
                 </span>
@@ -740,7 +740,7 @@ export function LandingPage() {
 
           {/* Column 3: Compact Light Card + Tall #057bfc Azure Card */}
           <div className="flex flex-col gap-5">
-            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 dark:border-slate-800 dark:bg-[#111827]">
+            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 dark:border-neutral-800 dark:bg-[#0a0a0a]">
               <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 &ldquo;Export GAAP/IFRS CSV workpapers, JSON proof bundles, and printable PDF
                 schedules straight from the workstation.&rdquo;
@@ -807,7 +807,7 @@ export function LandingPage() {
               return (
                 <div
                   key={faq.q}
-                  className="rounded-2xl border border-slate-200/80 bg-[#f5f8ff]/60 dark:border-slate-800 dark:bg-[#111827]"
+                  className="rounded-2xl border border-slate-200/80 bg-[#f5f8ff]/60 dark:border-neutral-800 dark:bg-[#0a0a0a]"
                 >
                   <button
                     type="button"

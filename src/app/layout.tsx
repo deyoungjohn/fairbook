@@ -57,7 +57,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-screen font-sans bg-[#f9f9f9] text-slate-900 antialiased dark:bg-[#0b0f17] dark:text-slate-100">
+      <body className="min-h-screen font-sans bg-[#f9f9f9] text-slate-900 antialiased dark:bg-black dark:text-slate-100">
         <ThemeProvider>
           <WalletProvider>{children}</WalletProvider>
         </ThemeProvider>

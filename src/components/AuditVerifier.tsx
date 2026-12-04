@@ -143,7 +143,7 @@ export function AuditVerifier({ txSig }: AuditVerifierProps) {
 
   if (loading) {
     return (
-      <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white shadow-sm dark:bg-[#111827] p-10 text-center text-sm text-slate-600 dark:text-slate-300">
+      <div className="rounded-xl border border-slate-200/80 dark:border-neutral-800 bg-white shadow-sm dark:bg-[#0a0a0a] p-10 text-center text-sm text-slate-600 dark:text-slate-300">
         Fetching Solana Memo certificate &amp; recomputing Web Crypto Merkle proof...
       </div>
     );
@@ -216,8 +216,8 @@ export function AuditVerifier({ txSig }: AuditVerifierProps) {
       )}
 
       {/* Onchain Certificate Card */}
-      <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white shadow-sm dark:bg-[#111827] p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 dark:border-slate-800 pb-3">
+      <div className="rounded-xl border border-slate-200/80 dark:border-neutral-800 bg-white shadow-sm dark:bg-[#0a0a0a] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 dark:border-neutral-800 pb-3">
           <h1 className="text-base font-semibold text-slate-900 dark:text-white">Onchain Solana Memo Certificate</h1>
           {onchain.solscanUrl ? (
             <a
@@ -269,7 +269,7 @@ export function AuditVerifier({ txSig }: AuditVerifierProps) {
         </dl>
 
         {verification && (
-          <div className="mt-4 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-[#f5f8ff] dark:bg-slate-950/70 p-3 font-mono text-xs">
+          <div className="mt-4 rounded-lg border border-slate-200/80 dark:border-neutral-800 bg-[#f5f8ff] dark:bg-slate-950/70 p-3 font-mono text-xs">
             <div className="text-slate-500 dark:text-slate-400">Recomputed Browser Web Crypto Root:</div>
             <div
               className={`mt-1 break-all ${
@@ -297,7 +297,7 @@ export function AuditVerifier({ txSig }: AuditVerifierProps) {
         className={`rounded-xl border-2 border-dashed p-6 text-center transition ${
           dragActive
             ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-500/10'
-            : 'border-slate-200 dark:border-slate-700 bg-white shadow-sm dark:bg-[#111827]/70'
+            : 'border-slate-200 dark:border-neutral-800 bg-white shadow-sm dark:bg-[#0a0a0a]/70'
         }`}
       >
         <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
@@ -307,7 +307,7 @@ export function AuditVerifier({ txSig }: AuditVerifierProps) {
           Zero server upload required — all SHA-256 salted Merkle computations run locally via Web
           Crypto.
         </p>
-        <label className="mt-3 inline-block cursor-pointer rounded-lg border border-slate-200 dark:border-slate-700 bg-[#f5f8ff] dark:bg-[#161f31] px-3.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-slate-500">
+        <label className="mt-3 inline-block cursor-pointer rounded-lg border border-slate-200 dark:border-neutral-800 bg-[#f5f8ff] dark:bg-[#111111] px-3.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-slate-500">
           Select Proof JSON File
           <input
             type="file"

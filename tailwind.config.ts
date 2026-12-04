@@ -19,8 +19,8 @@ const config: Config = {
         surface: {
           light: '#f9f9f9',
           subtle: '#f5f8ff',
-          dark: '#0b0f17',
-          darkElevated: '#111827',
+          dark: '#000000',
+          darkElevated: '#0a0a0a',
         },
       },
     },

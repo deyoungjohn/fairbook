@@ -68,7 +68,7 @@ const WORKFLOW_STEPS = [
 
 export default function UserGuidePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#f9f9f9] text-slate-900 dark:bg-[#0b0f17] dark:text-slate-100">
+    <div className="min-h-screen flex flex-col bg-[#f9f9f9] text-slate-900 dark:bg-black dark:text-slate-100">
       <SiteHeader mode="external" />
 
       <main className="mx-auto w-full max-w-[1000px] flex-1 px-6 py-14">
@@ -89,11 +89,11 @@ export default function UserGuidePage() {
           {WORKFLOW_STEPS.map((item) => (
             <article
               key={item.step}
-              className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-[#111827]"
+              className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-neutral-800 dark:bg-[#0a0a0a]"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#f5f8ff] text-sm font-bold text-[#057bfc] dark:bg-[#161f31] text-[#057bfc]">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#f5f8ff] text-sm font-bold text-[#057bfc] dark:bg-[#111111] text-[#057bfc]">
                     {item.step}
                   </span>
                   <h2 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
@@ -102,7 +102,7 @@ export default function UserGuidePage() {
                 </div>
                 <Link
                   href={item.href}
-                  className="rounded-full border border-slate-200 bg-[#f9f9f9] px-4 py-1.5 text-xs font-semibold text-[#057bfc] transition-colors hover:border-[#057bfc] dark:border-slate-700 dark:bg-[#161f31] text-[#057bfc]"
+                  className="rounded-full border border-slate-200 bg-[#f9f9f9] px-4 py-1.5 text-xs font-semibold text-[#057bfc] transition-colors hover:border-[#057bfc] dark:border-neutral-800 dark:bg-[#111111] text-[#057bfc]"
                 >
                   {item.cta} →
                 </Link>
@@ -112,7 +112,7 @@ export default function UserGuidePage() {
                 {item.body}
               </p>
 
-              <ul className="mt-4 space-y-1.5 rounded-2xl bg-[#f5f8ff] p-4 text-xs text-slate-700 dark:bg-[#161f31] dark:text-slate-300">
+              <ul className="mt-4 space-y-1.5 rounded-2xl bg-[#f5f8ff] p-4 text-xs text-slate-700 dark:bg-[#111111] dark:text-slate-300">
                 {item.tips.map((tip) => (
                   <li key={tip}>• {tip}</li>
                 ))}

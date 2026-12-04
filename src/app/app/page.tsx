@@ -6,7 +6,7 @@ import { getLeaderboardData } from '@/lib/leaderboard';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'App Home — Solana DAO Leaderboard | Fairbook',
+  title: 'Home — Solana DAO Leaderboard | Fairbook',
   description:
     'Live Spot-vs.-LARV leaderboard for Solana DAO treasuries benchmarked against CoinGecko Public Treasuries.',
 };

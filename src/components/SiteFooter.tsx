@@ -3,7 +3,7 @@ import { BrandMark } from '@/components/BrandMark';
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#0f1522] dark:text-slate-400">
+    <footer className="border-t border-slate-200 bg-white text-slate-600 dark:border-neutral-800 dark:bg-[#050505] dark:text-slate-400">
       <div className="mx-auto max-w-[1200px] px-6 py-14">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-4 space-y-4">
@@ -89,7 +89,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400 md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 dark:border-neutral-800 dark:text-slate-400 md:flex-row md:items-center md:justify-between">
           <p>
             Fairbook is an audit-preparation and valuation-analytics tool, not a CPA firm or formal
             audit opinion.

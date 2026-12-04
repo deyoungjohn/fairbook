@@ -42,7 +42,7 @@ export function SiteHeader({ mode }: SiteHeaderProps) {
       <header
         className={`fixed inset-x-0 top-0 z-40 w-full transition-colors duration-200 ${
           scrolled
-            ? 'border-b border-slate-200/80 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-[#0b0f17]/95'
+            ? 'border-b border-slate-200/80 bg-white/95 backdrop-blur-md dark:border-neutral-800 dark:bg-black/95'
             : 'bg-transparent'
         }`}
       >
@@ -55,7 +55,7 @@ export function SiteHeader({ mode }: SiteHeaderProps) {
             aria-label="Primary navigation"
             className={`hidden items-center gap-1 rounded-full px-2 py-1.5 md:flex ${
               scrolled
-                ? 'border border-slate-200/80 bg-[#f9f9f9] dark:border-slate-800 dark:bg-[#111827]'
+                ? 'border border-slate-200/80 bg-[#f9f9f9] dark:border-neutral-800 dark:bg-[#0a0a0a]'
                 : 'border border-white/25 bg-white/15 backdrop-blur-md'
             }`}
           >
@@ -93,7 +93,7 @@ export function SiteHeader({ mode }: SiteHeaderProps) {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md dark:border-slate-800/90 dark:bg-[#0b0f17]/95">
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md dark:border-neutral-800/90 dark:bg-black/95">
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-6 py-4">
         <Link href="/" className="shrink-0" aria-label="Fairbook Home">
           <BrandMark size="md" />

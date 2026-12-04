@@ -44,7 +44,7 @@ const ENDPOINTS = [
 
 export default function DocsPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#f9f9f9] text-slate-900 dark:bg-[#0b0f17] dark:text-slate-100">
+    <div className="min-h-screen flex flex-col bg-[#f9f9f9] text-slate-900 dark:bg-black dark:text-slate-100">
       <SiteHeader mode="external" />
 
       <main className="mx-auto w-full max-w-[1040px] flex-1 px-6 py-14">
@@ -66,7 +66,7 @@ export default function DocsPage() {
           <aside className="lg:col-span-3">
             <nav
               aria-label="Documentation sections"
-              className="sticky top-24 space-y-1.5 rounded-2xl border border-slate-200/80 bg-white p-4 text-sm dark:border-slate-800 dark:bg-[#111827]"
+              className="sticky top-24 space-y-1.5 rounded-2xl border border-slate-200/80 bg-white p-4 text-sm dark:border-neutral-800 dark:bg-[#0a0a0a]"
             >
               <p className="px-2 pb-1 text-xs font-semibold uppercase tracking-wider text-slate-400">
                 On this page
@@ -93,7 +93,7 @@ export default function DocsPage() {
           <div className="lg:col-span-9 space-y-8">
             <section
               id="methodology"
-              className="scroll-mt-24 rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-[#111827]"
+              className="scroll-mt-24 rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-neutral-800 dark:bg-[#0a0a0a]"
             >
               <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
                 1. ASC 820 Classification &amp; LARV Formula
@@ -103,35 +103,35 @@ export default function DocsPage() {
                 using CoinGecko Analyst pool liquidity and anomalous-trade ratios:
               </p>
               <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div className="rounded-2xl bg-[#f5f8ff] p-4 dark:bg-[#161f31]">
+                <div className="rounded-2xl bg-[#f5f8ff] p-4 dark:bg-[#111111]">
                   <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Level 1</p>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                     Unrestricted liquid tokens with active principal-market depth and low
                     anomalous-trade ratio.
                   </p>
                 </div>
-                <div className="rounded-2xl bg-[#f5f8ff] p-4 dark:bg-[#161f31]">
+                <div className="rounded-2xl bg-[#f5f8ff] p-4 dark:bg-[#111111]">
                   <p className="text-xs font-semibold text-amber-700 dark:text-amber-400">Level 2</p>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                     Thinly traded assets, elevated anomalous volume, or contractually locked tokens
                     requiring observable DLOM adjustments.
                   </p>
                 </div>
-                <div className="rounded-2xl bg-[#f5f8ff] p-4 dark:bg-[#161f31]">
+                <div className="rounded-2xl bg-[#f5f8ff] p-4 dark:bg-[#111111]">
                   <p className="text-xs font-semibold text-rose-700 dark:text-rose-400">Level 3</p>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                     Positions with no active observable DEX pool or unpriced illiquid holdings.
                   </p>
                 </div>
               </div>
-              <div className="mt-5 rounded-2xl border border-slate-200 bg-[#f9f9f9] p-4 text-xs text-slate-800 dark:border-slate-800 dark:bg-[#0b0f17] dark:text-slate-200">
+              <div className="mt-5 rounded-2xl border border-slate-200 bg-[#f9f9f9] p-4 text-xs text-slate-800 dark:border-neutral-800 dark:bg-black dark:text-slate-200">
                 LARV = SpotValue × (1 − SlippageHaircut) × (1 − LockedDLOM)
               </div>
             </section>
 
             <section
               id="endpoints"
-              className="scroll-mt-24 rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-[#111827]"
+              className="scroll-mt-24 rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-neutral-800 dark:bg-[#0a0a0a]"
             >
               <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
                 2. CoinGecko Analyst Endpoint Map &amp; SQLite Cache
@@ -144,13 +144,13 @@ export default function DocsPage() {
               <div className="mt-5 overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-slate-200 text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                    <tr className="border-b border-slate-200 text-slate-500 dark:border-neutral-800 dark:text-slate-400">
                       <th className="pb-2.5 pr-4 font-semibold">Endpoint</th>
                       <th className="pb-2.5 pr-4 font-semibold">Role</th>
                       <th className="pb-2.5 font-semibold text-right">Cache TTL</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
+                  <tbody className="divide-y divide-slate-100 dark:divide-neutral-800/80">
                     {ENDPOINTS.map((row) => (
                       <tr key={row.endpoint}>
                         <td className="py-3 pr-4 font-mono text-[11px] text-[#057bfc]">
@@ -169,7 +169,7 @@ export default function DocsPage() {
 
             <section
               id="fl-001"
-              className="scroll-mt-24 rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-[#111827]"
+              className="scroll-mt-24 rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-neutral-800 dark:bg-[#0a0a0a]"
             >
               <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
                 3. FL-001 Strict LP DEX &amp; Date Gate
@@ -185,7 +185,7 @@ export default function DocsPage() {
 
             <section
               id="equities"
-              className="scroll-mt-24 rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-[#111827]"
+              className="scroll-mt-24 rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-neutral-800 dark:bg-[#0a0a0a]"
             >
               <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
                 4. Off-Hours Tokenized Equities (TSLAx, SPYx)
@@ -200,7 +200,7 @@ export default function DocsPage() {
 
             <section
               id="merkle-memo"
-              className="scroll-mt-24 rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-[#111827]"
+              className="scroll-mt-24 rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-neutral-800 dark:bg-[#0a0a0a]"
             >
               <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
                 5. Salted Merkle Tree &amp; Solana Memo Wire Protocol
@@ -210,7 +210,7 @@ export default function DocsPage() {
                 Web Crypto SHA-256. The resulting root is serialized into a compact `spl-memo`
                 payload (`FAIRBOOK_NAV_V1`) that stays well under Solana’s 566-byte memo limit:
               </p>
-              <pre className="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-[#f9f9f9] p-4 font-mono text-xs text-slate-800 dark:border-slate-800 dark:bg-[#0b0f17] dark:text-slate-200">
+              <pre className="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-[#f9f9f9] p-4 font-mono text-xs text-slate-800 dark:border-neutral-800 dark:bg-black dark:text-slate-200">
 {`FAIRBOOK_NAV_V1|wallet=<base58>|asOf=<ISO8601>|spot=<usd>|larv=<usd>|root=<64-hex-sha256>`}
               </pre>
               <div className="mt-5">
