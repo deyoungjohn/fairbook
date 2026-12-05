@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AttestMemoButton } from '@/components/AttestMemoButton';
+import { Switch } from '@/components/liquid-glass/controls/Switch';
 import { HoldingsAsc820Table } from '@/components/HoldingsAsc820Table';
 import { LarvWaterfallChart } from '@/components/LarvWaterfallChart';
 import { LpCostBasisTable } from '@/components/LpCostBasisTable';
@@ -289,17 +290,12 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
             />
           </label>
 
-          <button
-            type="button"
-            onClick={handleToggleWeekendClose}
-            className={`rounded-lg px-3 py-1.5 text-xs font-semibold ring-1 transition ${
-              isWeekendTestActive
-                ? 'bg-amber-500/20 text-amber-800 dark:text-amber-200 ring-amber-500/40'
-                : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 ring-slate-700 hover:bg-slate-700'
-            }`}
-          >
-            {isWeekendTestActive ? 'Reset to Weekday NYSE Open' : 'Test Weekend Close'}
-          </button>
+          <Switch
+            label="Weekend Close"
+            description={isWeekendTestActive ? 'Saturday NYSE closed' : 'Weekday NYSE open'}
+            checked={isWeekendTestActive}
+            onChange={handleToggleWeekendClose}
+          />
         </div>
 
         <div className="inline-flex rounded-lg border border-slate-200/80 dark:border-neutral-800 bg-[#f5f8ff] dark:bg-black p-1 text-xs">
