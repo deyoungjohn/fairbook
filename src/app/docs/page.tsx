@@ -66,7 +66,7 @@ export default function DocsPage() {
           <aside className="lg:col-span-3">
             <nav
               aria-label="Documentation sections"
-              className="sticky top-24 space-y-1.5 rounded-2xl border border-slate-200/80 bg-white p-4 text-sm dark:border-[#333333] dark:bg-[#1f1f1f]"
+              className="sticky top-24 space-y-1.5 rounded-2xl border border-slate-200/80 bg-white p-4 text-sm dark:border-[#333333] dark:bg-[#0d0d11]"
             >
               <p className="px-2 pb-1 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-300">
                 On this page
@@ -93,7 +93,7 @@ export default function DocsPage() {
           <div className="lg:col-span-9 space-y-8">
             <section
               id="methodology"
-              className="scroll-mt-24 rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-[#333333] dark:bg-[#1f1f1f]"
+              className="scroll-mt-24 rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-[#333333] dark:bg-[#0d0d11]"
             >
               <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
                 1. ASC 820 Classification &amp; LARV Formula
@@ -103,21 +103,21 @@ export default function DocsPage() {
                 using CoinGecko Analyst pool liquidity and anomalous-trade ratios:
               </p>
               <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div className="rounded-2xl bg-[#f5f8ff] p-4 dark:bg-[#171717]">
+                <div className="rounded-2xl bg-[#f5f8ff] p-4 dark:bg-[#141419]">
                   <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Level 1</p>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-neutral-200">
                     Unrestricted liquid tokens with active principal-market depth and low
                     anomalous-trade ratio.
                   </p>
                 </div>
-                <div className="rounded-2xl bg-[#f5f8ff] p-4 dark:bg-[#171717]">
+                <div className="rounded-2xl bg-[#f5f8ff] p-4 dark:bg-[#141419]">
                   <p className="text-xs font-semibold text-amber-700 dark:text-amber-400">Level 2</p>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-neutral-200">
                     Thinly traded assets, elevated anomalous volume, or contractually locked tokens
                     requiring observable DLOM adjustments.
                   </p>
                 </div>
-                <div className="rounded-2xl bg-[#f5f8ff] p-4 dark:bg-[#171717]">
+                <div className="rounded-2xl bg-[#f5f8ff] p-4 dark:bg-[#141419]">
                   <p className="text-xs font-semibold text-rose-700 dark:text-rose-400">Level 3</p>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-neutral-200">
                     Positions with no active observable DEX pool or unpriced illiquid holdings.
@@ -131,7 +131,7 @@ export default function DocsPage() {
 
             <section
               id="endpoints"
-              className="scroll-mt-24 rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-[#333333] dark:bg-[#1f1f1f]"
+              className="scroll-mt-24 rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-[#333333] dark:bg-[#0d0d11]"
             >
               <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
                 2. CoinGecko Analyst Endpoint Map &amp; SQLite Cache
@@ -169,7 +169,7 @@ export default function DocsPage() {
 
             <section
               id="fl-001"
-              className="scroll-mt-24 rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-[#333333] dark:bg-[#1f1f1f]"
+              className="scroll-mt-24 rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-[#333333] dark:bg-[#0d0d11]"
             >
               <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
                 3. FL-001 Strict LP DEX &amp; Date Gate
@@ -185,7 +185,7 @@ export default function DocsPage() {
 
             <section
               id="equities"
-              className="scroll-mt-24 rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-[#333333] dark:bg-[#1f1f1f]"
+              className="scroll-mt-24 rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-[#333333] dark:bg-[#0d0d11]"
             >
               <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
                 4. Off-Hours Tokenized Equities (TSLAx, SPYx)
@@ -200,7 +200,7 @@ export default function DocsPage() {
 
             <section
               id="merkle-memo"
-              className="scroll-mt-24 rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-[#333333] dark:bg-[#1f1f1f]"
+              className="scroll-mt-24 rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-[#333333] dark:bg-[#0d0d11]"
             >
               <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
                 5. Salted Merkle Tree &amp; Solana Memo Wire Protocol

@@ -120,7 +120,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
     <div className="space-y-5">
       {/* 4 B2B SaaS Executive KPI Cards */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-[#2e2e2e] dark:bg-[#0d0d11]">
           <p className="text-xs font-medium text-slate-600 dark:text-neutral-300">
             Tracked Treasuries
           </p>
@@ -133,7 +133,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-[#2e2e2e] dark:bg-[#0d0d11]">
           <p className="text-xs font-medium text-slate-600 dark:text-neutral-300">
             Headline Sticker Value
           </p>
@@ -145,7 +145,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-[#2e2e2e] dark:bg-[#0d0d11]">
           <p className="text-xs font-medium text-slate-600 dark:text-neutral-300">
             Realizable Cash Value (LARV)
           </p>
@@ -157,7 +157,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-[#2e2e2e] dark:bg-[#0d0d11]">
           <p className="text-xs font-medium text-slate-600 dark:text-neutral-300">
             Average Liquidity Haircut
           </p>
@@ -171,7 +171,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
       </section>
 
       {/* Audit Any Solana Treasury Search Card */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-[#2e2e2e] dark:bg-[#0d0d11]">
         <form onSubmit={handleSearchSubmit} className="flex flex-col gap-3 sm:flex-row">
           <input
             type="text"
@@ -182,7 +182,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
             }}
             placeholder="Paste any Solana DAO treasury or Squads multisig address..."
             aria-label="Solana treasury address"
-            className="flex-1 rounded-xl border border-slate-500 bg-[#f9f9f9] px-4 py-2.5 font-mono text-sm text-slate-900 placeholder:text-slate-600 focus:border-[#146fd6] focus:outline-none dark:border-[#6b7280] dark:bg-[#171717] dark:text-white dark:placeholder:text-neutral-400"
+            className="flex-1 rounded-xl border border-slate-500 bg-[#f9f9f9] px-4 py-2.5 font-mono text-sm text-slate-900 placeholder:text-slate-600 focus:border-[#146fd6] focus:outline-none dark:border-[#6b7280] dark:bg-[#141419] dark:text-white dark:placeholder:text-neutral-400"
           />
           <GlassButton
             type="submit"
@@ -209,7 +209,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
                 <Link
                   key={dao.address}
                   href={`/app/workstation/${dao.address}`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-[#f5f8ff] px-3 py-1.5 font-medium text-slate-800 transition-colors hover:border-[#146fd6] hover:text-[#0f68cc] dark:border-[#3a3a3a] dark:bg-[#171717] dark:text-neutral-100 dark:hover:border-[#2a8ffa] dark:hover:text-[#2a8ffa]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-[#f5f8ff] px-3 py-1.5 font-medium text-slate-800 transition-colors hover:border-[#146fd6] hover:text-[#0f68cc] dark:border-[#3a3a3a] dark:bg-[#141419] dark:text-neutral-100 dark:hover:border-[#2a8ffa] dark:hover:text-[#2a8ffa]"
                 >
                   {icon && (
                     /* eslint-disable-next-line @next/next/no-img-element */
@@ -246,7 +246,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
 
       {/* Tabs + Sort Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-slate-300 bg-white p-1 text-xs dark:border-[#333333] dark:bg-[#1f1f1f]">
+        <div className="inline-flex rounded-xl border border-slate-300 bg-white p-1 text-xs dark:border-[#333333] dark:bg-[#0d0d11]">
           <button
             type="button"
             onClick={() => setActiveTab('daos')}
@@ -290,7 +290,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
                 className={`rounded-lg px-3 py-1.5 font-medium transition-colors ${
                   sortKey === key
                     ? 'bg-[#146fd6] text-white'
-                    : 'border border-slate-300 bg-white text-slate-700 hover:border-slate-500 dark:border-[#383838] dark:bg-[#1f1f1f] dark:text-neutral-200 dark:hover:border-[#6b7280]'
+                    : 'border border-slate-300 bg-white text-slate-700 hover:border-slate-500 dark:border-[#383838] dark:bg-[#0d0d11] dark:text-neutral-200 dark:hover:border-[#6b7280]'
                 }`}
               >
                 {label} {sortKey === key ? (sortDesc ? '↓' : '↑') : ''}
@@ -302,7 +302,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
 
       {/* Tab 1: Solana DAO Treasuries — 5 Single-Name Centered Columns + Smooth Expandable Rows */}
       {activeTab === 'daos' ? (
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-[#2e2e2e] dark:bg-[#0d0d11]">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-600 dark:border-[#333333] dark:text-neutral-300">
@@ -436,7 +436,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
                           <div className="min-h-0 overflow-hidden">
                             {isMounted && (
                               <div className="px-6 pb-5 pt-2">
-                                <div className="grid grid-cols-1 gap-4 rounded-xl border border-slate-200/80 bg-[#f5f8ff] p-4 sm:grid-cols-2 lg:grid-cols-4 dark:border-[#2e2e2e] dark:bg-[#171717]">
+                                <div className="grid grid-cols-1 gap-4 rounded-xl border border-slate-200/80 bg-[#f5f8ff] p-4 sm:grid-cols-2 lg:grid-cols-4 dark:border-[#2e2e2e] dark:bg-[#141419]">
                                   <div>
                                     <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-300">
                                       Spendable Ratio
@@ -526,7 +526,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
         /* Tab 2: Corporate Public Treasuries Benchmark — 5 Single-Name Centered Columns + Expandable Chevron */
         <div className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-[#2e2e2e] dark:bg-[#0d0d11]">
               <div className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-300">
                 Solana DAO Average Spendable Ratio
               </div>
@@ -538,12 +538,12 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
                 {(agg.aggregateHaircutPct * 100).toFixed(1)}% gap vs. sticker price.
               </p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-[#2e2e2e] dark:bg-[#0d0d11]">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-300">
                   CoinGecko Public Treasuries Benchmark
                 </span>
-                <span className="rounded-full bg-[#f5f8ff] px-2.5 py-0.5 text-[11px] font-semibold text-[#0f68cc] dark:bg-[#171717] dark:text-[#2a8ffa]">
+                <span className="rounded-full bg-[#f5f8ff] px-2.5 py-0.5 text-[11px] font-semibold text-[#0f68cc] dark:bg-[#141419] dark:text-[#2a8ffa]">
                   {initialData.corporateSource === 'coingecko_live'
                     ? 'CoinGecko Live'
                     : 'Seeded Benchmark'}
@@ -558,7 +558,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
+          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-[#2e2e2e] dark:bg-[#0d0d11]">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-600 dark:border-[#333333] dark:text-neutral-300">
@@ -638,7 +638,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
                           <span
                             className={`rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase ${
                               corp.coinId === 'solana'
-                                ? 'bg-[#f5f8ff] text-[#0f68cc] dark:bg-[#171717] dark:text-[#2a8ffa]'
+                                ? 'bg-[#f5f8ff] text-[#0f68cc] dark:bg-[#141419] dark:text-[#2a8ffa]'
                                 : 'bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300'
                             }`}
                           >
@@ -673,7 +673,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
                             <div className="min-h-0 overflow-hidden">
                               {isMounted && (
                                 <div className="px-6 pb-5 pt-2">
-                                  <div className="grid grid-cols-1 gap-4 rounded-xl border border-slate-200/80 bg-[#f5f8ff] p-4 sm:grid-cols-3 dark:border-[#2e2e2e] dark:bg-[#171717]">
+                                  <div className="grid grid-cols-1 gap-4 rounded-xl border border-slate-200/80 bg-[#f5f8ff] p-4 sm:grid-cols-3 dark:border-[#2e2e2e] dark:bg-[#141419]">
                                     <div>
                                       <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-300">
                                         Ticker

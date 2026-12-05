@@ -165,13 +165,13 @@ export function AppShell({ title, subtitle, children }: AppShellProps) {
 
   return (
     <div className="min-h-screen bg-[#f9f9f9] text-slate-900 dark:bg-black dark:text-slate-100 lg:flex">
-      {/* Desktop Fixed SaaS Sidebar (#1f1f1f on #000000 jet black canvas) */}
-      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col lg:border-r lg:border-slate-200 lg:bg-white dark:lg:border-[#2e2e2e] dark:lg:bg-[#1f1f1f]">
+      {/* Desktop Fixed SaaS Sidebar (#0d0d11 on #000000 jet black canvas) */}
+      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-64 lg:shrink-0 lg:flex-col lg:border-r lg:border-slate-200 lg:bg-white dark:lg:border-[#2e2e2e] dark:lg:bg-[#0d0d11]">
         {sidebarContent}
       </aside>
 
       {/* Mobile Drawer Trigger (only visible below lg) */}
-      <div className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 dark:border-[#2e2e2e] dark:bg-[#1f1f1f] lg:hidden">
+      <div className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 dark:border-[#2e2e2e] dark:bg-[#0d0d11] lg:hidden">
         <Link href="/" aria-label="Fairbook Home">
           <BrandMark size="sm" />
         </Link>
@@ -194,7 +194,7 @@ export function AppShell({ title, subtitle, children }: AppShellProps) {
             className="fixed inset-0 bg-black/75 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 w-64 bg-white shadow-xl dark:bg-[#1f1f1f]">
+          <aside className="relative z-10 w-64 bg-white shadow-xl dark:bg-[#0d0d11]">
             {sidebarContent}
           </aside>
         </div>

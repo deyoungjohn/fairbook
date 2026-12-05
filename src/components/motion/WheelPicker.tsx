@@ -501,7 +501,7 @@ export function WheelPicker({
     return (
       <div
         className={cn(
-          "relative overflow-hidden rounded-2xl border border-slate-300 bg-white dark:border-[#383838] dark:bg-[#1f1f1f]",
+          "relative overflow-hidden rounded-2xl border border-slate-300 bg-white dark:border-[#383838] dark:bg-[#0d0d11]",
           disabled && "pointer-events-none opacity-50",
           className,
         )}
@@ -556,7 +556,7 @@ export function WheelPicker({
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
       className={cn(
-        "relative touch-none overflow-hidden rounded-2xl border border-slate-300 bg-white dark:border-[#383838] dark:bg-[#1f1f1f] outline-none focus-visible:ring-2 focus-visible:ring-[#2a8ffa]",
+        "relative touch-none overflow-hidden rounded-2xl border border-slate-300 bg-white dark:border-[#383838] dark:bg-[#0d0d11] outline-none focus-visible:ring-2 focus-visible:ring-[#2a8ffa]",
         // The drum owns the whole gesture; iOS must not open its callout or
         // start a drag out of the same press and cancel ours.
         TOUCH_GESTURE_CLASS,

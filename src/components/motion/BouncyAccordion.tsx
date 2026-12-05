@@ -170,7 +170,7 @@ function BouncyAccordionRow({
         }}
         transition={reduce ? { duration: 0 } : ROW_TRANSITION}
         className={cn(
-          "overflow-hidden border border-slate-200/80 bg-[#f5f8ff]/70 text-slate-900 dark:border-[#2e2e2e] dark:bg-[#1f1f1f] dark:text-white",
+          "overflow-hidden border border-slate-200/80 bg-[#f5f8ff]/70 text-slate-900 dark:border-[#2e2e2e] dark:bg-[#0d0d11] dark:text-white",
           item.disabled && "opacity-50",
           classNames?.item,
         )}

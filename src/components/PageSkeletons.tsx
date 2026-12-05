@@ -19,7 +19,7 @@ export function HomePageSkeleton() {
         {Array.from({ length: 4 }).map((_, i) => (
           <div
             key={i}
-            className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-[#2e2e2e] dark:bg-[#1f1f1f]"
+            className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-[#2e2e2e] dark:bg-[#0d0d11]"
           >
             <Bone className="h-3.5 w-28" />
             <Bone className="mt-3 h-7 w-24" />
@@ -28,7 +28,7 @@ export function HomePageSkeleton() {
         ))}
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-[#2e2e2e] dark:bg-[#0d0d11]">
         <div className="flex flex-col gap-3 sm:flex-row">
           <Bone className="h-10 flex-1 rounded-xl" />
           <Bone className="h-10 w-28 rounded-xl" />
@@ -41,7 +41,7 @@ export function HomePageSkeleton() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-[#2e2e2e] dark:bg-[#0d0d11]">
         <div className="mb-4 flex items-center justify-between gap-4 border-b border-slate-200 pb-3 dark:border-[#2e2e2e]">
           <Bone className="h-3.5 w-24" />
           <Bone className="h-3.5 w-20" />
@@ -80,7 +80,7 @@ export function WorkstationSkeleton() {
   return (
     <div className="space-y-6" role="status" aria-label="Loading treasury workstation">
       {/* Header & Action Bar Card */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
+      <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-[#2e2e2e] dark:bg-[#0d0d11]">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2.5">
             <div className="flex items-center gap-2.5">
@@ -102,7 +102,7 @@ export function WorkstationSkeleton() {
       </div>
 
       {/* Controls Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white px-5 py-3.5 dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white px-5 py-3.5 dark:border-[#2e2e2e] dark:bg-[#0d0d11]">
         <div className="flex flex-wrap items-center gap-4">
           <Bone className="h-8 w-52 rounded-lg" />
           <Bone className="h-7 w-40 rounded-full" />
@@ -115,7 +115,7 @@ export function WorkstationSkeleton() {
         {Array.from({ length: 5 }).map((_, i) => (
           <div
             key={i}
-            className="rounded-xl border border-slate-200 bg-white p-4 dark:border-[#2e2e2e] dark:bg-[#1f1f1f]"
+            className="rounded-xl border border-slate-200 bg-white p-4 dark:border-[#2e2e2e] dark:bg-[#0d0d11]"
           >
             <Bone className="h-3 w-28" />
             <Bone className="mt-3 h-7 w-24" />
@@ -125,7 +125,7 @@ export function WorkstationSkeleton() {
       </div>
 
       {/* Waterfall Chart Card */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
+      <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-[#2e2e2e] dark:bg-[#0d0d11]">
         <div className="flex items-center justify-between gap-4">
           <div className="space-y-1.5">
             <Bone className="h-5 w-52" />
@@ -148,7 +148,7 @@ export function WorkstationSkeleton() {
       </div>
 
       {/* ASC 820 Holdings Table Card */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
+      <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-[#2e2e2e] dark:bg-[#0d0d11]">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
           <div className="space-y-1.5">
             <Bone className="h-5 w-48" />
@@ -185,7 +185,7 @@ export function WorkstationSkeleton() {
 export function VerifierSkeleton() {
   return (
     <div className="space-y-6" role="status" aria-label="Loading audit verifier">
-      <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
+      <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-[#2e2e2e] dark:bg-[#0d0d11]">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-2">
             <Bone className="h-6 w-64" />
@@ -195,7 +195,7 @@ export function VerifierSkeleton() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
+      <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-[#2e2e2e] dark:bg-[#0d0d11]">
         <div className="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-[#2e2e2e]">
           <Bone className="h-5 w-56" />
           <Bone className="h-4 w-24" />
@@ -210,7 +210,7 @@ export function VerifierSkeleton() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 dark:border-[#383838] dark:bg-[#1f1f1f]">
+      <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 dark:border-[#383838] dark:bg-[#0d0d11]">
         <div className="mx-auto flex max-w-md flex-col items-center space-y-3">
           <Bone className="h-5 w-56" />
           <Bone className="h-3.5 w-72" />
@@ -242,7 +242,7 @@ export function EditorialPageSkeleton() {
           {Array.from({ length: 3 }).map((_, i) => (
             <div
               key={i}
-              className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-[#2e2e2e] dark:bg-[#1f1f1f]"
+              className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-[#2e2e2e] dark:bg-[#0d0d11]"
             >
               <Bone className="h-5 w-48" />
               <Bone className="mt-3 h-3.5 w-full" />

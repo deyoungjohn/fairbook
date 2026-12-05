@@ -222,7 +222,7 @@ export function AuditVerifier({ txSig }: AuditVerifierProps) {
       )}
 
       {/* Onchain Certificate Card */}
-      <div className="rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#1f1f1f] p-5">
+      <div className="rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#0d0d11] p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 dark:border-[#333333] pb-3">
           <h2 className="text-base font-semibold text-slate-900 dark:text-white">Onchain Solana Memo Certificate</h2>
           {onchain.solscanUrl ? (
@@ -303,7 +303,7 @@ export function AuditVerifier({ txSig }: AuditVerifierProps) {
         className={`rounded-xl border-2 border-dashed p-6 text-center transition ${
           dragActive
             ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-500/10'
-            : 'border-slate-200 dark:border-[#333333] bg-white shadow-sm dark:bg-[#1f1f1f]/70'
+            : 'border-slate-200 dark:border-[#333333] bg-white shadow-sm dark:bg-[#0d0d11]/70'
         }`}
       >
         <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
@@ -313,7 +313,7 @@ export function AuditVerifier({ txSig }: AuditVerifierProps) {
           Zero server upload required — all SHA-256 salted Merkle computations run locally via Web
           Crypto.
         </p>
-        <label className="mt-3 inline-block cursor-pointer rounded-lg border border-slate-200 dark:border-[#333333] bg-[#f5f8ff] dark:bg-[#171717] px-3.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-slate-500">
+        <label className="mt-3 inline-block cursor-pointer rounded-lg border border-slate-200 dark:border-[#333333] bg-[#f5f8ff] dark:bg-[#141419] px-3.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-slate-500">
           Select Proof JSON File
           <input
             type="file"

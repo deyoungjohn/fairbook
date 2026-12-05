@@ -3,7 +3,7 @@ import { BrandMark } from '@/components/BrandMark';
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-slate-200 bg-white text-slate-600 dark:border-[#333333] dark:bg-[#1f1f1f] dark:text-neutral-300">
+    <footer className="border-t border-slate-200 bg-white text-slate-600 dark:border-[#333333] dark:bg-[#0d0d11] dark:text-neutral-300">
       <div className="mx-auto max-w-[1200px] px-6 py-14">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-4 space-y-4">
