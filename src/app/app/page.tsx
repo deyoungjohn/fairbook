@@ -14,7 +14,10 @@ export const metadata: Metadata = {
 export default async function AppHomePage() {
   const data = await getLeaderboardData();
   return (
-    <AppShell>
+    <AppShell
+      title="Treasury Overview"
+      subtitle="Compare what Solana DAO treasuries claim at sticker price vs. what they can actually convert to cash."
+    >
       <LeaderboardTable initialData={data} />
     </AppShell>
   );

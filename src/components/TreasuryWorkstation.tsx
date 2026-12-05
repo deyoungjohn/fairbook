@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AttestMemoButton } from '@/components/AttestMemoButton';
 import { DateTimeWheelPicker } from '@/components/DateTimeWheelPicker';
 import { Switch } from '@/components/liquid-glass/controls/Switch';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { WorkstationSkeleton } from '@/components/PageSkeletons';
 import { HoldingsAsc820Table } from '@/components/HoldingsAsc820Table';
 import { LarvWaterfallChart } from '@/components/LarvWaterfallChart';
@@ -152,30 +153,13 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
     setActiveLpSummary(summary);
   }, []);
 
-  const pageHeading = (
-    <div>
-      <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-        Treasury Workstation
-      </h1>
-      <p className="mt-1 text-sm text-slate-600 dark:text-neutral-300">
-        Inspect ASC 820 fair-value tiers, DEX liquidity haircuts, LP cost basis, and export GAAP workpapers.
-      </p>
-    </div>
-  );
-
   if (loading) {
-    return (
-      <div className="space-y-6">
-        {pageHeading}
-        <WorkstationSkeleton />
-      </div>
-    );
+    return <WorkstationSkeleton />;
   }
 
   if (errorMsg || !liveReport) {
     return (
       <div className="space-y-6">
-        {pageHeading}
         <div className="space-y-4 rounded-xl border border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 p-6">
         <p className="text-sm text-rose-800 dark:text-rose-200">{errorMsg ?? 'Unable to render treasury report.'}</p>
         <button
@@ -195,7 +179,6 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
 
   return (
     <div className="space-y-6">
-      {pageHeading}
       {isDemoMode && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 px-4 py-3 text-xs text-amber-800 dark:text-amber-200">
           <div>
@@ -244,16 +227,20 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
 
         <div className="flex flex-wrap items-center gap-2">
           {!isDemoMode && (
-            <button
+            <GlassButton
               type="button"
+              size="sm"
+              tempo="quick"
               onClick={loadDemoSnapshot}
-              className="rounded-lg border border-slate-200 dark:border-[#333333] bg-[#f5f8ff] dark:bg-[#171717] px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-slate-500"
+              className="text-slate-800 dark:text-white"
             >
               Load Demo Snapshot
-            </button>
+            </GlassButton>
           )}
-          <button
+          <GlassButton
             type="button"
+            size="sm"
+            tempo="quick"
             onClick={() =>
               downloadFile(
                 generateGaapCsv(liveReport, lpList),
@@ -261,27 +248,32 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
                 'text/csv;charset=utf-8',
               )
             }
-            className="rounded-lg border border-slate-200 dark:border-[#333333] bg-[#f5f8ff] dark:bg-[#171717] px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-slate-500"
+            className="text-slate-800 dark:text-white"
           >
             Export CSV
-          </button>
-          <button
+          </GlassButton>
+          <GlassButton
             type="button"
+            size="sm"
+            tempo="quick"
             onClick={() => openPrintableAuditReport(generatePrintableAuditHtml(liveReport, lpList))}
-            className="rounded-lg border border-slate-200 dark:border-[#333333] bg-[#f5f8ff] dark:bg-[#171717] px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-slate-500"
+            className="text-slate-800 dark:text-white"
           >
             Print / PDF
-          </button>
-          <button
+          </GlassButton>
+          <GlassButton
             type="button"
+            material="tinted"
+            size="sm"
+            tempo="quick"
             onClick={async () => {
               const json = await generateSaltedAuditProofJson(liveReport, lpList);
               downloadFile(json, 'fairbook-audit-proof.json', 'application/json');
             }}
-            className="rounded-lg border border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-[#0f5bb5]/20"
+            className="bg-emerald-600 text-white"
           >
             Export JSON Proof
-          </button>
+          </GlassButton>
           <AttestMemoButton report={liveReport} lpSummaries={lpList} />
         </div>
       </div>
@@ -302,6 +294,8 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
           </div>
 
           <Switch
+            size="sm"
+            color="#2a8ffa"
             label="Weekend Close"
             description={isWeekendTestActive ? 'Saturday NYSE closed' : 'Weekday NYSE open'}
             checked={isWeekendTestActive}

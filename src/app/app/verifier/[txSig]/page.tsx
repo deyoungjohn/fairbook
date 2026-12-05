@@ -8,7 +8,10 @@ export default async function VerifierTxPage({
 }) {
   const { txSig } = await params;
   return (
-    <AppShell>
+    <AppShell
+      title="Audit Proof Verifier"
+      subtitle="Verify salted Merkle audit packages in your browser against onchain Solana Memo attestations."
+    >
       <AuditVerifier txSig={txSig} />
     </AppShell>
   );

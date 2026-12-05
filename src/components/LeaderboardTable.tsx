@@ -4,6 +4,7 @@ import { Fragment, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { PublicKey } from '@solana/web3.js';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { getDaoIconPath } from '@/lib/icons';
 import type { LeaderboardApiResponse } from '@/lib/types';
 
@@ -33,13 +34,12 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
   const [sortDesc, setSortDesc] = useState(true);
   const [copiedInsight, setCopiedInsight] = useState(false);
 
-  // Smooth expandable row state (CSS Grid 0fr -> 1fr with lazy mount + double-rAF)
+  // Smooth expandable row state for both DAO and Corporate tables
   const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set());
   const [everOpened, setEverOpened] = useState<ReadonlySet<string>>(() => new Set());
 
   function toggleRow(id: string) {
-    const isCurrentlyOpen = open.has(id);
-    if (isCurrentlyOpen) {
+    if (open.has(id)) {
       setOpen((prev) => {
         const next = new Set(prev);
         next.delete(id);
@@ -47,7 +47,6 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
       });
       return;
     }
-
     if (!everOpened.has(id)) {
       setEverOpened((prev) => new Set(prev).add(id));
       requestAnimationFrame(() => {
@@ -118,36 +117,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
   }
 
   return (
-    <div className="space-y-6">
-      {/* Page Title & Quick Actions */}
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-            Treasury Overview
-          </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-neutral-300">
-            Compare what Solana DAO treasuries claim at sticker price vs. what they can actually
-            convert to cash.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={handleCopyInsightCard}
-            className="rounded-full border border-slate-400 bg-white px-4 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-[#146fd6] hover:text-[#0f68cc] dark:border-[#6b7280] dark:bg-[#1f1f1f] dark:text-neutral-100 dark:hover:border-[#2a8ffa] dark:hover:text-[#2a8ffa]"
-          >
-            {copiedInsight ? 'Copied Summary!' : 'Copy Report Summary'}
-          </button>
-          <Link
-            href="/app/verifier"
-            className="rounded-full bg-[#146fd6] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0f5bb5]"
-          >
-            Open Audit Verifier
-          </Link>
-        </div>
-      </div>
-
+    <div className="space-y-5">
       {/* 4 B2B SaaS Executive KPI Cards */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
@@ -214,37 +184,63 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
             aria-label="Solana treasury address"
             className="flex-1 rounded-xl border border-slate-500 bg-[#f9f9f9] px-4 py-2.5 font-mono text-sm text-slate-900 placeholder:text-slate-600 focus:border-[#146fd6] focus:outline-none dark:border-[#6b7280] dark:bg-[#171717] dark:text-white dark:placeholder:text-neutral-400"
           />
-          <button
+          <GlassButton
             type="submit"
-            className="rounded-xl bg-[#146fd6] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0f5bb5]"
+            material="tinted"
+            size="md"
+            tempo="quick"
+            className="bg-[#146fd6] text-white"
           >
             Run Audit
-          </button>
+          </GlassButton>
         </form>
         {searchError && (
           <p className="mt-2 text-xs font-medium text-rose-700 dark:text-rose-400">{searchError}</p>
         )}
 
-        <div className="mt-3.5 flex flex-wrap items-center gap-2 text-xs">
-          <span className="font-medium text-slate-600 dark:text-neutral-300">
-            Inspect a real public DAO:
-          </span>
-          {featuredSamples.map((dao) => {
-            const icon = getDaoIconPath(dao.label);
-            return (
-              <Link
-                key={dao.address}
-                href={`/app/workstation/${dao.address}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-[#f5f8ff] px-3 py-1.5 font-medium text-slate-800 transition-colors hover:border-[#146fd6] hover:text-[#0f68cc] dark:border-[#3a3a3a] dark:bg-[#171717] dark:text-neutral-100 dark:hover:border-[#2a8ffa] dark:hover:text-[#2a8ffa]"
-              >
-                {icon && (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img src={icon} alt="" className="h-4 w-4 rounded-full object-contain" />
-                )}
-                <span>{dao.label}</span>
-              </Link>
-            );
-          })}
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-medium text-slate-600 dark:text-neutral-300">
+              Inspect a real public DAO:
+            </span>
+            {featuredSamples.map((dao) => {
+              const icon = getDaoIconPath(dao.label);
+              return (
+                <Link
+                  key={dao.address}
+                  href={`/app/workstation/${dao.address}`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-[#f5f8ff] px-3 py-1.5 font-medium text-slate-800 transition-colors hover:border-[#146fd6] hover:text-[#0f68cc] dark:border-[#3a3a3a] dark:bg-[#171717] dark:text-neutral-100 dark:hover:border-[#2a8ffa] dark:hover:text-[#2a8ffa]"
+                >
+                  {icon && (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img src={icon} alt="" className="h-4 w-4 rounded-full object-contain" />
+                  )}
+                  <span>{dao.label}</span>
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <GlassButton
+              type="button"
+              size="sm"
+              tempo="quick"
+              onClick={handleCopyInsightCard}
+              className="text-slate-800 dark:text-white"
+            >
+              {copiedInsight ? 'Copied Summary!' : 'Copy Summary'}
+            </GlassButton>
+            <GlassButton
+              asChild
+              material="tinted"
+              size="sm"
+              tempo="quick"
+              className="bg-[#146fd6] text-white"
+            >
+              <Link href="/app/verifier">Audit Verifier</Link>
+            </GlassButton>
+          </div>
         </div>
       </section>
 
@@ -280,11 +276,11 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
             <span className="text-slate-600 dark:text-neutral-300">Sort by:</span>
             {(
               [
-                ['spotUsd', 'Sticker Value'],
-                ['larvUsd', 'Realizable Value'],
-                ['haircutPct', 'Haircut %'],
-                ['realizableRatio', 'Spendable %'],
-                ['anomalousFlags', 'Risk Flags'],
+                ['spotUsd', 'Sticker'],
+                ['larvUsd', 'LARV'],
+                ['haircutPct', 'Haircut'],
+                ['realizableRatio', 'Spendable'],
+                ['anomalousFlags', 'Flags'],
               ] as Array<[SortKey, string]>
             ).map(([key, label]) => (
               <button
@@ -304,7 +300,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
         )}
       </div>
 
-      {/* Tab 1: Solana DAO Treasuries — Clean 5-Column Smooth Expandable Table */}
+      {/* Tab 1: Solana DAO Treasuries — 5 Single-Name Centered Columns + Smooth Expandable Rows */}
       {activeTab === 'daos' ? (
         <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
           <table className="w-full border-collapse text-left text-sm">
@@ -312,10 +308,10 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
               <tr className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-600 dark:border-[#333333] dark:text-neutral-300">
                 <th className="w-12 py-4 pl-6 pr-2 font-semibold" aria-label="Expand details" />
                 <th className="px-4 py-4 font-semibold">Treasury</th>
-                <th className="px-4 py-4 text-right font-semibold">Sticker Value</th>
-                <th className="px-4 py-4 text-right font-semibold">Realizable (LARV)</th>
-                <th className="px-4 py-4 text-right font-semibold">Haircut</th>
-                <th className="py-4 pl-4 pr-6 text-right font-semibold">Action</th>
+                <th className="px-4 py-4 text-center font-semibold">Sticker</th>
+                <th className="px-4 py-4 text-center font-semibold">LARV</th>
+                <th className="px-4 py-4 text-center font-semibold">Haircut</th>
+                <th className="py-4 pl-4 pr-6 text-center font-semibold">Action</th>
               </tr>
             </thead>
             <tbody>
@@ -401,25 +397,27 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
                         </div>
                       </td>
 
-                      <td className="px-4 py-4 text-right text-sm tabular-nums text-slate-800 dark:text-neutral-200">
+                      <td className="px-4 py-4 text-center text-sm tabular-nums text-slate-800 dark:text-neutral-200">
                         {fmtCompactUsd(dao.spotUsd)}
                       </td>
 
-                      <td className="px-4 py-4 text-right text-sm font-semibold tabular-nums text-[#0f68cc] dark:text-[#2a8ffa]">
+                      <td className="px-4 py-4 text-center text-sm font-semibold tabular-nums text-[#0f68cc] dark:text-[#2a8ffa]">
                         {fmtCompactUsd(dao.larvUsd)}
                       </td>
 
-                      <td className="px-4 py-4 text-right text-sm font-medium tabular-nums text-rose-700 dark:text-rose-400">
+                      <td className="px-4 py-4 text-center text-sm font-medium tabular-nums text-rose-700 dark:text-rose-400">
                         -{(dao.haircutPct * 100).toFixed(1)}%
                       </td>
 
-                      <td className="py-4 pl-4 pr-6 text-right">
-                        <Link
-                          href={`/app/workstation/${dao.address}`}
-                          className="inline-flex whitespace-nowrap rounded-lg border border-slate-400 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:border-[#146fd6] hover:bg-[#146fd6] hover:text-white dark:border-[#6b7280] dark:bg-[#171717] dark:text-neutral-100 dark:hover:border-[#146fd6] dark:hover:bg-[#146fd6]"
+                      <td className="py-4 pl-4 pr-6 text-center">
+                        <GlassButton
+                          asChild
+                          size="sm"
+                          tempo="quick"
+                          className="text-slate-800 dark:text-white"
                         >
-                          Open Audit
-                        </Link>
+                          <Link href={`/app/workstation/${dao.address}`}>Open Audit</Link>
+                        </GlassButton>
                       </td>
                     </tr>
 
@@ -460,7 +458,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
 
                                   <div>
                                     <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-300">
-                                      Reliability (ASC 820 L1/L2/L3)
+                                      Reliability (ASC 820)
                                     </div>
                                     <div
                                       className="mt-2 flex h-2.5 w-32 overflow-hidden rounded-full bg-slate-200 dark:bg-[#2a2a2a]"
@@ -525,7 +523,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
           </table>
         </div>
       ) : (
-        /* Tab 2: Corporate Public Treasuries Benchmark */
+        /* Tab 2: Corporate Public Treasuries Benchmark — 5 Single-Name Centered Columns + Expandable Chevron */
         <div className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
@@ -561,55 +559,155 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
           </div>
 
           <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
-            <table className="w-full text-left text-sm">
+            <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-600 dark:border-[#333333] dark:text-neutral-300">
-                  <th className="py-4 pl-6 pr-4 font-semibold">Company</th>
-                  <th className="px-4 py-4 font-semibold">Ticker</th>
-                  <th className="px-4 py-4 font-semibold">Country</th>
-                  <th className="px-4 py-4 font-semibold">Asset</th>
-                  <th className="px-4 py-4 text-right font-semibold">Total Holdings</th>
-                  <th className="px-4 py-4 text-right font-semibold">Current Value (USD)</th>
-                  <th className="py-4 pl-4 pr-6 text-right font-semibold">% Supply</th>
+                  <th className="w-12 py-4 pl-6 pr-2 font-semibold" aria-label="Expand details" />
+                  <th className="px-4 py-4 font-semibold">Company</th>
+                  <th className="px-4 py-4 text-center font-semibold">Asset</th>
+                  <th className="px-4 py-4 text-center font-semibold">Holdings</th>
+                  <th className="px-4 py-4 text-center font-semibold">Value</th>
+                  <th className="py-4 pl-4 pr-6 text-center font-semibold">Supply</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200/80 dark:divide-[#2e2e2e]">
-                {initialData.corporateBenchmarks.map((corp) => (
-                  <tr
-                    key={`${corp.coinId}-${corp.symbol}-${corp.name}`}
-                    className="transition-colors hover:bg-[#f5f8ff]/70 dark:hover:bg-[#262626]"
-                  >
-                    <td className="py-4 pl-6 pr-4 font-semibold text-slate-900 dark:text-white">
-                      {corp.name}
-                    </td>
-                    <td className="px-4 py-4 text-xs text-slate-700 dark:text-neutral-200">
-                      {corp.symbol}
-                    </td>
-                    <td className="px-4 py-4 text-xs text-slate-600 dark:text-neutral-300">
-                      {corp.country}
-                    </td>
-                    <td className="px-4 py-4">
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase ${
-                          corp.coinId === 'solana'
-                            ? 'bg-[#f5f8ff] text-[#0f68cc] dark:bg-[#171717] dark:text-[#2a8ffa]'
-                            : 'bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300'
+              <tbody>
+                {initialData.corporateBenchmarks.map((corp) => {
+                  const rowKey = `corp:${corp.coinId}-${corp.symbol}-${corp.name}`;
+                  const isOpen = open.has(rowKey);
+                  const isMounted = everOpened.has(rowKey);
+
+                  return (
+                    <Fragment key={rowKey}>
+                      <tr
+                        onClick={(e) => {
+                          if (
+                            (e.target as HTMLElement).closest(
+                              'a,button,input,select,textarea,[role=button]',
+                            )
+                          ) {
+                            return;
+                          }
+                          toggleRow(rowKey);
+                        }}
+                        className={`cursor-pointer transition-colors hover:bg-[#f5f8ff]/80 dark:hover:bg-[#262626] ${
+                          isOpen
+                            ? 'bg-[#f5f8ff]/50 dark:bg-[#242424]'
+                            : 'border-b border-slate-200/80 dark:border-[#2e2e2e]'
                         }`}
                       >
-                        {corp.coinId}
-                      </span>
-                    </td>
-                    <td className="px-4 py-4 text-right text-xs tabular-nums text-slate-800 dark:text-neutral-200">
-                      {corp.totalHoldings.toLocaleString('en-US')}
-                    </td>
-                    <td className="px-4 py-4 text-right text-xs font-semibold tabular-nums text-[#0f68cc] dark:text-[#2a8ffa]">
-                      {fmtCompactUsd(corp.totalCurrentValueUsd)}
-                    </td>
-                    <td className="py-4 pl-4 pr-6 text-right text-xs tabular-nums text-slate-700 dark:text-neutral-300">
-                      {corp.percentageOfTotalSupply.toFixed(3)}%
-                    </td>
-                  </tr>
-                ))}
+                        <td className="py-4 pl-6 pr-2">
+                          <button
+                            type="button"
+                            aria-expanded={isOpen}
+                            aria-label={isOpen ? `Collapse ${corp.name}` : `Expand ${corp.name}`}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleRow(rowKey);
+                            }}
+                            className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-200/70 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2a8ffa] dark:text-neutral-300 dark:hover:bg-white/10 dark:hover:text-white"
+                          >
+                            <svg
+                              width="14"
+                              height="14"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2.2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className={`transition-transform duration-200 ease-[var(--ease)] motion-reduce:transition-none ${
+                                isOpen ? 'rotate-90 text-[#0f68cc] dark:text-[#2a8ffa]' : ''
+                              }`}
+                              aria-hidden="true"
+                            >
+                              <path d="m9 18 6-6-6-6" />
+                            </svg>
+                          </button>
+                        </td>
+
+                        <td className="px-4 py-4">
+                          <div className="font-semibold text-slate-900 dark:text-white">
+                            {corp.name}
+                          </div>
+                          <div className="mt-0.5 text-xs text-slate-600 dark:text-neutral-300">
+                            {corp.symbol}
+                          </div>
+                        </td>
+
+                        <td className="px-4 py-4 text-center">
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase ${
+                              corp.coinId === 'solana'
+                                ? 'bg-[#f5f8ff] text-[#0f68cc] dark:bg-[#171717] dark:text-[#2a8ffa]'
+                                : 'bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300'
+                            }`}
+                          >
+                            {corp.coinId}
+                          </span>
+                        </td>
+
+                        <td className="px-4 py-4 text-center text-sm tabular-nums text-slate-800 dark:text-neutral-200">
+                          {corp.totalHoldings.toLocaleString('en-US')}
+                        </td>
+
+                        <td className="px-4 py-4 text-center text-sm font-semibold tabular-nums text-[#0f68cc] dark:text-[#2a8ffa]">
+                          {fmtCompactUsd(corp.totalCurrentValueUsd)}
+                        </td>
+
+                        <td className="py-4 pl-4 pr-6 text-center text-sm tabular-nums text-slate-700 dark:text-neutral-300">
+                          {corp.percentageOfTotalSupply.toFixed(3)}%
+                        </td>
+                      </tr>
+
+                      <tr
+                        className={
+                          isOpen ? 'border-b border-slate-200/80 dark:border-[#2e2e2e]' : ''
+                        }
+                      >
+                        <td colSpan={6} className="p-0">
+                          <div
+                            className={`grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease)] motion-reduce:transition-none ${
+                              isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                            }`}
+                          >
+                            <div className="min-h-0 overflow-hidden">
+                              {isMounted && (
+                                <div className="px-6 pb-5 pt-2">
+                                  <div className="grid grid-cols-1 gap-4 rounded-xl border border-slate-200/80 bg-[#f5f8ff] p-4 sm:grid-cols-3 dark:border-[#2e2e2e] dark:bg-[#171717]">
+                                    <div>
+                                      <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-300">
+                                        Ticker
+                                      </div>
+                                      <div className="mt-1 text-xs font-semibold text-slate-900 dark:text-white">
+                                        {corp.symbol}
+                                      </div>
+                                    </div>
+                                    <div>
+                                      <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-300">
+                                        Country
+                                      </div>
+                                      <div className="mt-1 text-xs font-semibold text-slate-900 dark:text-white">
+                                        {corp.country}
+                                      </div>
+                                    </div>
+                                    <div>
+                                      <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-300">
+                                        ASC 820 Liquidity Profile
+                                      </div>
+                                      <div className="mt-1 text-xs text-slate-700 dark:text-neutral-200">
+                                        Level 1 primary exchange asset (0% DEX haircut)
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                    </Fragment>
+                  );
+                })}
               </tbody>
             </table>
           </div>

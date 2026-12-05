@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { BouncyAccordion } from '@/components/motion/BouncyAccordion';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 
@@ -143,7 +144,6 @@ const FAQS = [
 export function LandingPage() {
   const [activeTab, setActiveTab] = useState<IntegrationTab>('All');
   const [roadmapMode, setRoadmapMode] = useState<'p1' | 'p2'>('p1');
-  const [openFaq, setOpenFaq] = useState<number>(0);
 
   const leftIntegrations = INTEGRATION_RAIL.slice(0, 3);
   const rightIntegrations = INTEGRATION_RAIL.slice(3, 6);
@@ -837,33 +837,15 @@ export function LandingPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-8 space-y-3">
-            {FAQS.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div
-                  key={faq.q}
-                  className="rounded-2xl border border-slate-200/80 bg-[#f5f8ff]/60 dark:border-[#333333] dark:bg-[#1f1f1f]"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-slate-900 dark:text-white"
-                  >
-                    <span>{faq.q}</span>
-                    <span className="shrink-0 text-lg font-medium text-[#0f68cc] dark:text-[#2a8ffa]">
-                      {isOpen ? '−' : '+'}
-                    </span>
-                  </button>
-                  {isOpen && (
-                    <div className="px-5 pb-4 text-sm leading-relaxed text-slate-600 dark:text-neutral-300">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+          <div className="lg:col-span-8">
+            <BouncyAccordion
+              defaultValue="faq-0"
+              items={FAQS.map((faq, idx) => ({
+                id: `faq-${idx}`,
+                title: faq.q,
+                description: faq.a,
+              }))}
+            />
           </div>
         </div>
       </section>

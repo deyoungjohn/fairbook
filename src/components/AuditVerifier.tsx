@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { VerifierSkeleton } from '@/components/PageSkeletons';
 import { buildDemoAuditProofAndCert } from '@/lib/demo-proof';
 import {
@@ -142,30 +143,13 @@ export function AuditVerifier({ txSig }: AuditVerifierProps) {
     setTampered(false);
   }
 
-  const pageHeading = (
-    <div>
-      <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-        Audit Proof Verifier
-      </h1>
-      <p className="mt-1 text-sm text-slate-600 dark:text-neutral-300">
-        Verify salted Merkle audit packages in your browser against onchain Solana Memo attestations.
-      </p>
-    </div>
-  );
-
   if (loading) {
-    return (
-      <div className="space-y-6">
-        {pageHeading}
-        <VerifierSkeleton />
-      </div>
-    );
+    return <VerifierSkeleton />;
   }
 
   if (apiError || !onchain) {
     return (
       <div className="space-y-6">
-        {pageHeading}
         <div className="rounded-xl border border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 p-6 text-sm text-rose-800 dark:text-rose-200">
           {apiError ?? 'Attestation not found.'}
         </div>
@@ -175,7 +159,6 @@ export function AuditVerifier({ txSig }: AuditVerifierProps) {
 
   return (
     <div className="space-y-6">
-      {pageHeading}
       {onchain.isDemo && (
         <div className="rounded-xl border border-[#2a8ffa]/25 dark:border-[#2a8ffa]/30 bg-[#f5f8ff] dark:bg-[#2a8ffa]/10 px-4 py-3 text-xs text-[#0f68cc] dark:text-neutral-100">
           <strong>Demo Verification Mode:</strong> Loaded deterministic offline Solana Memo
@@ -212,21 +195,27 @@ export function AuditVerifier({ txSig }: AuditVerifierProps) {
 
           <div className="flex items-center gap-2">
             {!tampered ? (
-              <button
+              <GlassButton
                 type="button"
+                material="tinted"
+                size="sm"
+                tempo="quick"
                 onClick={handleSimulateTamper}
-                className="rounded-lg bg-rose-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-rose-500"
+                className="bg-rose-600 text-white"
               >
                 Simulate 1-Byte Tamper (+$0.01)
-              </button>
+              </GlassButton>
             ) : (
-              <button
+              <GlassButton
                 type="button"
+                material="tinted"
+                size="sm"
+                tempo="quick"
                 onClick={handleResetCleanProof}
-                className="rounded-lg bg-[#146fd6] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#0f5bb5]"
+                className="bg-[#146fd6] text-white"
               >
                 Reset Clean Proof
-              </button>
+              </GlassButton>
             )}
           </div>
         </div>
