@@ -158,7 +158,7 @@ export function LpCostBasisTable({
   }
 
   return (
-    <div className="space-y-5 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
+    <div className="space-y-5 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-[#2e2e2e] dark:bg-[#0d0d11]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-4 dark:border-[#2e2e2e]">
         <div>
           <div className="flex items-center gap-2">
@@ -209,7 +209,7 @@ export function LpCostBasisTable({
             className={`rounded-lg border px-3 py-1.5 font-medium transition ${
               selectedDemoIdx === idx
                 ? 'border-emerald-500/40 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300'
-                : 'border-slate-200 bg-[#f5f8ff] text-slate-700 hover:border-slate-500 dark:border-[#333333] dark:bg-[#171717] dark:text-neutral-200'
+                : 'border-slate-200 bg-[#f5f8ff] text-slate-700 hover:border-slate-500 dark:border-[#333333] dark:bg-[#141419] dark:text-neutral-200'
             }`}
           >
             {fixture.label}
@@ -220,7 +220,7 @@ export function LpCostBasisTable({
       {/* Live Reconcile Form with Liquid Glass Select & DateTimeWheelPicker */}
       <form
         onSubmit={handleReconcileSubmit}
-        className="grid grid-cols-1 items-end gap-3 rounded-xl border border-slate-200/80 bg-[#f5f8ff] p-4 sm:grid-cols-5 dark:border-[#2e2e2e] dark:bg-[#171717]"
+        className="grid grid-cols-1 items-end gap-3 rounded-xl border border-slate-200/80 bg-[#f5f8ff] p-4 sm:grid-cols-5 dark:border-[#2e2e2e] dark:bg-[#141419]"
       >
         <div className="sm:col-span-2">
           <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-300">
@@ -230,7 +230,7 @@ export function LpCostBasisTable({
             type="text"
             value={poolAddress}
             onChange={(e) => setPoolAddress(e.target.value)}
-            className="mt-1.5 h-10 w-full rounded-xl border border-slate-300 bg-white px-3 font-mono text-xs text-slate-900 focus:border-[#146fd6] focus:outline-none dark:border-[#383838] dark:bg-[#1f1f1f] dark:text-slate-100"
+            className="mt-1.5 h-10 w-full rounded-xl border border-slate-300 bg-white px-3 font-mono text-xs text-slate-900 focus:border-[#146fd6] focus:outline-none dark:border-[#383838] dark:bg-[#0d0d11] dark:text-slate-100"
             required
           />
         </div>
@@ -272,7 +272,7 @@ export function LpCostBasisTable({
               step="any"
               value={currentValueInput}
               onChange={(e) => setCurrentValueInput(e.target.value)}
-              className="mt-1.5 h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-xs text-slate-900 focus:border-[#146fd6] focus:outline-none dark:border-[#383838] dark:bg-[#1f1f1f] dark:text-slate-100"
+              className="mt-1.5 h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-xs text-slate-900 focus:border-[#146fd6] focus:outline-none dark:border-[#383838] dark:bg-[#0d0d11] dark:text-slate-100"
             />
           </div>
           <GlassButton
@@ -296,7 +296,7 @@ export function LpCostBasisTable({
 
       {/* LP KPI Strip */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-        <div className="rounded-xl border border-slate-200/80 bg-[#f5f8ff] p-3.5 dark:border-[#2e2e2e] dark:bg-[#171717]">
+        <div className="rounded-xl border border-slate-200/80 bg-[#f5f8ff] p-3.5 dark:border-[#2e2e2e] dark:bg-[#141419]">
           <div className="text-[11px] uppercase tracking-wider text-slate-600 dark:text-neutral-300">
             Total Added
           </div>
@@ -304,7 +304,7 @@ export function LpCostBasisTable({
             {fmtUsd(summary.totalAddedUsd)}
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200/80 bg-[#f5f8ff] p-3.5 dark:border-[#2e2e2e] dark:bg-[#171717]">
+        <div className="rounded-xl border border-slate-200/80 bg-[#f5f8ff] p-3.5 dark:border-[#2e2e2e] dark:bg-[#141419]">
           <div className="text-[11px] uppercase tracking-wider text-slate-600 dark:text-neutral-300">
             Total Removed
           </div>
@@ -312,7 +312,7 @@ export function LpCostBasisTable({
             {fmtUsd(summary.totalRemovedUsd)}
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200/80 bg-[#f5f8ff] p-3.5 dark:border-[#2e2e2e] dark:bg-[#171717]">
+        <div className="rounded-xl border border-slate-200/80 bg-[#f5f8ff] p-3.5 dark:border-[#2e2e2e] dark:bg-[#141419]">
           <div className="text-[11px] uppercase tracking-wider text-slate-600 dark:text-neutral-300">
             Remaining Basis
           </div>
@@ -320,7 +320,7 @@ export function LpCostBasisTable({
             {fmtUsd(summary.remainingCostBasisUsd)}
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200/80 bg-[#f5f8ff] p-3.5 dark:border-[#2e2e2e] dark:bg-[#171717]">
+        <div className="rounded-xl border border-slate-200/80 bg-[#f5f8ff] p-3.5 dark:border-[#2e2e2e] dark:bg-[#141419]">
           <div className="text-[11px] uppercase tracking-wider text-slate-600 dark:text-neutral-300">
             Realized PnL
           </div>
@@ -334,7 +334,7 @@ export function LpCostBasisTable({
             {fmtUsd(summary.realizedPnlUsd)}
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200/80 bg-[#f5f8ff] p-3.5 dark:border-[#2e2e2e] dark:bg-[#171717]">
+        <div className="rounded-xl border border-slate-200/80 bg-[#f5f8ff] p-3.5 dark:border-[#2e2e2e] dark:bg-[#141419]">
           <div className="text-[11px] uppercase tracking-wider text-slate-600 dark:text-neutral-300">
             Unrealized PnL
           </div>
@@ -466,7 +466,7 @@ export function LpCostBasisTable({
                           <div className="min-h-0 overflow-hidden">
                             {isMounted && (
                               <div className="px-5 pb-4 pt-2">
-                                <div className="grid grid-cols-1 gap-4 rounded-xl border border-slate-200/80 bg-[#f5f8ff] p-4 sm:grid-cols-3 dark:border-[#2e2e2e] dark:bg-[#171717]">
+                                <div className="grid grid-cols-1 gap-4 rounded-xl border border-slate-200/80 bg-[#f5f8ff] p-4 sm:grid-cols-3 dark:border-[#2e2e2e] dark:bg-[#141419]">
                                   <div>
                                     <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-300">
                                       Token A

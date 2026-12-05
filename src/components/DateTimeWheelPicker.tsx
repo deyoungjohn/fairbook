@@ -140,7 +140,7 @@ export function DateTimeWheelPicker({
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label={label ?? (includeTime ? 'Select valuation date and time' : 'Select date')}
-        className="inline-flex w-full items-center justify-between gap-2 rounded-lg border border-slate-300 bg-[#f5f8ff] px-3 py-1.5 text-xs font-medium text-slate-900 transition-colors hover:border-[#146fd6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2a8ffa] dark:border-[#383838] dark:bg-[#171717] dark:text-white dark:hover:border-[#2a8ffa]"
+        className="inline-flex w-full items-center justify-between gap-2 rounded-lg border border-slate-300 bg-[#f5f8ff] px-3 py-1.5 text-xs font-medium text-slate-900 transition-colors hover:border-[#146fd6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2a8ffa] dark:border-[#383838] dark:bg-[#141419] dark:text-white dark:hover:border-[#2a8ffa]"
       >
         <span className="inline-flex items-center gap-2 tabular-nums">
           <svg
@@ -177,7 +177,7 @@ export function DateTimeWheelPicker({
       </button>
 
       {open && (
-        <div className="absolute left-0 top-full z-50 mt-2 rounded-2xl border border-slate-300 bg-white p-3.5 shadow-xl dark:border-[#383838] dark:bg-[#1f1f1f]">
+        <div className="absolute left-0 top-full z-50 mt-2 rounded-2xl border border-slate-300 bg-white p-3.5 shadow-xl dark:border-[#383838] dark:bg-[#0d0d11]">
           <div className="mb-2.5 flex items-center justify-between gap-4 px-1">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-300">
               {includeTime ? 'Date & Time (UTC)' : 'Date (UTC)'}

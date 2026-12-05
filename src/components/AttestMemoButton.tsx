@@ -75,7 +75,7 @@ export function AttestMemoButton({ report, lpSummaries = [] }: AttestMemoButtonP
 
       <Link
         href="/app/verifier"
-        className="rounded-full border border-[#2a8ffa]/30 bg-[#f5f8ff] px-3.5 py-1.5 text-xs font-semibold text-[#0f68cc] dark:text-[#2a8ffa] transition-colors hover:bg-[#146fd6] hover:text-white dark:border-[#2a8ffa]/40 dark:bg-[#171717] text-[#0f68cc] dark:text-[#2a8ffa] dark:hover:bg-[#146fd6] dark:hover:text-white"
+        className="rounded-full border border-[#2a8ffa]/30 bg-[#f5f8ff] px-3.5 py-1.5 text-xs font-semibold text-[#0f68cc] dark:text-[#2a8ffa] transition-colors hover:bg-[#146fd6] hover:text-white dark:border-[#2a8ffa]/40 dark:bg-[#141419] text-[#0f68cc] dark:text-[#2a8ffa] dark:hover:bg-[#146fd6] dark:hover:text-white"
       >
         Preview in Verifier
       </Link>

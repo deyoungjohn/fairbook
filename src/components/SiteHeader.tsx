@@ -55,7 +55,7 @@ export function SiteHeader({ mode }: SiteHeaderProps) {
             aria-label="Primary navigation"
             className={`hidden items-center gap-1 rounded-full px-2 py-1.5 md:flex ${
               scrolled
-                ? 'border border-slate-200/80 bg-[#f9f9f9] dark:border-[#333333] dark:bg-[#1f1f1f]'
+                ? 'border border-slate-200/80 bg-[#f9f9f9] dark:border-[#333333] dark:bg-[#0d0d11]'
                 : 'border border-white/25 bg-white/15 backdrop-blur-md'
             }`}
           >

@@ -19,8 +19,8 @@
 
 .dark {
   --bg-surface: #000000;
-  --bg-elevated: #1f1f1f;
-  --bg-subtle: #171717;
+  --bg-elevated: #0d0d11;
+  --bg-subtle: #141419;
   --text-primary: #f8fafc;
   --text-secondary: #e5e5e5;
   --text-muted: #a1a1aa;
@@ -78,7 +78,7 @@ body {
   }
 }
 
-/* Solana Wallet Adapter Modal — WCAG AA & #1f1f1f Dark Card Surface */
+/* Solana Wallet Adapter Modal — WCAG AA & #0d0d11 Dark Card Surface */
 .wallet-adapter-modal-wrapper {
   background: #ffffff !important;
   color: #0f172a !important;
@@ -87,7 +87,7 @@ body {
   font-family: var(--font-inter), Inter, sans-serif !important;
 }
 .dark .wallet-adapter-modal-wrapper {
-  background: #1f1f1f !important;
+  background: #0d0d11 !important;
   color: #f8fafc !important;
   border: 1px solid #383838 !important;
 }

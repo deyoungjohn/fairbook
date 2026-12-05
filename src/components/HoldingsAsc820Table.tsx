@@ -67,7 +67,7 @@ export function HoldingsAsc820Table({
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
+    <div className="rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-[#2b2b33] dark:bg-[#0d0d11]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 px-6 py-5 dark:border-[#2e2e2e]">
         <div>
           <h2 className="text-base font-semibold text-slate-900 dark:text-white">
@@ -104,7 +104,7 @@ export function HoldingsAsc820Table({
         </div>
       </div>
 
-      <div className="overflow-x-auto">
+      <div className="overflow-visible">
         <table className="w-full border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-slate-200/80 text-xs uppercase tracking-wider text-slate-600 dark:border-[#2e2e2e] dark:text-neutral-300">
@@ -113,7 +113,7 @@ export function HoldingsAsc820Table({
               <th className="px-4 py-4 text-center font-semibold">Spot</th>
               <th className="px-4 py-4 text-center font-semibold">Tier</th>
               <th className="px-4 py-4 text-center font-semibold">LARV</th>
-              <th className="py-4 pl-4 pr-6 text-center font-semibold">Lockup</th>
+              <th className="w-[156px] py-4 pl-4 pr-6 text-center font-semibold">Lockup</th>
             </tr>
           </thead>
           <tbody>
@@ -195,18 +195,13 @@ export function HoldingsAsc820Table({
                               className="h-6 w-6 shrink-0 rounded-full object-contain"
                             />
                           )}
-                          <div>
-                            <div className="flex items-center gap-1.5">
-                              <span className="font-semibold text-slate-900 dark:text-white">
-                                {h.symbol}
-                              </span>
-                              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 dark:bg-white/10 dark:text-neutral-200">
-                                {h.tokenProgram === 'token-2022' ? 'Token-2022' : 'SPL'}
-                              </span>
-                            </div>
-                            <div className="mt-0.5 text-xs text-slate-600 dark:text-neutral-300">
-                              {h.name}
-                            </div>
+                          <div className="flex items-center gap-2">
+                            <span className="font-semibold text-slate-900 dark:text-white">
+                              {h.symbol}
+                            </span>
+                            <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 dark:bg-white/10 dark:text-neutral-200">
+                              {h.tokenProgram === 'token-2022' ? 'Token-2022' : 'SPL'}
+                            </span>
                           </div>
                         </div>
                       </td>
@@ -232,12 +227,14 @@ export function HoldingsAsc820Table({
                             Quarantined
                           </span>
                         ) : (
-                          <div className="inline-flex items-center justify-center">
+                          <div className="inline-flex w-[124px] items-center justify-center gap-2.5">
+                            <span className="inline-block w-12 text-right text-xs font-medium text-slate-700 dark:text-neutral-200">
+                              {isLocked ? 'Locked' : 'Liquid'}
+                            </span>
                             <Switch
                               size="sm"
                               color="#2a8ffa"
-                              labelSide="left"
-                              label={isLocked ? 'Locked' : 'Liquid'}
+                              label=""
                               checked={isLocked}
                               onChange={() => onToggleLocked(h.mint)}
                             />
@@ -261,7 +258,7 @@ export function HoldingsAsc820Table({
                           <div className="min-h-0 overflow-hidden">
                             {isMounted && (
                               <div className="px-6 pb-5 pt-2">
-                                <div className="grid grid-cols-1 gap-4 rounded-xl border border-slate-200/80 bg-[#f5f8ff] p-4 sm:grid-cols-2 lg:grid-cols-4 dark:border-[#2e2e2e] dark:bg-[#171717]">
+                                <div className="grid grid-cols-1 gap-4 rounded-xl border border-slate-200/80 bg-[#f5f8ff] p-4 sm:grid-cols-2 lg:grid-cols-4 dark:border-[#2e2e2e] dark:bg-[#141419]">
                                   <div>
                                     <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-300">
                                       Quantity

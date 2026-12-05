@@ -89,11 +89,11 @@ export default function UserGuidePage() {
           {WORKFLOW_STEPS.map((item) => (
             <article
               key={item.step}
-              className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-[#333333] dark:bg-[#1f1f1f]"
+              className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-[#333333] dark:bg-[#0d0d11]"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#f5f8ff] text-sm font-bold text-[#0f68cc] dark:text-[#2a8ffa] dark:bg-[#171717] text-[#0f68cc] dark:text-[#2a8ffa]">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#f5f8ff] text-sm font-bold text-[#0f68cc] dark:text-[#2a8ffa] dark:bg-[#141419] text-[#0f68cc] dark:text-[#2a8ffa]">
                     {item.step}
                   </span>
                   <h2 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
@@ -102,7 +102,7 @@ export default function UserGuidePage() {
                 </div>
                 <Link
                   href={item.href}
-                  className="rounded-full border border-slate-200 bg-[#f9f9f9] px-4 py-1.5 text-xs font-semibold text-[#0f68cc] dark:text-[#2a8ffa] transition-colors hover:border-[#2a8ffa] dark:border-[#333333] dark:bg-[#171717] text-[#0f68cc] dark:text-[#2a8ffa]"
+                  className="rounded-full border border-slate-200 bg-[#f9f9f9] px-4 py-1.5 text-xs font-semibold text-[#0f68cc] dark:text-[#2a8ffa] transition-colors hover:border-[#2a8ffa] dark:border-[#333333] dark:bg-[#141419] text-[#0f68cc] dark:text-[#2a8ffa]"
                 >
                   {item.cta} →
                 </Link>
@@ -112,7 +112,7 @@ export default function UserGuidePage() {
                 {item.body}
               </p>
 
-              <ul className="mt-4 space-y-1.5 rounded-2xl bg-[#f5f8ff] p-4 text-xs text-slate-700 dark:bg-[#171717] dark:text-neutral-200">
+              <ul className="mt-4 space-y-1.5 rounded-2xl bg-[#f5f8ff] p-4 text-xs text-slate-700 dark:bg-[#141419] dark:text-neutral-200">
                 {item.tips.map((tip) => (
                   <li key={tip}>• {tip}</li>
                 ))}

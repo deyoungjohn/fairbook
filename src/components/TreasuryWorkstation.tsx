@@ -192,7 +192,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
       )}
 
       {/* Top Header & Action Bar */}
-      <div className="flex flex-wrap items-start justify-between gap-4 rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#1f1f1f] p-5">
+      <div className="flex flex-wrap items-start justify-between gap-4 rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#0d0d11] p-5">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
@@ -215,7 +215,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
             </span>
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-neutral-300">
-            <code className="rounded bg-[#f5f8ff] dark:bg-[#171717] px-2 py-0.5 font-mono text-slate-700 dark:text-slate-200">
+            <code className="rounded bg-[#f5f8ff] dark:bg-[#141419] px-2 py-0.5 font-mono text-slate-700 dark:text-slate-200">
               {liveReport.address}
             </code>
             <span>
@@ -279,7 +279,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
       </div>
 
       {/* Interactive Controls Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#1f1f1f] px-5 py-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#0d0d11] px-5 py-3.5">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-medium text-slate-600 dark:text-neutral-200">
@@ -293,14 +293,16 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
             />
           </div>
 
-          <Switch
-            size="sm"
-            color="#2a8ffa"
-            label="Weekend Close"
-            description={isWeekendTestActive ? 'Saturday NYSE closed' : 'Weekday NYSE open'}
-            checked={isWeekendTestActive}
-            onChange={handleToggleWeekendClose}
-          />
+          <div className="min-w-[215px]">
+            <Switch
+              size="sm"
+              color="#2a8ffa"
+              label="Weekend Close"
+              description={isWeekendTestActive ? 'Saturday NYSE closed' : 'Weekday NYSE open'}
+              checked={isWeekendTestActive}
+              onChange={handleToggleWeekendClose}
+            />
+          </div>
         </div>
 
         <div className="inline-flex rounded-lg border border-slate-200/80 dark:border-[#333333] bg-[#f5f8ff] dark:bg-black p-1 text-xs">
@@ -331,7 +333,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <div className="rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#1f1f1f] p-4">
+        <div className="rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#0d0d11] p-4">
           <div className="text-xs uppercase tracking-wider text-slate-500 dark:text-neutral-300">Sticker Value (Spot)</div>
           <div className="mt-1 text-xl font-bold tabular-nums text-slate-900 dark:text-white">
             {fmtUsd(v.waterfall.grossSpotUsd)}
@@ -341,7 +343,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#1f1f1f] p-4">
+        <div className="rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#0d0d11] p-4">
           <div className="text-xs uppercase tracking-wider text-slate-500 dark:text-neutral-300">Realizable Cash (LARV)</div>
           <div className="mt-1 text-xl font-bold tabular-nums text-emerald-700 dark:text-emerald-400">
             {fmtUsd(v.totalLarvUsd)}
@@ -351,7 +353,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#1f1f1f] p-4">
+        <div className="rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#0d0d11] p-4">
           <div className="text-xs uppercase tracking-wider text-slate-500 dark:text-neutral-300">Liquidity Discount</div>
           <div className="mt-1 text-xl font-bold tabular-nums text-rose-700 dark:text-rose-400">
             {(v.totalHaircutPct * 100).toFixed(2)}%
@@ -361,7 +363,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#1f1f1f] p-4">
+        <div className="rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#0d0d11] p-4">
           <div className="text-xs uppercase tracking-wider text-slate-500 dark:text-neutral-300">Spendable Today</div>
           <div className="mt-1 text-xl font-bold tabular-nums text-[#0f68cc] dark:text-[#2a8ffa]">
             {(v.realizableRatio * 100).toFixed(2)}%
@@ -371,7 +373,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#1f1f1f] p-4">
+        <div className="rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#0d0d11] p-4">
           <div className="flex items-center justify-between text-xs uppercase tracking-wider text-slate-500 dark:text-neutral-300">
             <span>ASC 820 L1 / L2 / L3</span>
           </div>
@@ -404,7 +406,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
       {activeSection === 'overview' ? (
         <div className="space-y-6">
           {liveReport.valuedHoldings.length === 0 && liveReport.quarantinedDust.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#146fd6]/40 bg-[#f5f8ff] p-5 dark:border-[#2a8ffa]/40 dark:bg-[#1f1f1f]">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#146fd6]/40 bg-[#f5f8ff] p-5 dark:border-[#2a8ffa]/40 dark:bg-[#0d0d11]">
           <div className="space-y-1">
             <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
               This wallet only holds {fmtUsd(v.totalSpotUsd)} in small or low-liquidity tokens
@@ -426,7 +428,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
             <button
               type="button"
               onClick={loadDemoSnapshot}
-              className="rounded-lg border border-slate-500 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-[#146fd6] dark:border-[#6b7280] dark:bg-[#171717] dark:text-neutral-100"
+              className="rounded-lg border border-slate-500 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-[#146fd6] dark:border-[#6b7280] dark:bg-[#141419] dark:text-neutral-100"
             >
               Load Demo Treasury
             </button>

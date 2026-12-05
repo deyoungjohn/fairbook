@@ -135,7 +135,7 @@ export function LarvWaterfallChart({ waterfall }: LarvWaterfallChartProps) {
   const yPos = (val: number) => topPad + chartHeight - (val / scaleMax) * chartHeight;
 
   return (
-    <div className="rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#1f1f1f] p-5">
+    <div className="rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#0d0d11] p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-base font-semibold text-slate-900 dark:text-white">Spot-vs.-LARV Waterfall Bridge</h2>
