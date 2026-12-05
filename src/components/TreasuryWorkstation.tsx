@@ -162,13 +162,16 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
       <div className="space-y-6">
         <div className="space-y-4 rounded-xl border border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 p-6">
         <p className="text-sm text-rose-800 dark:text-rose-200">{errorMsg ?? 'Unable to render treasury report.'}</p>
-        <button
+        <GlassButton
           type="button"
+          material="tinted"
+          size="sm"
+          tempo="quick"
           onClick={loadDemoSnapshot}
-          className="rounded-lg bg-[#146fd6] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0f5bb5]"
+          className="bg-[#146fd6] text-white"
         >
           Load Demo Snapshot
-        </button>
+        </GlassButton>
         </div>
       </div>
     );
@@ -305,29 +308,27 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
           </div>
         </div>
 
-        <div className="inline-flex rounded-lg border border-slate-200/80 dark:border-[#333333] bg-[#f5f8ff] dark:bg-black p-1 text-xs">
-          <button
+        <div className="flex flex-wrap items-center gap-2">
+          <GlassButton
             type="button"
+            size="sm"
+            tempo="quick"
+            material={activeSection === 'overview' ? 'tinted' : 'clear'}
             onClick={() => setActiveSection('overview')}
-            className={`rounded-md px-3 py-1.5 font-medium transition ${
-              activeSection === 'overview'
-                ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white'
-                : 'text-slate-500 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white'
-            }`}
+            className={activeSection === 'overview' ? 'bg-[#146fd6] text-white' : 'text-slate-800 dark:text-neutral-200'}
           >
             ASC 820 &amp; LARV Waterfall
-          </button>
-          <button
+          </GlassButton>
+          <GlassButton
             type="button"
+            size="sm"
+            tempo="quick"
+            material={activeSection === 'lp' ? 'tinted' : 'clear'}
             onClick={() => setActiveSection('lp')}
-            className={`rounded-md px-3 py-1.5 font-medium transition ${
-              activeSection === 'lp'
-                ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white'
-                : 'text-slate-500 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white'
-            }`}
+            className={activeSection === 'lp' ? 'bg-[#146fd6] text-white' : 'text-slate-800 dark:text-neutral-200'}
           >
             LP Cost-Basis Reconciler
-          </button>
+          </GlassButton>
         </div>
       </div>
 

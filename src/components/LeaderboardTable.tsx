@@ -246,29 +246,27 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
 
       {/* Tabs + Sort Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-slate-300 bg-white p-1 text-xs dark:border-[#333333] dark:bg-[#0d0d11]">
-          <button
+        <div className="flex flex-wrap items-center gap-2">
+          <GlassButton
             type="button"
+            size="sm"
+            tempo="quick"
+            material={activeTab === 'daos' ? 'tinted' : 'clear'}
             onClick={() => setActiveTab('daos')}
-            className={`rounded-lg px-4 py-1.5 font-semibold transition-colors ${
-              activeTab === 'daos'
-                ? 'bg-[#146fd6] text-white'
-                : 'text-slate-700 hover:text-slate-900 dark:text-neutral-300 dark:hover:text-white'
-            }`}
+            className={activeTab === 'daos' ? 'bg-[#146fd6] text-white' : 'text-slate-800 dark:text-neutral-200'}
           >
             Solana DAO Treasuries ({initialData.daos.length})
-          </button>
-          <button
+          </GlassButton>
+          <GlassButton
             type="button"
+            size="sm"
+            tempo="quick"
+            material={activeTab === 'corporate' ? 'tinted' : 'clear'}
             onClick={() => setActiveTab('corporate')}
-            className={`rounded-lg px-4 py-1.5 font-semibold transition-colors ${
-              activeTab === 'corporate'
-                ? 'bg-[#146fd6] text-white'
-                : 'text-slate-700 hover:text-slate-900 dark:text-neutral-300 dark:hover:text-white'
-            }`}
+            className={activeTab === 'corporate' ? 'bg-[#146fd6] text-white' : 'text-slate-800 dark:text-neutral-200'}
           >
             Public Company Benchmark
-          </button>
+          </GlassButton>
         </div>
 
         {activeTab === 'daos' && (
@@ -283,18 +281,17 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
                 ['anomalousFlags', 'Flags'],
               ] as Array<[SortKey, string]>
             ).map(([key, label]) => (
-              <button
+              <GlassButton
                 key={key}
                 type="button"
+                size="sm"
+                tempo="quick"
+                material={sortKey === key ? 'tinted' : 'clear'}
                 onClick={() => handleSort(key)}
-                className={`rounded-lg px-3 py-1.5 font-medium transition-colors ${
-                  sortKey === key
-                    ? 'bg-[#146fd6] text-white'
-                    : 'border border-slate-300 bg-white text-slate-700 hover:border-slate-500 dark:border-[#383838] dark:bg-[#0d0d11] dark:text-neutral-200 dark:hover:border-[#6b7280]'
-                }`}
+                className={sortKey === key ? 'bg-[#146fd6] text-white' : 'text-slate-800 dark:text-neutral-200'}
               >
                 {label} {sortKey === key ? (sortDesc ? '↓' : '↑') : ''}
-              </button>
+              </GlassButton>
             ))}
           </div>
         )}
@@ -302,7 +299,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
 
       {/* Tab 1: Solana DAO Treasuries — 5 Single-Name Centered Columns + Smooth Expandable Rows */}
       {activeTab === 'daos' ? (
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-[#2e2e2e] dark:bg-[#0d0d11]">
+        <div className="overflow-visible rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-[#2b2b33] dark:bg-[#0d0d11]">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-600 dark:border-[#333333] dark:text-neutral-300">
@@ -558,7 +555,7 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-[#2e2e2e] dark:bg-[#0d0d11]">
+          <div className="overflow-visible rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-[#2b2b33] dark:bg-[#0d0d11]">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-600 dark:border-[#333333] dark:text-neutral-300">

@@ -171,29 +171,27 @@ export function LpCostBasisTable({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-lg border border-slate-200/80 bg-[#f5f8ff] p-1 text-xs dark:border-[#333333] dark:bg-black">
-            <button
+          <div className="flex flex-wrap items-center gap-2">
+            <GlassButton
               type="button"
+              size="sm"
+              tempo="quick"
+              material={method === 'fifo' ? 'tinted' : 'clear'}
               onClick={() => onMethodChange('fifo')}
-              className={`rounded-md px-3 py-1.5 font-medium transition ${
-                method === 'fifo'
-                  ? 'bg-[#146fd6] text-white'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-neutral-300 dark:hover:text-white'
-              }`}
+              className={method === 'fifo' ? 'bg-[#146fd6] text-white' : 'text-slate-800 dark:text-neutral-200'}
             >
               FIFO
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="button"
+              size="sm"
+              tempo="quick"
+              material={method === 'weighted_avg' ? 'tinted' : 'clear'}
               onClick={() => onMethodChange('weighted_avg')}
-              className={`rounded-md px-3 py-1.5 font-medium transition ${
-                method === 'weighted_avg'
-                  ? 'bg-[#146fd6] text-white'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-neutral-300 dark:hover:text-white'
-              }`}
+              className={method === 'weighted_avg' ? 'bg-[#146fd6] text-white' : 'text-slate-800 dark:text-neutral-200'}
             >
               Weighted Average
-            </button>
+            </GlassButton>
           </div>
         </div>
       </div>
@@ -202,18 +200,17 @@ export function LpCostBasisTable({
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <span className="text-slate-600 dark:text-neutral-300">Demo LP Positions:</span>
         {DEMO_LP_FIXTURES.map((fixture, idx) => (
-          <button
+          <GlassButton
             key={fixture.label}
             type="button"
+            size="sm"
+            tempo="quick"
+            material={selectedDemoIdx === idx ? 'tinted' : 'clear'}
             onClick={() => loadDemoFixture(idx)}
-            className={`rounded-lg border px-3 py-1.5 font-medium transition ${
-              selectedDemoIdx === idx
-                ? 'border-emerald-500/40 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300'
-                : 'border-slate-200 bg-[#f5f8ff] text-slate-700 hover:border-slate-500 dark:border-[#333333] dark:bg-[#141419] dark:text-neutral-200'
-            }`}
+            className={selectedDemoIdx === idx ? 'bg-emerald-600 text-white' : 'text-slate-800 dark:text-neutral-200'}
           >
             {fixture.label}
-          </button>
+          </GlassButton>
         ))}
       </div>
 
@@ -351,7 +348,7 @@ export function LpCostBasisTable({
       </div>
 
       {/* Chronological Event Table — 4 Single-Name Columns + Smooth Expandable Chevron */}
-      <div className="overflow-x-auto rounded-xl border border-slate-200/80 dark:border-[#2e2e2e]">
+      <div className="overflow-visible rounded-xl border border-slate-200/80 dark:border-[#2b2b33]">
         <table className="w-full border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-slate-200/80 text-xs uppercase tracking-wider text-slate-600 dark:border-[#2e2e2e] dark:text-neutral-300">
