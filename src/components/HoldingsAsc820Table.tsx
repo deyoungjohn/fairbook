@@ -2,6 +2,7 @@
 
 import { Fragment, useState } from 'react';
 import { Switch } from '@/components/liquid-glass/controls/Switch';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { getTokenIconPath } from '@/lib/icons';
 import type { Asc820Level, ValuedHolding } from '@/lib/types';
 
@@ -78,29 +79,27 @@ export function HoldingsAsc820Table({
           </p>
         </div>
 
-        <div className="inline-flex rounded-lg border border-slate-200/80 bg-[#f5f8ff] p-1 text-xs dark:border-[#333333] dark:bg-black">
-          <button
+        <div className="flex flex-wrap items-center gap-2">
+          <GlassButton
             type="button"
+            size="sm"
+            tempo="quick"
+            material={activeTab === 'active' ? 'tinted' : 'clear'}
             onClick={() => setActiveTab('active')}
-            className={`rounded-md px-3 py-1.5 font-medium transition ${
-              activeTab === 'active'
-                ? 'bg-[#146fd6] text-white'
-                : 'text-slate-600 hover:text-slate-900 dark:text-neutral-300 dark:hover:text-white'
-            }`}
+            className={activeTab === 'active' ? 'bg-[#146fd6] text-white' : 'text-slate-800 dark:text-neutral-200'}
           >
             Active ({valuedHoldings.length})
-          </button>
-          <button
+          </GlassButton>
+          <GlassButton
             type="button"
+            size="sm"
+            tempo="quick"
+            material={activeTab === 'dust' ? 'tinted' : 'clear'}
             onClick={() => setActiveTab('dust')}
-            className={`rounded-md px-3 py-1.5 font-medium transition ${
-              activeTab === 'dust'
-                ? 'bg-[#146fd6] text-white'
-                : 'text-slate-600 hover:text-slate-900 dark:text-neutral-300 dark:hover:text-white'
-            }`}
+            className={activeTab === 'dust' ? 'bg-[#146fd6] text-white' : 'text-slate-800 dark:text-neutral-200'}
           >
             Quarantined ({quarantinedDust.length})
-          </button>
+          </GlassButton>
         </div>
       </div>
 

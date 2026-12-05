@@ -141,7 +141,7 @@ export default function DocsPage() {
                 cached in SQLite (`better-sqlite3`) to keep rate-limit usage predictable and
                 workstation loads fast.
               </p>
-              <div className="mt-5 overflow-x-auto">
+              <div className="mt-5 overflow-visible">
                 <table className="w-full text-left text-xs">
                   <thead>
                     <tr className="border-b border-slate-200 text-slate-500 dark:border-[#333333] dark:text-neutral-300">

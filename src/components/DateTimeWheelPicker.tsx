@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { WheelPicker } from '@/components/motion/WheelPicker';
 
 const MONTHS = [
@@ -182,13 +183,16 @@ export function DateTimeWheelPicker({
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-300">
               {includeTime ? 'Date & Time (UTC)' : 'Date (UTC)'}
             </span>
-            <button
+            <GlassButton
               type="button"
+              material="tinted"
+              size="sm"
+              tempo="quick"
               onClick={() => setOpen(false)}
-              className="rounded-md bg-[#146fd6] px-2.5 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-[#0f5bb5]"
+              className="bg-[#146fd6] text-white"
             >
               Done
-            </button>
+            </GlassButton>
           </div>
 
           <div className="flex items-start gap-2">

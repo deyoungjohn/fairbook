@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useWallet } from '@solana/wallet-adapter-react';
 import { useWalletModal } from '@solana/wallet-adapter-react-ui';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 
 function truncateAddress(addr: string): string {
   return `${addr.slice(0, 4)}...${addr.slice(-4)}`;
@@ -71,16 +72,19 @@ export function ConnectWalletButton() {
     const addr = publicKey.toBase58();
     return (
       <div ref={menuRef} className="relative">
-        <button
+        <GlassButton
           type="button"
+          material="tinted"
+          size="sm"
+          tempo="quick"
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-expanded={menuOpen}
           aria-haspopup="menu"
-          className="inline-flex h-10 items-center gap-2 rounded-full bg-[#146fd6] px-4 font-mono text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#0f5bb5]"
+          className="bg-[#146fd6] font-mono text-white"
         >
           <span className="h-2 w-2 rounded-full bg-emerald-300" aria-hidden="true" />
           <span>{truncateAddress(addr)}</span>
-        </button>
+        </GlassButton>
 
         {menuOpen && (
           <div
@@ -124,13 +128,16 @@ export function ConnectWalletButton() {
   }
 
   return (
-    <button
+    <GlassButton
       type="button"
+      material="tinted"
+      size="sm"
+      tempo="quick"
       onClick={handleOpenConnectModal}
       disabled={connecting}
-      className="inline-flex h-10 items-center gap-2 rounded-full bg-[#146fd6] px-5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#0f5bb5] disabled:opacity-60 sm:text-sm"
+      className="bg-[#146fd6] text-white"
     >
-      <span>{connecting ? 'Connecting...' : 'Connect Wallet'}</span>
-    </button>
+      {connecting ? 'Connecting...' : 'Connect Wallet'}
+    </GlassButton>
   );
 }

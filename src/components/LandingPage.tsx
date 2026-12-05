@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { BouncyAccordion } from '@/components/motion/BouncyAccordion';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
@@ -544,21 +545,20 @@ export function LandingPage() {
           single SQLite-cached valuation pipeline.
         </p>
 
-        <div className="mt-7 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-slate-200/80 bg-white p-1.5 dark:border-[#333333] dark:bg-[#0d0d11]">
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-2">
           {(['All', 'Pricing', 'On-Chain', 'Accounting', 'Attestation'] as IntegrationTab[]).map(
             (tab) => (
-              <button
+              <GlassButton
                 key={tab}
                 type="button"
+                size="sm"
+                tempo="quick"
+                material={activeTab === tab ? 'tinted' : 'clear'}
                 onClick={() => setActiveTab(tab)}
-                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
-                  activeTab === tab
-                    ? 'bg-[#146fd6] text-white'
-                    : 'text-slate-600 hover:text-slate-900 dark:text-neutral-200 dark:hover:text-white'
-                }`}
+                className={activeTab === tab ? 'bg-[#146fd6] text-white' : 'text-slate-800 dark:text-neutral-200'}
               >
                 {tab}
-              </button>
+              </GlassButton>
             ),
           )}
         </div>
@@ -625,29 +625,27 @@ export function LandingPage() {
             multi-entity workflows are queued for P2.
           </p>
 
-          <div className="mt-6 inline-flex rounded-full border border-slate-200 bg-white p-1 dark:border-[#333333] dark:bg-[#0d0d11]">
-            <button
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+            <GlassButton
               type="button"
+              size="sm"
+              tempo="quick"
+              material={roadmapMode === 'p1' ? 'tinted' : 'clear'}
               onClick={() => setRoadmapMode('p1')}
-              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
-                roadmapMode === 'p1'
-                  ? 'bg-[#146fd6] text-white'
-                  : 'text-slate-600 dark:text-neutral-200'
-              }`}
+              className={roadmapMode === 'p1' ? 'bg-[#146fd6] text-white' : 'text-slate-800 dark:text-neutral-200'}
             >
               P1 Live Now
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="button"
+              size="sm"
+              tempo="quick"
+              material={roadmapMode === 'p2' ? 'tinted' : 'clear'}
               onClick={() => setRoadmapMode('p2')}
-              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
-                roadmapMode === 'p2'
-                  ? 'bg-[#146fd6] text-white'
-                  : 'text-slate-600 dark:text-neutral-200'
-              }`}
+              className={roadmapMode === 'p2' ? 'bg-[#146fd6] text-white' : 'text-slate-800 dark:text-neutral-200'}
             >
               P2 Roadmap
-            </button>
+            </GlassButton>
           </div>
         </div>
 

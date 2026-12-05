@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Connection } from '@solana/web3.js';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { useSolanaWallet } from '@/components/WalletProvider';
 import { downloadFile } from '@/lib/export';
 import { buildFairbookMemoTx, createFairbookMemoCert } from '@/lib/memo';
@@ -63,22 +64,27 @@ export function AttestMemoButton({ report, lpSummaries = [] }: AttestMemoButtonP
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <button
+      <GlassButton
         type="button"
+        material="tinted"
+        size="sm"
+        tempo="quick"
         onClick={handleAttest}
         disabled={submitting}
         title="Signs a read-only Solana spl-memo transaction (~0.000005 SOL fee). Zero token approvals or transfers."
-        className="rounded-full bg-[#146fd6] px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#0f5bb5] disabled:opacity-50"
+        className="bg-[#146fd6] text-white"
       >
         {submitting ? 'Attesting...' : 'Attest on Solana Mainnet'}
-      </button>
+      </GlassButton>
 
-      <Link
-        href="/app/verifier"
-        className="rounded-full border border-[#2a8ffa]/30 bg-[#f5f8ff] px-3.5 py-1.5 text-xs font-semibold text-[#0f68cc] dark:text-[#2a8ffa] transition-colors hover:bg-[#146fd6] hover:text-white dark:border-[#2a8ffa]/40 dark:bg-[#141419] text-[#0f68cc] dark:text-[#2a8ffa] dark:hover:bg-[#146fd6] dark:hover:text-white"
+      <GlassButton
+        asChild
+        size="sm"
+        tempo="quick"
+        className="text-[#0f68cc] dark:text-[#2a8ffa]"
       >
-        Preview in Verifier
-      </Link>
+        <Link href="/app/verifier">Preview in Verifier</Link>
+      </GlassButton>
 
       {txSig && (
         <div className="flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-50 px-3 py-1 text-xs text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-200">

@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useState, type ReactNode } from 'react';
 import { BrandMark } from '@/components/BrandMark';
 import { ThemeToggle } from '@/components/motion/ThemeToggle';
+import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { WalletHeaderButton } from '@/components/WalletProvider';
 
 const WORKSPACE_NAV = [
@@ -177,14 +178,16 @@ export function AppShell({ title, subtitle, children }: AppShellProps) {
         </Link>
         <div className="flex items-center gap-2">
           <WalletHeaderButton />
-          <button
+          <GlassButton
             type="button"
+            size="sm"
+            tempo="quick"
             onClick={() => setMobileOpen(true)}
             aria-label="Open sidebar menu"
-            className="rounded-lg border border-slate-500 px-3 py-1.5 text-xs font-semibold text-slate-800 dark:border-[#6b7280] dark:text-neutral-100"
+            className="text-slate-800 dark:text-white"
           >
             Menu
-          </button>
+          </GlassButton>
         </div>
       </div>
 
