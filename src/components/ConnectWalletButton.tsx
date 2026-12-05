@@ -76,7 +76,7 @@ export function ConnectWalletButton() {
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-expanded={menuOpen}
           aria-haspopup="menu"
-          className="inline-flex h-10 items-center gap-2 rounded-full bg-[#2a8ffa] px-4 font-mono text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1b7ef0]"
+          className="inline-flex h-10 items-center gap-2 rounded-full bg-[#146fd6] px-4 font-mono text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#0f5bb5]"
         >
           <span className="h-2 w-2 rounded-full bg-emerald-300" aria-hidden="true" />
           <span>{truncateAddress(addr)}</span>
@@ -85,7 +85,7 @@ export function ConnectWalletButton() {
         {menuOpen && (
           <div
             role="menu"
-            className="absolute right-0 z-40 mt-2 w-48 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-2xl dark:border-neutral-800 dark:bg-black"
+            className="absolute right-0 z-40 mt-2 w-48 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-2xl dark:border-[#333333] dark:bg-black"
           >
             <button
               type="button"
@@ -128,7 +128,7 @@ export function ConnectWalletButton() {
       type="button"
       onClick={handleOpenConnectModal}
       disabled={connecting}
-      className="inline-flex h-10 items-center gap-2 rounded-full bg-[#2a8ffa] px-5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1b7ef0] disabled:opacity-60 sm:text-sm"
+      className="inline-flex h-10 items-center gap-2 rounded-full bg-[#146fd6] px-5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#0f5bb5] disabled:opacity-60 sm:text-sm"
     >
       <span>{connecting ? 'Connecting...' : 'Connect Wallet'}</span>
     </button>

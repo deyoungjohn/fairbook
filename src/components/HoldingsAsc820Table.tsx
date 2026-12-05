@@ -41,23 +41,23 @@ export function HoldingsAsc820Table({
   const rows = activeTab === 'active' ? valuedHoldings : quarantinedDust;
 
   return (
-    <div className="rounded-xl border border-slate-200/80 dark:border-neutral-800 bg-white shadow-sm dark:bg-[#0a0a0a] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 dark:border-neutral-800 pb-4">
+    <div className="rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#1f1f1f] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 dark:border-[#333333] pb-4">
         <div>
           <h2 className="text-base font-semibold text-slate-900 dark:text-white">ASC 820 Holdings Classification</h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-slate-500 dark:text-slate-600">
             Toggle contractual lockups for instant client-side Level 3 &amp; LARV recomputation.
           </p>
         </div>
 
-        <div className="inline-flex rounded-lg border border-slate-200/80 dark:border-neutral-800 bg-[#f5f8ff] dark:bg-black p-1 text-xs">
+        <div className="inline-flex rounded-lg border border-slate-200/80 dark:border-[#333333] bg-[#f5f8ff] dark:bg-black p-1 text-xs">
           <button
             type="button"
             onClick={() => setActiveTab('active')}
             className={`rounded-md px-3 py-1.5 font-medium transition ${
               activeTab === 'active'
                 ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:text-slate-200'
+                : 'text-slate-500 dark:text-slate-600 hover:text-slate-700 dark:text-slate-200'
             }`}
           >
             Active Holdings ({valuedHoldings.length})
@@ -68,7 +68,7 @@ export function HoldingsAsc820Table({
             className={`rounded-md px-3 py-1.5 font-medium transition ${
               activeTab === 'dust'
                 ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white'
-                : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:text-slate-200'
+                : 'text-slate-500 dark:text-slate-600 hover:text-slate-700 dark:text-slate-200'
             }`}
           >
             Quarantined Spam / Dust ({quarantinedDust.length})
@@ -79,7 +79,7 @@ export function HoldingsAsc820Table({
       <div className="mt-4 overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-slate-200/80 dark:border-neutral-800 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <tr className="border-b border-slate-200/80 dark:border-[#333333] text-xs uppercase tracking-wider text-slate-500 dark:text-slate-600">
               <th className="pb-3 pr-4">Asset</th>
               <th className="pb-3 pr-4 text-right">Quantity</th>
               <th className="pb-3 pr-4 text-right">Spot NAV</th>
@@ -91,10 +91,10 @@ export function HoldingsAsc820Table({
               <th className="pb-3 text-right">Lock / Vesting</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 dark:divide-neutral-800/70">
+          <tbody className="divide-y divide-slate-100 dark:divide-[#2e2e2e]/70">
             {rows.length === 0 ? (
               <tr>
-                <td colSpan={9} className="py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+                <td colSpan={9} className="py-8 text-center text-xs text-slate-500 dark:text-slate-600">
                   No holdings in this bucket.
                 </td>
               </tr>
@@ -106,7 +106,7 @@ export function HoldingsAsc820Table({
                   .includes('off-hours');
 
                 return (
-                  <tr key={h.mint} className="hover:bg-[#f5f8ff]/60 dark:bg-[#111111]/40">
+                  <tr key={h.mint} className="hover:bg-[#f5f8ff]/60 dark:bg-[#171717]/40">
                     <td className="py-3 pr-4">
                       <div className="flex flex-wrap items-center gap-1.5">
                         {getTokenIconPath(h.symbol) && (
@@ -118,7 +118,7 @@ export function HoldingsAsc820Table({
                           />
                         )}
                         <span className="font-semibold text-slate-900 dark:text-white">{h.symbol}</span>
-                        <span className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 dark:text-slate-300">
+                        <span className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 dark:text-neutral-200">
                           {h.tokenProgram === 'token-2022' ? 'Token-2022' : 'SPL'}
                         </span>
                         {h.isTokenizedEquity && (
@@ -127,8 +127,8 @@ export function HoldingsAsc820Table({
                           </span>
                         )}
                       </div>
-                      <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{h.name}</div>
-                      <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{h.classificationNote}</div>
+                      <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-600">{h.name}</div>
+                      <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-600">{h.classificationNote}</div>
                     </td>
                     <td className="py-3 pr-4 text-right text-xs tabular-nums text-slate-700 dark:text-slate-200">
                       {h.uiAmount.toLocaleString('en-US', { maximumFractionDigits: 4 })}
@@ -136,7 +136,7 @@ export function HoldingsAsc820Table({
                     <td className="py-3 pr-4 text-right text-xs tabular-nums text-slate-700 dark:text-slate-200">
                       {fmtUsd(h.spotUsd)}
                     </td>
-                    <td className="py-3 pr-4 text-right text-xs tabular-nums text-slate-600 dark:text-slate-300">
+                    <td className="py-3 pr-4 text-right text-xs tabular-nums text-slate-600 dark:text-neutral-200">
                       {fmtUsd(h.usableDepthUsd)}
                     </td>
                     <td className="py-3 pr-4">

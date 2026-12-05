@@ -68,14 +68,14 @@ export function AttestMemoButton({ report, lpSummaries = [] }: AttestMemoButtonP
         onClick={handleAttest}
         disabled={submitting}
         title="Signs a read-only Solana spl-memo transaction (~0.000005 SOL fee). Zero token approvals or transfers."
-        className="rounded-full bg-[#2a8ffa] px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#1b7ef0] disabled:opacity-50"
+        className="rounded-full bg-[#146fd6] px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#0f5bb5] disabled:opacity-50"
       >
         {submitting ? 'Attesting...' : 'Attest on Solana Mainnet'}
       </button>
 
       <Link
         href="/app/verifier"
-        className="rounded-full border border-[#2a8ffa]/30 bg-[#f5f8ff] px-3.5 py-1.5 text-xs font-semibold text-[#2a8ffa] transition-colors hover:bg-[#2a8ffa] hover:text-white dark:border-[#2a8ffa]/40 dark:bg-[#111111] text-[#2a8ffa] dark:hover:bg-[#2a8ffa] dark:hover:text-white"
+        className="rounded-full border border-[#2a8ffa]/30 bg-[#f5f8ff] px-3.5 py-1.5 text-xs font-semibold text-[#0f68cc] dark:text-[#2a8ffa] transition-colors hover:bg-[#146fd6] hover:text-white dark:border-[#2a8ffa]/40 dark:bg-[#171717] text-[#0f68cc] dark:text-[#2a8ffa] dark:hover:bg-[#146fd6] dark:hover:text-white"
       >
         Preview in Verifier
       </Link>
@@ -87,7 +87,7 @@ export function AttestMemoButton({ report, lpSummaries = [] }: AttestMemoButtonP
             href={`https://solscan.io/tx/${txSig}`}
             target="_blank"
             rel="noreferrer"
-            className="font-mono text-[#2a8ffa] hover:underline text-[#2a8ffa]"
+            className="font-mono text-[#0f68cc] dark:text-[#2a8ffa] hover:underline text-[#0f68cc] dark:text-[#2a8ffa]"
           >
             Solscan
           </a>
