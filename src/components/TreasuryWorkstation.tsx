@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AttestMemoButton } from '@/components/AttestMemoButton';
+import { Switch } from '@/components/liquid-glass/controls/Switch';
 import { HoldingsAsc820Table } from '@/components/HoldingsAsc820Table';
 import { LarvWaterfallChart } from '@/components/LarvWaterfallChart';
 import { LpCostBasisTable } from '@/components/LpCostBasisTable';
@@ -169,7 +170,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
         <button
           type="button"
           onClick={loadDemoSnapshot}
-          className="rounded-lg bg-[#057bfc] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2467fd]"
+          className="rounded-lg bg-[#2a8ffa] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1b7ef0]"
         >
           Load Demo Snapshot
         </button>
@@ -264,7 +265,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
               const json = await generateSaltedAuditProofJson(liveReport, lpList);
               downloadFile(json, 'fairbook-audit-proof.json', 'application/json');
             }}
-            className="rounded-lg border border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-[#2467fd]/20"
+            className="rounded-lg border border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-[#1b7ef0]/20"
           >
             Export JSON Proof
           </button>
@@ -289,17 +290,12 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
             />
           </label>
 
-          <button
-            type="button"
-            onClick={handleToggleWeekendClose}
-            className={`rounded-lg px-3 py-1.5 text-xs font-semibold ring-1 transition ${
-              isWeekendTestActive
-                ? 'bg-amber-500/20 text-amber-800 dark:text-amber-200 ring-amber-500/40'
-                : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 ring-slate-700 hover:bg-slate-700'
-            }`}
-          >
-            {isWeekendTestActive ? 'Reset to Weekday NYSE Open' : 'Test Weekend Close'}
-          </button>
+          <Switch
+            label="Weekend Close"
+            description={isWeekendTestActive ? 'Saturday NYSE closed' : 'Weekday NYSE open'}
+            checked={isWeekendTestActive}
+            onChange={handleToggleWeekendClose}
+          />
         </div>
 
         <div className="inline-flex rounded-lg border border-slate-200/80 dark:border-neutral-800 bg-[#f5f8ff] dark:bg-black p-1 text-xs">
@@ -362,7 +358,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
 
         <div className="rounded-xl border border-slate-200/80 dark:border-neutral-800 bg-white shadow-sm dark:bg-[#0a0a0a] p-4">
           <div className="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Realizable Ratio</div>
-          <div className="mt-1 text-xl font-bold tabular-nums text-[#057bfc]">
+          <div className="mt-1 text-xl font-bold tabular-nums text-[#2a8ffa]">
             {(v.realizableRatio * 100).toFixed(2)}%
           </div>
           <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">

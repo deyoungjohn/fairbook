@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { Switch } from '@/components/liquid-glass/controls/Switch';
+import { getTokenIconPath } from '@/lib/icons';
 import type { Asc820Level, ValuedHolding } from '@/lib/types';
 
 interface HoldingsAsc820TableProps {
@@ -107,6 +109,14 @@ export function HoldingsAsc820Table({
                   <tr key={h.mint} className="hover:bg-[#f5f8ff]/60 dark:bg-[#111111]/40">
                     <td className="py-3 pr-4">
                       <div className="flex flex-wrap items-center gap-1.5">
+                        {getTokenIconPath(h.symbol) && (
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img
+                            src={getTokenIconPath(h.symbol)!}
+                            alt={h.symbol}
+                            className="h-5 w-5 shrink-0 rounded-full object-contain"
+                          />
+                        )}
                         <span className="font-semibold text-slate-900 dark:text-white">{h.symbol}</span>
                         <span className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 dark:text-slate-300">
                           {h.tokenProgram === 'token-2022' ? 'Token-2022' : 'SPL'}
@@ -159,25 +169,17 @@ export function HoldingsAsc820Table({
                       {h.isDustQuarantined ? (
                         <span className="text-xs text-slate-500">Quarantined</span>
                       ) : (
-                        <button
-                          type="button"
-                          role="switch"
-                          aria-checked={isLocked}
-                          aria-label={`Mark ${h.symbol} as Locked/Vesting (Level 3)`}
-                          onClick={() => onToggleLocked(h.mint)}
-                          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 transition ${
-                            isLocked
-                              ? 'bg-rose-500/20 text-rose-800 dark:text-rose-200 ring-rose-500/40'
-                              : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 ring-slate-700 hover:bg-slate-100 dark:bg-slate-800'
-                          }`}
-                        >
-                          <span
-                            className={`h-2 w-2 rounded-full ${
-                              isLocked ? 'bg-rose-400' : 'bg-slate-500'
-                            }`}
+                        <div className="inline-flex items-center justify-end gap-2">
+                          <span className="text-[11px] font-medium text-slate-500 dark:text-neutral-400">
+                            {isLocked ? 'Locked (L3)' : 'Liquid'}
+                          </span>
+                          <Switch
+                            size="sm"
+                            ariaLabel={`Mark ${h.symbol} as Locked/Vesting (Level 3)`}
+                            checked={isLocked}
+                            onChange={() => onToggleLocked(h.mint)}
                           />
-                          {isLocked ? 'Locked (L3)' : 'Mark Locked'}
-                        </button>
+                        </div>
                       )}
                     </td>
                   </tr>

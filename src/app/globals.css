@@ -10,8 +10,8 @@
   --text-secondary: #475569;
   --text-muted: #64748b;
   --border-hairline: #e2e8f0;
-  --brand-primary: #057bfc;
-  --brand-secondary: #2467fd;
+  --brand-primary: #2a8ffa;
+  --brand-secondary: #1b7ef0;
   --brand-sky: #2a8ffa;
 }
 
@@ -23,8 +23,8 @@
   --text-secondary: #d4d4d8;
   --text-muted: #a1a1aa;
   --border-hairline: #1f1f1f;
-  --brand-primary: #057bfc;
-  --brand-secondary: #2467fd;
+  --brand-primary: #2a8ffa;
+  --brand-secondary: #1b7ef0;
   --brand-sky: #2a8ffa;
 }
 
@@ -73,4 +73,33 @@ body {
   ::view-transition-old(root) {
     animation: none !important;
   }
+}
+
+/* Solana Wallet Adapter Modal — Fairbook Accent & AMOLED Dark Mode */
+.wallet-adapter-modal-wrapper {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-radius: 1.5rem !important;
+  border: 1px solid #e2e8f0 !important;
+  font-family: var(--font-inter), Inter, sans-serif !important;
+}
+.dark .wallet-adapter-modal-wrapper {
+  background: #0a0a0a !important;
+  color: #f8fafc !important;
+  border: 1px solid #1f1f1f !important;
+}
+.wallet-adapter-modal-title {
+  color: inherit !important;
+  font-weight: 600 !important;
+}
+.wallet-adapter-modal-list .wallet-adapter-button {
+  border-radius: 0.875rem !important;
+  font-family: var(--font-inter), Inter, sans-serif !important;
+  color: inherit !important;
+}
+.wallet-adapter-modal-list .wallet-adapter-button:hover {
+  background-color: rgba(42, 143, 250, 0.12) !important;
+}
+.wallet-adapter-modal-button-close {
+  background: rgba(42, 143, 250, 0.12) !important;
 }

@@ -188,7 +188,7 @@ export function LarvWaterfallChart({ waterfall }: LarvWaterfallChartProps) {
 
             const fill =
               step.key === 'gross'
-                ? '#057bfc'
+                ? '#2a8ffa'
                 : step.key === 'larv'
                   ? '#10b981'
                   : step.amount === 0

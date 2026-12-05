@@ -69,7 +69,7 @@ export function ThemeToggle({
       data-start={start}
       aria-label={ariaLabel}
       title={ariaLabel}
-      className={`relative inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#057bfc] ${baseTone} ${className}`}
+      className={`relative inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2a8ffa] ${baseTone} ${className}`}
     >
       <span className="sr-only">{ariaLabel}</span>
       {isDark ? (
