@@ -7,24 +7,26 @@
   --bg-elevated: #ffffff;
   --bg-subtle: #f5f8ff;
   --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --border-hairline: #e2e8f0;
-  --brand-primary: #2a8ffa;
-  --brand-secondary: #1b7ef0;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --border-hairline: #cbd5e1;
+  --border-control: #64748b;
+  --brand-primary: #146fd6;
+  --brand-text: #0f68cc;
   --brand-sky: #2a8ffa;
 }
 
 .dark {
   --bg-surface: #000000;
-  --bg-elevated: #0a0a0a;
-  --bg-subtle: #111111;
+  --bg-elevated: #1f1f1f;
+  --bg-subtle: #171717;
   --text-primary: #f8fafc;
-  --text-secondary: #d4d4d8;
+  --text-secondary: #e5e5e5;
   --text-muted: #a1a1aa;
-  --border-hairline: #1f1f1f;
-  --brand-primary: #2a8ffa;
-  --brand-secondary: #1b7ef0;
+  --border-hairline: #2e2e2e;
+  --border-control: #6b7280;
+  --brand-primary: #146fd6;
+  --brand-text: #2a8ffa;
   --brand-sky: #2a8ffa;
 }
 
@@ -75,18 +77,18 @@ body {
   }
 }
 
-/* Solana Wallet Adapter Modal — Fairbook Accent & AMOLED Dark Mode */
+/* Solana Wallet Adapter Modal — WCAG AA & #1f1f1f Dark Card Surface */
 .wallet-adapter-modal-wrapper {
   background: #ffffff !important;
   color: #0f172a !important;
   border-radius: 1.5rem !important;
-  border: 1px solid #e2e8f0 !important;
+  border: 1px solid #cbd5e1 !important;
   font-family: var(--font-inter), Inter, sans-serif !important;
 }
 .dark .wallet-adapter-modal-wrapper {
-  background: #0a0a0a !important;
+  background: #1f1f1f !important;
   color: #f8fafc !important;
-  border: 1px solid #1f1f1f !important;
+  border: 1px solid #383838 !important;
 }
 .wallet-adapter-modal-title {
   color: inherit !important;
@@ -98,8 +100,8 @@ body {
   color: inherit !important;
 }
 .wallet-adapter-modal-list .wallet-adapter-button:hover {
-  background-color: rgba(42, 143, 250, 0.12) !important;
+  background-color: rgba(42, 143, 250, 0.16) !important;
 }
 .wallet-adapter-modal-button-close {
-  background: rgba(42, 143, 250, 0.12) !important;
+  background: rgba(42, 143, 250, 0.16) !important;
 }

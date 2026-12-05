@@ -75,11 +75,11 @@ export default function UserGuidePage() {
         <div className="max-w-2xl">
           <h1 className="text-4xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-[42px]">
             Fairbook{' '}
-            <span className="font-serif italic font-normal text-[#2a8ffa]">
+            <span className="font-serif italic font-normal text-[#0f68cc] dark:text-[#2a8ffa]">
               User Guide
             </span>
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">
+          <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-600">
             A practical walkthrough for DAO treasury stewards, finance leads, and external auditors
             preparing FASB ASU 2023-08 / ASC 820 fair-value schedules on Solana.
           </p>
@@ -89,11 +89,11 @@ export default function UserGuidePage() {
           {WORKFLOW_STEPS.map((item) => (
             <article
               key={item.step}
-              className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-neutral-800 dark:bg-[#0a0a0a]"
+              className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-sm dark:border-[#333333] dark:bg-[#1f1f1f]"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#f5f8ff] text-sm font-bold text-[#2a8ffa] dark:bg-[#111111] text-[#2a8ffa]">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#f5f8ff] text-sm font-bold text-[#0f68cc] dark:text-[#2a8ffa] dark:bg-[#171717] text-[#0f68cc] dark:text-[#2a8ffa]">
                     {item.step}
                   </span>
                   <h2 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
@@ -102,17 +102,17 @@ export default function UserGuidePage() {
                 </div>
                 <Link
                   href={item.href}
-                  className="rounded-full border border-slate-200 bg-[#f9f9f9] px-4 py-1.5 text-xs font-semibold text-[#2a8ffa] transition-colors hover:border-[#2a8ffa] dark:border-neutral-800 dark:bg-[#111111] text-[#2a8ffa]"
+                  className="rounded-full border border-slate-200 bg-[#f9f9f9] px-4 py-1.5 text-xs font-semibold text-[#0f68cc] dark:text-[#2a8ffa] transition-colors hover:border-[#2a8ffa] dark:border-[#333333] dark:bg-[#171717] text-[#0f68cc] dark:text-[#2a8ffa]"
                 >
                   {item.cta} →
                 </Link>
               </div>
 
-              <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-neutral-200">
                 {item.body}
               </p>
 
-              <ul className="mt-4 space-y-1.5 rounded-2xl bg-[#f5f8ff] p-4 text-xs text-slate-700 dark:bg-[#111111] dark:text-slate-300">
+              <ul className="mt-4 space-y-1.5 rounded-2xl bg-[#f5f8ff] p-4 text-xs text-slate-700 dark:bg-[#171717] dark:text-neutral-200">
                 {item.tips.map((tip) => (
                   <li key={tip}>• {tip}</li>
                 ))}
@@ -121,7 +121,7 @@ export default function UserGuidePage() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#2a8ffa] to-[#1b7ef0] p-7 text-white">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#146fd6] to-[#0f5bb5] p-7 text-white">
           <div>
             <h2 className="text-xl font-semibold">Need the underlying formulas and API contracts?</h2>
             <p className="mt-1 text-sm text-white/90">
@@ -130,7 +130,7 @@ export default function UserGuidePage() {
           </div>
           <Link
             href="/docs"
-            className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#2a8ffa] transition-colors hover:bg-slate-50"
+            className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#0f68cc] dark:text-[#2a8ffa] transition-colors hover:bg-slate-50"
           >
             Read Technical Docs
           </Link>

@@ -59,7 +59,7 @@ export function ThemeToggle({
 
   const baseTone = onHero
     ? 'border-white/25 bg-white/15 text-white hover:bg-white/25'
-    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-neutral-800 dark:bg-[#111111] dark:text-slate-200 dark:hover:bg-slate-800';
+    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-[#333333] dark:bg-[#171717] dark:text-slate-200 dark:hover:bg-slate-800';
 
   return (
     <button
