@@ -3,7 +3,9 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AttestMemoButton } from '@/components/AttestMemoButton';
+import { DateTimeWheelPicker } from '@/components/DateTimeWheelPicker';
 import { Switch } from '@/components/liquid-glass/controls/Switch';
+import { WorkstationSkeleton } from '@/components/PageSkeletons';
 import { HoldingsAsc820Table } from '@/components/HoldingsAsc820Table';
 import { LarvWaterfallChart } from '@/components/LarvWaterfallChart';
 import { LpCostBasisTable } from '@/components/LpCostBasisTable';
@@ -34,12 +36,6 @@ const WEEKEND_CLOSE_ISO = '2026-06-13T16:00:00.000Z'; // 12:00 ET Saturday
 
 function fmtUsd(n: number): string {
   return `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-}
-
-function toDatetimeLocalValue(iso: string): string {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '2026-06-10T15:00';
-  return d.toISOString().slice(0, 16);
 }
 
 export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstationProps) {
@@ -156,17 +152,31 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
     setActiveLpSummary(summary);
   }, []);
 
+  const pageHeading = (
+    <div>
+      <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+        Treasury Workstation
+      </h1>
+      <p className="mt-1 text-sm text-slate-600 dark:text-neutral-300">
+        Inspect ASC 820 fair-value tiers, DEX liquidity haircuts, LP cost basis, and export GAAP workpapers.
+      </p>
+    </div>
+  );
+
   if (loading) {
     return (
-      <div className="rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#1f1f1f] p-10 text-center text-sm text-slate-600 dark:text-neutral-200">
-        Loading Solana treasury holdings &amp; liquidity depth...
+      <div className="space-y-6">
+        {pageHeading}
+        <WorkstationSkeleton />
       </div>
     );
   }
 
   if (errorMsg || !liveReport) {
     return (
-      <div className="space-y-4 rounded-xl border border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 p-6">
+      <div className="space-y-6">
+        {pageHeading}
+        <div className="space-y-4 rounded-xl border border-rose-500/30 bg-rose-50 dark:bg-rose-500/10 p-6">
         <p className="text-sm text-rose-800 dark:text-rose-200">{errorMsg ?? 'Unable to render treasury report.'}</p>
         <button
           type="button"
@@ -175,6 +185,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
         >
           Load Demo Snapshot
         </button>
+        </div>
       </div>
     );
   }
@@ -184,6 +195,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
 
   return (
     <div className="space-y-6">
+      {pageHeading}
       {isDemoMode && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 px-4 py-3 text-xs text-amber-800 dark:text-amber-200">
           <div>
@@ -200,9 +212,9 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
       <div className="flex flex-wrap items-start justify-between gap-4 rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#1f1f1f] p-5">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-xl font-semibold text-slate-900 dark:text-white">
-              {initialLabel ?? 'Treasury Audit Workstation'}
-            </h1>
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+              {initialLabel ?? 'Selected Treasury'}
+            </h2>
             <span
               className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ${
                 marketStatus.isClosed
@@ -219,7 +231,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
                     : `NYSE Closed: After-Hours (${marketStatus.timeEt} ET)`}
             </span>
           </div>
-          <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-600">
+          <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-neutral-300">
             <code className="rounded bg-[#f5f8ff] dark:bg-[#171717] px-2 py-0.5 font-mono text-slate-700 dark:text-slate-200">
               {liveReport.address}
             </code>
@@ -277,19 +289,17 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
       {/* Interactive Controls Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#1f1f1f] px-5 py-3.5">
         <div className="flex flex-wrap items-center gap-3">
-          <label className="text-xs font-medium text-slate-600 dark:text-neutral-200">
-            Valuation Timestamp (UTC):
-            <input
-              type="datetime-local"
-              value={toDatetimeLocalValue(valuationIso)}
-              onChange={(e) => {
-                if (e.target.value) {
-                  setValuationIso(new Date(`${e.target.value}:00Z`).toISOString());
-                }
-              }}
-              className="ml-2 rounded-md border border-slate-200 dark:border-[#333333] bg-[#f5f8ff] dark:bg-[#171717] px-2.5 py-1 text-xs text-slate-900 dark:text-slate-100 focus:border-emerald-500 focus:outline-none"
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-medium text-slate-600 dark:text-neutral-200">
+              Valuation Timestamp (UTC):
+            </span>
+            <DateTimeWheelPicker
+              value={valuationIso}
+              onChange={setValuationIso}
+              includeTime
+              label="Valuation Timestamp (UTC)"
             />
-          </label>
+          </div>
 
           <Switch
             label="Weekend Close"
@@ -306,7 +316,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
             className={`rounded-md px-3 py-1.5 font-medium transition ${
               activeSection === 'overview'
                 ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white'
-                : 'text-slate-500 dark:text-slate-600 hover:text-slate-700 dark:text-slate-200'
+                : 'text-slate-500 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             ASC 820 &amp; LARV Waterfall
@@ -317,7 +327,7 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
             className={`rounded-md px-3 py-1.5 font-medium transition ${
               activeSection === 'lp'
                 ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white'
-                : 'text-slate-500 dark:text-slate-600 hover:text-slate-700 dark:text-slate-200'
+                : 'text-slate-500 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             LP Cost-Basis Reconciler
@@ -328,47 +338,47 @@ export function TreasuryWorkstation({ address, initialLabel }: TreasuryWorkstati
       {/* KPI Strip */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <div className="rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#1f1f1f] p-4">
-          <div className="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-600">Sticker Value (Spot)</div>
+          <div className="text-xs uppercase tracking-wider text-slate-500 dark:text-neutral-300">Sticker Value (Spot)</div>
           <div className="mt-1 text-xl font-bold tabular-nums text-slate-900 dark:text-white">
             {fmtUsd(v.waterfall.grossSpotUsd)}
           </div>
-          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-600">
+          <div className="mt-1 text-[11px] text-slate-500 dark:text-neutral-300">
             Non-dust: {fmtUsd(v.totalSpotUsd)}
           </div>
         </div>
 
         <div className="rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#1f1f1f] p-4">
-          <div className="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-600">Realizable Cash (LARV)</div>
+          <div className="text-xs uppercase tracking-wider text-slate-500 dark:text-neutral-300">Realizable Cash (LARV)</div>
           <div className="mt-1 text-xl font-bold tabular-nums text-emerald-700 dark:text-emerald-400">
             {fmtUsd(v.totalLarvUsd)}
           </div>
-          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-600">
+          <div className="mt-1 text-[11px] text-slate-500 dark:text-neutral-300">
             Off-hours downgrades: {v.offHoursDowngradeCount}
           </div>
         </div>
 
         <div className="rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#1f1f1f] p-4">
-          <div className="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-600">Liquidity Discount</div>
-          <div className="mt-1 text-xl font-bold tabular-nums text-rose-400">
+          <div className="text-xs uppercase tracking-wider text-slate-500 dark:text-neutral-300">Liquidity Discount</div>
+          <div className="mt-1 text-xl font-bold tabular-nums text-rose-700 dark:text-rose-400">
             {(v.totalHaircutPct * 100).toFixed(2)}%
           </div>
-          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-600">
+          <div className="mt-1 text-[11px] text-slate-500 dark:text-neutral-300">
             -{fmtUsd(v.totalHaircutUsd)}
           </div>
         </div>
 
         <div className="rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#1f1f1f] p-4">
-          <div className="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-600">Spendable Today</div>
+          <div className="text-xs uppercase tracking-wider text-slate-500 dark:text-neutral-300">Spendable Today</div>
           <div className="mt-1 text-xl font-bold tabular-nums text-[#0f68cc] dark:text-[#2a8ffa]">
             {(v.realizableRatio * 100).toFixed(2)}%
           </div>
-          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-600">
+          <div className="mt-1 text-[11px] text-slate-500 dark:text-neutral-300">
             Anomalous flags: {v.anomalousCount}
           </div>
         </div>
 
         <div className="rounded-xl border border-slate-200/80 dark:border-[#333333] bg-white shadow-sm dark:bg-[#1f1f1f] p-4">
-          <div className="flex items-center justify-between text-xs uppercase tracking-wider text-slate-500 dark:text-slate-600">
+          <div className="flex items-center justify-between text-xs uppercase tracking-wider text-slate-500 dark:text-neutral-300">
             <span>ASC 820 L1 / L2 / L3</span>
           </div>
           <div className="mt-2.5 flex h-3 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">

@@ -55,7 +55,7 @@ export default function DocsPage() {
               Documentation
             </span>
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-600">
+          <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-neutral-300">
             Valuation formulas, CoinGecko Analyst data contracts, LP cost-basis guardrails, and the
             Solana Memo salted Merkle attestation format.
           </p>
@@ -68,7 +68,7 @@ export default function DocsPage() {
               aria-label="Documentation sections"
               className="sticky top-24 space-y-1.5 rounded-2xl border border-slate-200/80 bg-white p-4 text-sm dark:border-[#333333] dark:bg-[#1f1f1f]"
             >
-              <p className="px-2 pb-1 text-xs font-semibold uppercase tracking-wider text-slate-600">
+              <p className="px-2 pb-1 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-300">
                 On this page
               </p>
               {[
@@ -144,7 +144,7 @@ export default function DocsPage() {
               <div className="mt-5 overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-slate-200 text-slate-500 dark:border-[#333333] dark:text-slate-600">
+                    <tr className="border-b border-slate-200 text-slate-500 dark:border-[#333333] dark:text-neutral-300">
                       <th className="pb-2.5 pr-4 font-semibold">Endpoint</th>
                       <th className="pb-2.5 pr-4 font-semibold">Role</th>
                       <th className="pb-2.5 font-semibold text-right">Cache TTL</th>
@@ -157,7 +157,7 @@ export default function DocsPage() {
                           {row.endpoint}
                         </td>
                         <td className="py-3 pr-4 text-slate-600 dark:text-neutral-200">{row.purpose}</td>
-                        <td className="py-3 text-right tabular-nums text-slate-500 dark:text-slate-600">
+                        <td className="py-3 text-right tabular-nums text-slate-500 dark:text-neutral-300">
                           {row.ttl}
                         </td>
                       </tr>
