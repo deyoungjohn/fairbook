@@ -206,19 +206,19 @@ export function LandingPage() {
                       <div className="rounded-lg bg-[#146fd6] px-2.5 py-2 font-medium text-white">
                         Home
                       </div>
-                      <div className="rounded-lg px-2.5 py-2 font-medium text-slate-600 dark:text-slate-600">
+                      <div className="rounded-lg px-2.5 py-2 font-medium text-slate-600 dark:text-neutral-300">
                         Workstation
                       </div>
-                      <div className="rounded-lg px-2.5 py-2 font-medium text-slate-600 dark:text-slate-600">
+                      <div className="rounded-lg px-2.5 py-2 font-medium text-slate-600 dark:text-neutral-300">
                         Audit Verifier
                       </div>
-                      <div className="pt-3 text-[10px] font-semibold uppercase tracking-wider text-slate-600">
+                      <div className="pt-3 text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-300">
                         Exports
                       </div>
-                      <div className="rounded-lg px-2.5 py-1.5 text-slate-500 dark:text-slate-600">
+                      <div className="rounded-lg px-2.5 py-1.5 text-slate-500 dark:text-neutral-300">
                         GAAP / IFRS CSV
                       </div>
-                      <div className="rounded-lg px-2.5 py-1.5 text-slate-500 dark:text-slate-600">
+                      <div className="rounded-lg px-2.5 py-1.5 text-slate-500 dark:text-neutral-300">
                         Salted JSON Proof
                       </div>
                     </div>
@@ -242,7 +242,7 @@ export function LandingPage() {
 
                     <div className="mt-4 grid grid-cols-3 gap-2.5">
                       <div className="rounded-2xl bg-[#f5f8ff] p-3 dark:bg-[#171717]">
-                        <p className="text-[11px] font-medium text-slate-500 dark:text-slate-600">
+                        <p className="text-[11px] font-medium text-slate-500 dark:text-neutral-300">
                           Spot NAV
                         </p>
                         <p className="mt-1 text-base font-semibold tabular-nums text-slate-900 dark:text-white">
@@ -254,7 +254,7 @@ export function LandingPage() {
                         <p className="mt-1 text-base font-semibold tabular-nums">$36.91M</p>
                       </div>
                       <div className="rounded-2xl bg-[#f5f8ff] p-3 dark:bg-[#171717]">
-                        <p className="text-[11px] font-medium text-slate-500 dark:text-slate-600">
+                        <p className="text-[11px] font-medium text-slate-500 dark:text-neutral-300">
                           Haircut
                         </p>
                         <p className="mt-1 text-base font-semibold tabular-nums text-rose-600 dark:text-rose-400">
@@ -284,7 +284,7 @@ export function LandingPage() {
                             </span>
                           </div>
                           <div className="flex items-center gap-3 tabular-nums">
-                            <span className="text-slate-500 dark:text-slate-600">{row.spot}</span>
+                            <span className="text-slate-500 dark:text-neutral-300">{row.spot}</span>
                             <span className="font-semibold text-slate-900 dark:text-white">
                               {row.larv}
                             </span>
@@ -330,7 +330,7 @@ export function LandingPage() {
             </h2>
           </div>
           <div className="md:col-span-5">
-            <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-600">
+            <p className="text-sm leading-relaxed text-slate-600 dark:text-neutral-300">
               Standard portfolio trackers assume infinite liquidity and zero lockups. Fairbook
               applies GAAP fair-value hierarchy rules and real DEX depth to every wallet.
             </p>
@@ -383,7 +383,7 @@ export function LandingPage() {
           <h2 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
             Features Built for Audit Readiness
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-600">
+          <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-neutral-300">
             Every calculation runs transparently from CoinGecko Analyst pools and Helius DAS
             balances, with deterministic exports ready for CPA review.
           </p>
@@ -399,21 +399,21 @@ export function LandingPage() {
                   <p className="mt-1 text-lg font-semibold tabular-nums text-slate-900 dark:text-white">
                     $35.81M
                   </p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-600">Active liquid pools</p>
+                  <p className="text-[11px] text-slate-500 dark:text-neutral-300">Active liquid pools</p>
                 </div>
                 <div className="rounded-xl bg-white p-3.5 ring-1 ring-slate-200/70 dark:bg-[#1f1f1f] dark:ring-slate-800">
                   <p className="text-xs font-semibold text-amber-700 dark:text-amber-400">Level 2</p>
                   <p className="mt-1 text-lg font-semibold tabular-nums text-slate-900 dark:text-white">
                     $1.10M
                   </p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-600">Thin / off-hours</p>
+                  <p className="text-[11px] text-slate-500 dark:text-neutral-300">Thin / off-hours</p>
                 </div>
                 <div className="rounded-xl bg-white p-3.5 ring-1 ring-slate-200/70 dark:bg-[#1f1f1f] dark:ring-slate-800">
                   <p className="text-xs font-semibold text-rose-700 dark:text-rose-400">Level 3</p>
                   <p className="mt-1 text-lg font-semibold tabular-nums text-slate-900 dark:text-white">
                     $0.00M
                   </p>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-600">Locked / illiquid</p>
+                  <p className="text-[11px] text-slate-500 dark:text-neutral-300">Locked / illiquid</p>
                 </div>
               </div>
             </div>
@@ -421,7 +421,7 @@ export function LandingPage() {
               <h3 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
                 ASC 820 Fair-Value Classification
               </h3>
-              <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-600">
+              <p className="mt-1.5 text-sm text-slate-600 dark:text-neutral-300">
                 Assigns Level 1, Level 2, or Level 3 per asset based on principal-market pool
                 liquidity, anomalous-trade ratios, and lock status.
               </p>
@@ -453,7 +453,7 @@ export function LandingPage() {
               <h3 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
                 Spot-to-LARV Waterfall &amp; Instant Toggles
               </h3>
-              <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-600">
+              <p className="mt-1.5 text-sm text-slate-600 dark:text-neutral-300">
                 Inspect slippage and DLOM deductions per asset, and toggle lock assumptions or
                 weekend NYSE closes in under 50ms client-side.
               </p>
@@ -467,7 +467,7 @@ export function LandingPage() {
             <div className="flex items-center justify-between rounded-2xl bg-[#f5f8ff] px-4 py-5 text-xs dark:bg-[#171717]">
               <div>
                 <p className="font-semibold text-slate-900 dark:text-white">FIFO &amp; Weighted Avg</p>
-                <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-600">
+                <p className="mt-0.5 text-[11px] text-slate-500 dark:text-neutral-300">
                   FL-001 DEX Gate Active
                 </p>
               </div>
@@ -479,7 +479,7 @@ export function LandingPage() {
               <h3 className="text-base font-semibold text-slate-900 dark:text-white">
                 LP Cost-Basis Reconciler
               </h3>
-              <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-600">
+              <p className="mt-1.5 text-sm text-slate-600 dark:text-neutral-300">
                 Reconcile lot accounting across verified Raydium, Orca, and Meteora pools without
                 silent estimation.
               </p>
@@ -502,7 +502,7 @@ export function LandingPage() {
               <h3 className="text-base font-semibold text-slate-900 dark:text-white">
                 GAAP / IFRS Exports
               </h3>
-              <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-600">
+              <p className="mt-1.5 text-sm text-slate-600 dark:text-neutral-300">
                 Download structured CSV workpapers, canonical JSON Proof bundles, or print-ready PDF
                 schedules in one click.
               </p>
@@ -513,7 +513,7 @@ export function LandingPage() {
             <div className="flex items-center justify-between rounded-2xl bg-[#f5f8ff] px-4 py-5 text-xs dark:bg-[#171717]">
               <div>
                 <p className="font-semibold text-slate-900 dark:text-white">SHA-256 Merkle Root</p>
-                <p className="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-600">
+                <p className="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-neutral-300">
                   9f4a...c81e
                 </p>
               </div>
@@ -525,7 +525,7 @@ export function LandingPage() {
               <h3 className="text-base font-semibold text-slate-900 dark:text-white">
                 1-Byte Tamper Verifier
               </h3>
-              <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-600">
+              <p className="mt-1.5 text-sm text-slate-600 dark:text-neutral-300">
                 Check any Fairbook JSON Proof against its Solana Mainnet Memo signature for
                 bit-for-bit integrity.
               </p>
@@ -539,7 +539,7 @@ export function LandingPage() {
         <h2 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
           Connect with the Solana data stack
         </h2>
-        <p className="mx-auto mt-3 max-w-xl text-sm text-slate-600 dark:text-slate-600">
+        <p className="mx-auto mt-3 max-w-xl text-sm text-slate-600 dark:text-neutral-300">
           Live pricing, pool liquidity, anomalous-trade feeds, and wallet asset indexes flow into a
           single SQLite-cached valuation pipeline.
         </p>
@@ -577,7 +577,7 @@ export function LandingPage() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200/80 bg-white shadow-xs dark:border-[#333333] dark:bg-[#1f1f1f]">
                   <IntegrationBadge item={item} />
                 </div>
-                <span className="text-[11px] font-medium text-slate-500 dark:text-slate-600">
+                <span className="text-[11px] font-medium text-slate-500 dark:text-neutral-300">
                   {item.name}
                 </span>
               </div>
@@ -605,7 +605,7 @@ export function LandingPage() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200/80 bg-white shadow-xs dark:border-[#333333] dark:bg-[#1f1f1f]">
                   <IntegrationBadge item={item} />
                 </div>
-                <span className="text-[11px] font-medium text-slate-500 dark:text-slate-600">
+                <span className="text-[11px] font-medium text-slate-500 dark:text-neutral-300">
                   {item.name}
                 </span>
               </div>
@@ -620,7 +620,7 @@ export function LandingPage() {
           <h2 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
             Open Access &amp; Institutional Roadmap
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm text-slate-600 dark:text-slate-600">
+          <p className="mx-auto mt-3 max-w-lg text-sm text-slate-600 dark:text-neutral-300">
             Every P1 valuation, export, and attestation feature is live today. Institutional
             multi-entity workflows are queued for P2.
           </p>
@@ -656,7 +656,7 @@ export function LandingPage() {
             <h3 className="text-xl font-semibold text-slate-900 dark:text-white">
               DAO Audit Workstation
             </h3>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-600">
+            <p className="mt-2 text-sm text-slate-600 dark:text-neutral-300">
               Full ASC 820 classification, LARV haircuts, LP cost-basis reconciliation, and Solana
               Mainnet Memo attestation.
             </p>
@@ -685,7 +685,7 @@ export function LandingPage() {
             <h3 className="text-xl font-semibold text-slate-900 dark:text-white">
               Institutional Governance
             </h3>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-600">
+            <p className="mt-2 text-sm text-slate-600 dark:text-neutral-300">
               Built for protocol foundations, multi-sig sub-DAOs, and accounting firms managing
               quarter-end close across wallets.
             </p>
@@ -696,7 +696,7 @@ export function LandingPage() {
               >
                 Read Technical Docs
               </Link>
-              <span className="text-sm font-semibold text-slate-500 dark:text-slate-600">
+              <span className="text-sm font-semibold text-slate-500 dark:text-neutral-300">
                 P2 Roadmap
               </span>
             </div>
@@ -718,7 +718,7 @@ export function LandingPage() {
           <h2 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
             Designed for every seat at the treasury table
           </h2>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-600">
+          <p className="mt-2 text-sm text-slate-600 dark:text-neutral-300">
             Clear workpapers for stewards, auditors, delegates, and risk committees.
           </p>
         </div>
@@ -806,7 +806,7 @@ export function LandingPage() {
           <h2 className="text-3xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
             Your questions answered
           </h2>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-600">
+          <p className="mt-2 text-sm text-slate-600 dark:text-neutral-300">
             Key methodology, custody, and accounting scope answers for treasury teams.
           </p>
         </div>
@@ -857,7 +857,7 @@ export function LandingPage() {
                     </span>
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-600">
+                    <div className="px-5 pb-4 text-sm leading-relaxed text-slate-600 dark:text-neutral-300">
                       {faq.a}
                     </div>
                   )}

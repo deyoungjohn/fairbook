@@ -139,7 +139,7 @@ export function LarvWaterfallChart({ waterfall }: LarvWaterfallChartProps) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-base font-semibold text-slate-900 dark:text-white">Spot-vs.-LARV Waterfall Bridge</h2>
-          <p className="text-xs text-slate-500 dark:text-slate-600">
+          <p className="text-xs text-slate-500 dark:text-neutral-300">
             Decomposes headline Spot NAV into Liquidity-Adjusted Realizable Value across ASC 820 tiers.
           </p>
         </div>
@@ -255,7 +255,7 @@ export function LarvWaterfallChart({ waterfall }: LarvWaterfallChartProps) {
                   x={x + barWidth / 2}
                   y={topPad + chartHeight + 30}
                   textAnchor="middle"
-                  className="fill-slate-500 text-[9px]"
+                  className="fill-slate-600 dark:fill-neutral-300 text-[9px]"
                 >
                   {`${pctOfGross.toFixed(1)}%`}
                 </text>

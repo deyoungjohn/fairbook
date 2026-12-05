@@ -3,14 +3,14 @@ import { BrandMark } from '@/components/BrandMark';
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-slate-200 bg-white text-slate-600 dark:border-[#333333] dark:bg-[#1f1f1f] dark:text-slate-600">
+    <footer className="border-t border-slate-200 bg-white text-slate-600 dark:border-[#333333] dark:bg-[#1f1f1f] dark:text-neutral-300">
       <div className="mx-auto max-w-[1200px] px-6 py-14">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-4 space-y-4">
             <Link href="/" className="inline-flex items-center" aria-label="Fairbook Home">
               <BrandMark size="sm" />
             </Link>
-            <p className="max-w-xs text-sm leading-relaxed text-slate-600 dark:text-slate-600">
+            <p className="max-w-xs text-sm leading-relaxed text-slate-600 dark:text-neutral-300">
               Audit-grade FASB ASU 2023-08 / ASC 820 fair-value classification, LARV liquidity
               haircuts, and Solana Memo NAV attestation for DAO treasuries.
             </p>
@@ -89,7 +89,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 dark:border-[#333333] dark:text-slate-600 md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 dark:border-[#333333] dark:text-neutral-300 md:flex-row md:items-center md:justify-between">
           <p>
             Fairbook is an audit-preparation and valuation-analytics tool, not a CPA firm or formal
             audit opinion.

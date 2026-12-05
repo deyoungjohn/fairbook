@@ -45,7 +45,7 @@ export function HoldingsAsc820Table({
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 dark:border-[#333333] pb-4">
         <div>
           <h2 className="text-base font-semibold text-slate-900 dark:text-white">ASC 820 Holdings Classification</h2>
-          <p className="text-xs text-slate-500 dark:text-slate-600">
+          <p className="text-xs text-slate-500 dark:text-neutral-300">
             Toggle contractual lockups for instant client-side Level 3 &amp; LARV recomputation.
           </p>
         </div>
@@ -57,7 +57,7 @@ export function HoldingsAsc820Table({
             className={`rounded-md px-3 py-1.5 font-medium transition ${
               activeTab === 'active'
                 ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white'
-                : 'text-slate-500 dark:text-slate-600 hover:text-slate-700 dark:text-slate-200'
+                : 'text-slate-500 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             Active Holdings ({valuedHoldings.length})
@@ -68,7 +68,7 @@ export function HoldingsAsc820Table({
             className={`rounded-md px-3 py-1.5 font-medium transition ${
               activeTab === 'dust'
                 ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white'
-                : 'text-slate-500 dark:text-slate-600 hover:text-slate-700 dark:text-slate-200'
+                : 'text-slate-500 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             Quarantined Spam / Dust ({quarantinedDust.length})
@@ -79,7 +79,7 @@ export function HoldingsAsc820Table({
       <div className="mt-4 overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-slate-200/80 dark:border-[#333333] text-xs uppercase tracking-wider text-slate-500 dark:text-slate-600">
+            <tr className="border-b border-slate-200/80 dark:border-[#333333] text-xs uppercase tracking-wider text-slate-500 dark:text-neutral-300">
               <th className="pb-3 pr-4">Asset</th>
               <th className="pb-3 pr-4 text-right">Quantity</th>
               <th className="pb-3 pr-4 text-right">Spot NAV</th>
@@ -94,7 +94,7 @@ export function HoldingsAsc820Table({
           <tbody className="divide-y divide-slate-100 dark:divide-[#2e2e2e]/70">
             {rows.length === 0 ? (
               <tr>
-                <td colSpan={9} className="py-8 text-center text-xs text-slate-500 dark:text-slate-600">
+                <td colSpan={9} className="py-8 text-center text-xs text-slate-500 dark:text-neutral-300">
                   No holdings in this bucket.
                 </td>
               </tr>
@@ -127,8 +127,8 @@ export function HoldingsAsc820Table({
                           </span>
                         )}
                       </div>
-                      <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-600">{h.name}</div>
-                      <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-600">{h.classificationNote}</div>
+                      <div className="mt-0.5 text-xs text-slate-500 dark:text-neutral-300">{h.name}</div>
+                      <div className="mt-1 text-[11px] text-slate-500 dark:text-neutral-300">{h.classificationNote}</div>
                     </td>
                     <td className="py-3 pr-4 text-right text-xs tabular-nums text-slate-700 dark:text-slate-200">
                       {h.uiAmount.toLocaleString('en-US', { maximumFractionDigits: 4 })}
@@ -155,7 +155,7 @@ export function HoldingsAsc820Table({
                           </span>
                         )}
                         {!h.isAnomalous && !isOffHoursDowngrade && (
-                          <span className="text-xs text-slate-500">—</span>
+                          <span className="text-xs text-slate-600 dark:text-neutral-300">—</span>
                         )}
                       </div>
                     </td>
@@ -167,7 +167,7 @@ export function HoldingsAsc820Table({
                     </td>
                     <td className="py-3 text-right">
                       {h.isDustQuarantined ? (
-                        <span className="text-xs text-slate-500">Quarantined</span>
+                        <span className="text-xs text-slate-600 dark:text-neutral-300">Quarantined</span>
                       ) : (
                         <div className="inline-flex items-center justify-end gap-2">
                           <span className="text-[11px] font-medium text-slate-500 dark:text-neutral-400">

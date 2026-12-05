@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { DateTimeWheelPicker } from '@/components/DateTimeWheelPicker';
 import { DEMO_LP_FIXTURES } from '@/lib/demo-treasury';
 import { calculateLpCostBasis } from '@/lib/lp-cost-basis';
 import type { CostBasisMethod, LpCostBasisSummary, LpPricingSource, NormalizedLpEvent } from '@/lib/types';
@@ -129,7 +130,7 @@ export function LpCostBasisTable({
             <h2 className="text-base font-semibold text-slate-900 dark:text-white">DEX-Gated LP Cost-Basis Reconciler</h2>
             <PricingSourcePill source={summary.pricingSource} />
           </div>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-600">{summary.scopeNote}</p>
+          <p className="mt-1 text-xs text-slate-500 dark:text-neutral-300">{summary.scopeNote}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -140,7 +141,7 @@ export function LpCostBasisTable({
               className={`rounded-md px-3 py-1.5 font-medium transition ${
                 method === 'fifo'
                   ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
-                  : 'text-slate-500 dark:text-slate-600 hover:text-slate-700 dark:text-slate-200'
+                  : 'text-slate-500 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               FIFO
@@ -151,7 +152,7 @@ export function LpCostBasisTable({
               className={`rounded-md px-3 py-1.5 font-medium transition ${
                 method === 'weighted_avg'
                   ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
-                  : 'text-slate-500 dark:text-slate-600 hover:text-slate-700 dark:text-slate-200'
+                  : 'text-slate-500 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               Weighted Average
@@ -162,7 +163,7 @@ export function LpCostBasisTable({
 
       {/* Quick Demo Toggle Buttons */}
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="text-slate-500 dark:text-slate-600">Demo LP Positions:</span>
+        <span className="text-slate-500 dark:text-neutral-300">Demo LP Positions:</span>
         {DEMO_LP_FIXTURES.map((fixture, idx) => (
           <button
             key={fixture.label}
@@ -185,7 +186,7 @@ export function LpCostBasisTable({
         className="grid grid-cols-1 gap-3 rounded-lg border border-slate-200/80 dark:border-[#333333] bg-[#f5f8ff] dark:bg-slate-950/60 p-4 sm:grid-cols-5"
       >
         <div className="sm:col-span-2">
-          <label className="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-600">
+          <label className="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-neutral-300">
             Pool Address
           </label>
           <input
@@ -197,7 +198,7 @@ export function LpCostBasisTable({
           />
         </div>
         <div>
-          <label className="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-600">DEX</label>
+          <label className="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-neutral-300">DEX</label>
           <select
             value={dexId}
             onChange={(e) => setDexId(e.target.value)}
@@ -211,19 +212,20 @@ export function LpCostBasisTable({
           </select>
         </div>
         <div>
-          <label className="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-600">
+          <label className="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-neutral-300">
             First Deposit (UTC)
           </label>
-          <input
-            type="date"
+          <DateTimeWheelPicker
             value={firstDepositDate}
-            onChange={(e) => setFirstDepositDate(e.target.value)}
-            className="mt-1 w-full rounded-md border border-slate-200 dark:border-[#333333] bg-[#f5f8ff] dark:bg-[#171717] px-2.5 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:border-emerald-500 focus:outline-none"
+            onChange={setFirstDepositDate}
+            includeTime={false}
+            label="First Deposit (UTC)"
+            className="mt-1 w-full"
           />
         </div>
         <div className="flex items-end gap-2">
           <div className="flex-1">
-            <label className="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-600">
+            <label className="block text-[11px] uppercase tracking-wider text-slate-500 dark:text-neutral-300">
               Current USD
             </label>
             <input
@@ -254,25 +256,25 @@ export function LpCostBasisTable({
       {/* LP KPI Strip */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
         <div className="rounded-lg border border-slate-200/80 dark:border-[#333333] bg-[#f5f8ff] dark:bg-slate-950/60 p-3">
-          <div className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-600">Total Added</div>
+          <div className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-neutral-300">Total Added</div>
           <div className="mt-1 text-sm font-semibold tabular-nums text-slate-900 dark:text-white">
             {fmtUsd(summary.totalAddedUsd)}
           </div>
         </div>
         <div className="rounded-lg border border-slate-200/80 dark:border-[#333333] bg-[#f5f8ff] dark:bg-slate-950/60 p-3">
-          <div className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-600">Total Removed</div>
+          <div className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-neutral-300">Total Removed</div>
           <div className="mt-1 text-sm font-semibold tabular-nums text-slate-900 dark:text-white">
             {fmtUsd(summary.totalRemovedUsd)}
           </div>
         </div>
         <div className="rounded-lg border border-slate-200/80 dark:border-[#333333] bg-[#f5f8ff] dark:bg-slate-950/60 p-3">
-          <div className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-600">Remaining Basis</div>
+          <div className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-neutral-300">Remaining Basis</div>
           <div className="mt-1 text-sm font-semibold tabular-nums text-[#0f68cc] dark:text-[#2a8ffa]">
             {fmtUsd(summary.remainingCostBasisUsd)}
           </div>
         </div>
         <div className="rounded-lg border border-slate-200/80 dark:border-[#333333] bg-[#f5f8ff] dark:bg-slate-950/60 p-3">
-          <div className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-600">Realized PnL</div>
+          <div className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-neutral-300">Realized PnL</div>
           <div
             className={`mt-1 text-sm font-semibold tabular-nums ${
               summary.realizedPnlUsd >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-400'
@@ -282,7 +284,7 @@ export function LpCostBasisTable({
           </div>
         </div>
         <div className="rounded-lg border border-slate-200/80 dark:border-[#333333] bg-[#f5f8ff] dark:bg-slate-950/60 p-3">
-          <div className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-600">Unrealized PnL</div>
+          <div className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-neutral-300">Unrealized PnL</div>
           <div
             className={`mt-1 text-sm font-semibold tabular-nums ${
               (summary.unrealizedPnlUsd ?? 0) >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-400'
@@ -297,7 +299,7 @@ export function LpCostBasisTable({
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-slate-200/80 dark:border-[#333333] text-xs uppercase tracking-wider text-slate-500 dark:text-slate-600">
+            <tr className="border-b border-slate-200/80 dark:border-[#333333] text-xs uppercase tracking-wider text-slate-500 dark:text-neutral-300">
               <th className="pb-3 pr-4">Timestamp (UTC)</th>
               <th className="pb-3 pr-4">Kind</th>
               <th className="pb-3 pr-4 text-right">Token A</th>
@@ -310,7 +312,7 @@ export function LpCostBasisTable({
           <tbody className="divide-y divide-slate-100 dark:divide-[#2e2e2e]/70">
             {summary.events.length === 0 ? (
               <tr>
-                <td colSpan={7} className="py-6 text-center text-xs text-slate-500 dark:text-slate-600">
+                <td colSpan={7} className="py-6 text-center text-xs text-slate-500 dark:text-neutral-300">
                   No LP events found for this pool and wallet.
                 </td>
               </tr>

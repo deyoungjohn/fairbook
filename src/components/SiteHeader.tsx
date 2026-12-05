@@ -65,7 +65,7 @@ export function SiteHeader({ mode }: SiteHeaderProps) {
                 href={item.href}
                 className={`whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
                   scrolled
-                    ? 'text-slate-700 hover:bg-white hover:text-[#0f68cc] dark:text-[#2a8ffa] dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white'
+                    ? 'text-slate-700 hover:bg-white hover:text-[#0f68cc] dark:text-neutral-100 dark:hover:bg-slate-800 dark:hover:text-white'
                     : 'text-white/95 hover:bg-white/15 hover:text-white'
                 }`}
               >

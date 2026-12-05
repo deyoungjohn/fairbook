@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { PublicKey } from '@solana/web3.js';
@@ -32,6 +32,33 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
   const [sortKey, setSortKey] = useState<SortKey>('spotUsd');
   const [sortDesc, setSortDesc] = useState(true);
   const [copiedInsight, setCopiedInsight] = useState(false);
+
+  // Smooth expandable row state (CSS Grid 0fr -> 1fr with lazy mount + double-rAF)
+  const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set());
+  const [everOpened, setEverOpened] = useState<ReadonlySet<string>>(() => new Set());
+
+  function toggleRow(id: string) {
+    const isCurrentlyOpen = open.has(id);
+    if (isCurrentlyOpen) {
+      setOpen((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
+      return;
+    }
+
+    if (!everOpened.has(id)) {
+      setEverOpened((prev) => new Set(prev).add(id));
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setOpen((prev) => new Set(prev).add(id));
+        });
+      });
+    } else {
+      setOpen((prev) => new Set(prev).add(id));
+    }
+  }
 
   const featuredSamples = useMemo(() => initialData.daos.slice(0, 3), [initialData.daos]);
 
@@ -277,24 +304,24 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
         )}
       </div>
 
-      {/* Tab 1: Solana DAO Treasuries Table */}
+      {/* Tab 1: Solana DAO Treasuries — Clean 5-Column Smooth Expandable Table */}
       {activeTab === 'daos' ? (
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
-          <table className="w-full text-left text-sm">
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
+          <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-600 dark:border-[#333333] dark:text-neutral-300">
-                <th className="pb-3 pr-4 font-semibold">Treasury</th>
-                <th className="pb-3 pr-4 text-right font-semibold">Sticker Value</th>
-                <th className="pb-3 pr-4 text-right font-semibold">Realizable (LARV)</th>
-                <th className="pb-3 pr-4 text-right font-semibold">Haircut</th>
-                <th className="pb-3 pr-4 font-semibold">Spendable Ratio</th>
-                <th className="pb-3 pr-4 font-semibold">Reliability (L1/L2/L3)</th>
-                <th className="pb-3 pr-4 text-center font-semibold">Risk Flags</th>
-                <th className="pb-3 text-right font-semibold">Action</th>
+                <th className="w-12 py-4 pl-6 pr-2 font-semibold" aria-label="Expand details" />
+                <th className="px-4 py-4 font-semibold">Treasury</th>
+                <th className="px-4 py-4 text-right font-semibold">Sticker Value</th>
+                <th className="px-4 py-4 text-right font-semibold">Realizable (LARV)</th>
+                <th className="px-4 py-4 text-right font-semibold">Haircut</th>
+                <th className="py-4 pl-4 pr-6 text-right font-semibold">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200/80 dark:divide-[#2e2e2e]">
+            <tbody>
               {sortedDaos.map((dao) => {
+                const isOpen = open.has(dao.address);
+                const isMounted = everOpened.has(dao.address);
                 const ratioPct = dao.realizableRatio * 100;
                 const ratioBarColor =
                   ratioPct >= 90
@@ -302,89 +329,196 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
                     : ratioPct >= 75
                       ? 'bg-amber-500'
                       : 'bg-rose-500';
+                const iconPath = getDaoIconPath(dao.label);
 
                 return (
-                  <tr
-                    key={dao.address}
-                    className="transition-colors hover:bg-[#f5f8ff]/70 dark:hover:bg-[#262626]"
-                  >
-                    <td className="py-3.5 pr-4">
-                      <div className="flex items-center gap-2.5">
-                        {getDaoIconPath(dao.label) && (
-                          /* eslint-disable-next-line @next/next/no-img-element */
-                          <img
-                            src={getDaoIconPath(dao.label)!}
-                            alt={dao.label}
-                            className="h-6 w-6 shrink-0 rounded-full object-contain"
-                          />
-                        )}
-                        <div className="font-semibold text-slate-900 dark:text-white">
-                          {dao.label}
+                  <Fragment key={dao.address}>
+                    <tr
+                      onClick={(e) => {
+                        if (
+                          (e.target as HTMLElement).closest(
+                            'a,button,input,select,textarea,[role=button]',
+                          )
+                        ) {
+                          return;
+                        }
+                        toggleRow(dao.address);
+                      }}
+                      className={`cursor-pointer transition-colors hover:bg-[#f5f8ff]/80 dark:hover:bg-[#262626] ${
+                        isOpen
+                          ? 'bg-[#f5f8ff]/50 dark:bg-[#242424]'
+                          : 'border-b border-slate-200/80 dark:border-[#2e2e2e]'
+                      }`}
+                    >
+                      <td className="py-4 pl-6 pr-2">
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          aria-label={isOpen ? `Collapse ${dao.label}` : `Expand ${dao.label}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleRow(dao.address);
+                          }}
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-200/70 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2a8ffa] dark:text-neutral-300 dark:hover:bg-white/10 dark:hover:text-white"
+                        >
+                          <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className={`transition-transform duration-200 ease-[var(--ease)] motion-reduce:transition-none ${
+                              isOpen ? 'rotate-90 text-[#0f68cc] dark:text-[#2a8ffa]' : ''
+                            }`}
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6" />
+                          </svg>
+                        </button>
+                      </td>
+
+                      <td className="px-4 py-4">
+                        <div className="flex items-center gap-3">
+                          {iconPath && (
+                            /* eslint-disable-next-line @next/next/no-img-element */
+                            <img
+                              src={iconPath}
+                              alt={dao.label}
+                              className="h-7 w-7 shrink-0 rounded-full object-contain"
+                            />
+                          )}
+                          <div>
+                            <div className="font-semibold text-slate-900 dark:text-white">
+                              {dao.label}
+                            </div>
+                            <div className="mt-0.5 text-xs text-slate-600 dark:text-neutral-300">
+                              {dao.category}
+                            </div>
+                          </div>
                         </div>
-                      </div>
-                      <div className="mt-1 flex items-center gap-2 text-xs">
-                        <span className="rounded-md bg-[#f5f8ff] px-2 py-0.5 text-[11px] font-medium text-slate-700 dark:bg-[#171717] dark:text-neutral-300">
-                          {dao.category}
-                        </span>
-                        <code className="font-mono text-[11px] text-slate-600 dark:text-neutral-400">
-                          {dao.address.slice(0, 6)}...{dao.address.slice(-4)}
-                        </code>
-                      </div>
-                    </td>
-                    <td className="py-3.5 pr-4 text-right text-xs tabular-nums text-slate-800 dark:text-neutral-200">
-                      {fmtCompactUsd(dao.spotUsd)}
-                    </td>
-                    <td className="py-3.5 pr-4 text-right text-xs font-semibold tabular-nums text-[#0f68cc] dark:text-[#2a8ffa]">
-                      {fmtCompactUsd(dao.larvUsd)}
-                    </td>
-                    <td className="py-3.5 pr-4 text-right text-xs font-medium tabular-nums text-rose-700 dark:text-rose-400">
-                      -{(dao.haircutPct * 100).toFixed(1)}%
-                    </td>
-                    <td className="py-3.5 pr-4">
-                      <div className="flex items-center gap-2">
-                        <div className="h-2 w-24 overflow-hidden rounded-full bg-slate-200 dark:bg-[#171717]">
-                          <div
-                            style={{ width: `${Math.min(100, Math.max(0, ratioPct))}%` }}
-                            className={`h-full ${ratioBarColor}`}
-                          />
+                      </td>
+
+                      <td className="px-4 py-4 text-right text-sm tabular-nums text-slate-800 dark:text-neutral-200">
+                        {fmtCompactUsd(dao.spotUsd)}
+                      </td>
+
+                      <td className="px-4 py-4 text-right text-sm font-semibold tabular-nums text-[#0f68cc] dark:text-[#2a8ffa]">
+                        {fmtCompactUsd(dao.larvUsd)}
+                      </td>
+
+                      <td className="px-4 py-4 text-right text-sm font-medium tabular-nums text-rose-700 dark:text-rose-400">
+                        -{(dao.haircutPct * 100).toFixed(1)}%
+                      </td>
+
+                      <td className="py-4 pl-4 pr-6 text-right">
+                        <Link
+                          href={`/app/workstation/${dao.address}`}
+                          className="inline-flex whitespace-nowrap rounded-lg border border-slate-400 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:border-[#146fd6] hover:bg-[#146fd6] hover:text-white dark:border-[#6b7280] dark:bg-[#171717] dark:text-neutral-100 dark:hover:border-[#146fd6] dark:hover:bg-[#146fd6]"
+                        >
+                          Open Audit
+                        </Link>
+                      </td>
+                    </tr>
+
+                    {/* Smooth CSS-Grid 0fr -> 1fr Expandable Detail Row */}
+                    <tr
+                      className={
+                        isOpen ? 'border-b border-slate-200/80 dark:border-[#2e2e2e]' : ''
+                      }
+                    >
+                      <td colSpan={6} className="p-0">
+                        <div
+                          className={`grid transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease)] motion-reduce:transition-none ${
+                            isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                          }`}
+                        >
+                          <div className="min-h-0 overflow-hidden">
+                            {isMounted && (
+                              <div className="px-6 pb-5 pt-2">
+                                <div className="grid grid-cols-1 gap-4 rounded-xl border border-slate-200/80 bg-[#f5f8ff] p-4 sm:grid-cols-2 lg:grid-cols-4 dark:border-[#2e2e2e] dark:bg-[#171717]">
+                                  <div>
+                                    <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-300">
+                                      Spendable Ratio
+                                    </div>
+                                    <div className="mt-2 flex items-center gap-2.5">
+                                      <div className="h-2 w-24 overflow-hidden rounded-full bg-slate-200 dark:bg-[#2a2a2a]">
+                                        <div
+                                          style={{
+                                            width: `${Math.min(100, Math.max(0, ratioPct))}%`,
+                                          }}
+                                          className={`h-full ${ratioBarColor}`}
+                                        />
+                                      </div>
+                                      <span className="text-xs font-semibold tabular-nums text-slate-900 dark:text-white">
+                                        {ratioPct.toFixed(1)}%
+                                      </span>
+                                    </div>
+                                  </div>
+
+                                  <div>
+                                    <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-300">
+                                      Reliability (ASC 820 L1/L2/L3)
+                                    </div>
+                                    <div
+                                      className="mt-2 flex h-2.5 w-32 overflow-hidden rounded-full bg-slate-200 dark:bg-[#2a2a2a]"
+                                      title={`Level 1: ${dao.level1Pct.toFixed(0)}% / Level 2: ${dao.level2Pct.toFixed(0)}% / Level 3: ${dao.level3Pct.toFixed(0)}%`}
+                                    >
+                                      <div
+                                        style={{ width: `${dao.level1Pct}%` }}
+                                        className="bg-emerald-500"
+                                      />
+                                      <div
+                                        style={{ width: `${dao.level2Pct}%` }}
+                                        className="bg-amber-500"
+                                      />
+                                      <div
+                                        style={{ width: `${dao.level3Pct}%` }}
+                                        className="bg-rose-500"
+                                      />
+                                    </div>
+                                    <div className="mt-1 text-xs tabular-nums text-slate-700 dark:text-neutral-300">
+                                      L1 {dao.level1Pct.toFixed(0)}% · L2 {dao.level2Pct.toFixed(0)}
+                                      % · L3 {dao.level3Pct.toFixed(0)}%
+                                    </div>
+                                  </div>
+
+                                  <div>
+                                    <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-300">
+                                      Risk Flags
+                                    </div>
+                                    <div className="mt-2">
+                                      {dao.anomalousFlags > 0 ? (
+                                        <span className="inline-flex rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700 ring-1 ring-rose-300 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-500/40">
+                                          {dao.anomalousFlags} flag
+                                          {dao.anomalousFlags > 1 ? 's' : ''}
+                                        </span>
+                                      ) : (
+                                        <span className="inline-flex rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-300 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/40">
+                                          0 anomalies
+                                        </span>
+                                      )}
+                                    </div>
+                                  </div>
+
+                                  <div>
+                                    <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-300">
+                                      Treasury Address
+                                    </div>
+                                    <code className="mt-2 block break-all font-mono text-[11px] text-slate-800 dark:text-neutral-200">
+                                      {dao.address}
+                                    </code>
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+                          </div>
                         </div>
-                        <span className="text-xs tabular-nums text-slate-800 dark:text-neutral-200">
-                          {ratioPct.toFixed(1)}%
-                        </span>
-                      </div>
-                    </td>
-                    <td className="py-3.5 pr-4">
-                      <div
-                        className="flex h-2.5 w-28 overflow-hidden rounded-full bg-slate-200 dark:bg-[#171717]"
-                        title={`Level 1: ${dao.level1Pct.toFixed(0)}% / Level 2: ${dao.level2Pct.toFixed(0)}% / Level 3: ${dao.level3Pct.toFixed(0)}%`}
-                      >
-                        <div style={{ width: `${dao.level1Pct}%` }} className="bg-emerald-500" />
-                        <div style={{ width: `${dao.level2Pct}%` }} className="bg-amber-500" />
-                        <div style={{ width: `${dao.level3Pct}%` }} className="bg-rose-500" />
-                      </div>
-                      <div className="mt-1 text-[11px] tabular-nums text-slate-600 dark:text-neutral-300">
-                        {dao.level1Pct.toFixed(0)} / {dao.level2Pct.toFixed(0)} /{' '}
-                        {dao.level3Pct.toFixed(0)}
-                      </div>
-                    </td>
-                    <td className="py-3.5 pr-4 text-center">
-                      {dao.anomalousFlags > 0 ? (
-                        <span className="inline-flex rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700 ring-1 ring-rose-300 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-500/40">
-                          {dao.anomalousFlags} flag{dao.anomalousFlags > 1 ? 's' : ''}
-                        </span>
-                      ) : (
-                        <span className="text-xs text-slate-600 dark:text-neutral-400">0</span>
-                      )}
-                    </td>
-                    <td className="py-3.5 text-right">
-                      <Link
-                        href={`/app/workstation/${dao.address}`}
-                        className="inline-flex rounded-lg border border-slate-400 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:border-[#146fd6] hover:bg-[#146fd6] hover:text-white dark:border-[#6b7280] dark:bg-[#171717] dark:text-neutral-100 dark:hover:border-[#146fd6] dark:hover:bg-[#146fd6]"
-                      >
-                        Open Audit
-                      </Link>
-                    </td>
-                  </tr>
+                      </td>
+                    </tr>
+                  </Fragment>
                 );
               })}
             </tbody>
@@ -426,17 +560,17 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
+          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-[#2e2e2e] dark:bg-[#1f1f1f]">
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-600 dark:border-[#333333] dark:text-neutral-300">
-                  <th className="pb-3 pr-4 font-semibold">Company</th>
-                  <th className="pb-3 pr-4 font-semibold">Ticker</th>
-                  <th className="pb-3 pr-4 font-semibold">Country</th>
-                  <th className="pb-3 pr-4 font-semibold">Asset</th>
-                  <th className="pb-3 pr-4 text-right font-semibold">Total Holdings</th>
-                  <th className="pb-3 pr-4 text-right font-semibold">Current Value (USD)</th>
-                  <th className="pb-3 text-right font-semibold">% Supply</th>
+                  <th className="py-4 pl-6 pr-4 font-semibold">Company</th>
+                  <th className="px-4 py-4 font-semibold">Ticker</th>
+                  <th className="px-4 py-4 font-semibold">Country</th>
+                  <th className="px-4 py-4 font-semibold">Asset</th>
+                  <th className="px-4 py-4 text-right font-semibold">Total Holdings</th>
+                  <th className="px-4 py-4 text-right font-semibold">Current Value (USD)</th>
+                  <th className="py-4 pl-4 pr-6 text-right font-semibold">% Supply</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200/80 dark:divide-[#2e2e2e]">
@@ -445,16 +579,16 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
                     key={`${corp.coinId}-${corp.symbol}-${corp.name}`}
                     className="transition-colors hover:bg-[#f5f8ff]/70 dark:hover:bg-[#262626]"
                   >
-                    <td className="py-3 pr-4 font-semibold text-slate-900 dark:text-white">
+                    <td className="py-4 pl-6 pr-4 font-semibold text-slate-900 dark:text-white">
                       {corp.name}
                     </td>
-                    <td className="py-3 pr-4 text-xs text-slate-700 dark:text-neutral-200">
+                    <td className="px-4 py-4 text-xs text-slate-700 dark:text-neutral-200">
                       {corp.symbol}
                     </td>
-                    <td className="py-3 pr-4 text-xs text-slate-600 dark:text-neutral-300">
+                    <td className="px-4 py-4 text-xs text-slate-600 dark:text-neutral-300">
                       {corp.country}
                     </td>
-                    <td className="py-3 pr-4">
+                    <td className="px-4 py-4">
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase ${
                           corp.coinId === 'solana'
@@ -465,13 +599,13 @@ export function LeaderboardTable({ initialData }: LeaderboardTableProps) {
                         {corp.coinId}
                       </span>
                     </td>
-                    <td className="py-3 pr-4 text-right text-xs tabular-nums text-slate-800 dark:text-neutral-200">
+                    <td className="px-4 py-4 text-right text-xs tabular-nums text-slate-800 dark:text-neutral-200">
                       {corp.totalHoldings.toLocaleString('en-US')}
                     </td>
-                    <td className="py-3 pr-4 text-right text-xs font-semibold tabular-nums text-[#0f68cc] dark:text-[#2a8ffa]">
+                    <td className="px-4 py-4 text-right text-xs font-semibold tabular-nums text-[#0f68cc] dark:text-[#2a8ffa]">
                       {fmtCompactUsd(corp.totalCurrentValueUsd)}
                     </td>
-                    <td className="py-3 text-right text-xs tabular-nums text-slate-700 dark:text-neutral-300">
+                    <td className="py-4 pl-4 pr-6 text-right text-xs tabular-nums text-slate-700 dark:text-neutral-300">
                       {corp.percentageOfTotalSupply.toFixed(3)}%
                     </td>
                   </tr>

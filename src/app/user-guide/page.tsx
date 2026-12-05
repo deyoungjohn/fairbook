@@ -79,7 +79,7 @@ export default function UserGuidePage() {
               User Guide
             </span>
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-600">
+          <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-neutral-300">
             A practical walkthrough for DAO treasury stewards, finance leads, and external auditors
             preparing FASB ASU 2023-08 / ASC 820 fair-value schedules on Solana.
           </p>
