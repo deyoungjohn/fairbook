@@ -10,7 +10,10 @@ export const metadata: Metadata = {
 
 export default function VerifierDefaultPage() {
   return (
-    <AppShell>
+    <AppShell
+      title="Audit Proof Verifier"
+      subtitle="Verify salted Merkle audit packages in your browser against onchain Solana Memo attestations."
+    >
       <AuditVerifier txSig="demo" />
     </AppShell>
   );

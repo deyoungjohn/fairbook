@@ -147,7 +147,7 @@ export default function DocsPage() {
                     <tr className="border-b border-slate-200 text-slate-500 dark:border-[#333333] dark:text-neutral-300">
                       <th className="pb-2.5 pr-4 font-semibold">Endpoint</th>
                       <th className="pb-2.5 pr-4 font-semibold">Role</th>
-                      <th className="pb-2.5 font-semibold text-right">Cache TTL</th>
+                      <th className="pb-2.5 font-semibold text-center">TTL</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-[#2e2e2e]/80">
@@ -157,7 +157,7 @@ export default function DocsPage() {
                           {row.endpoint}
                         </td>
                         <td className="py-3 pr-4 text-slate-600 dark:text-neutral-200">{row.purpose}</td>
-                        <td className="py-3 text-right tabular-nums text-slate-500 dark:text-neutral-300">
+                        <td className="py-3 text-center tabular-nums text-slate-600 dark:text-neutral-300">
                           {row.ttl}
                         </td>
                       </tr>

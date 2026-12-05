@@ -15,17 +15,6 @@ function Bone({ className = '' }: { className?: string }) {
 export function HomePageSkeleton() {
   return (
     <div className="space-y-6" role="status" aria-label="Loading treasury overview">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="space-y-2">
-          <Bone className="h-8 w-52" />
-          <Bone className="h-4 w-96 max-w-full" />
-        </div>
-        <div className="flex items-center gap-2">
-          <Bone className="h-9 w-36 rounded-full" />
-          <Bone className="h-9 w-36 rounded-full" />
-        </div>
-      </div>
-
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
           <div

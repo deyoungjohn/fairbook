@@ -72,7 +72,13 @@ const RESOURCE_NAV = [
   },
 ];
 
-export function AppShell({ children }: { children: ReactNode }) {
+export interface AppShellProps {
+  title?: string;
+  subtitle?: string;
+  children: ReactNode;
+}
+
+export function AppShell({ title, subtitle, children }: AppShellProps) {
   const pathname = usePathname() || '/app';
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -194,12 +200,24 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       )}
 
-      {/* Main App Content Area with Top-Right Connect Wallet Action */}
-      <main className="min-w-0 flex-1 px-5 py-6 sm:px-8 lg:px-10 lg:py-7">
+      {/* Main App Content Area: Page Heading & Connect Wallet Pill on the Exact Same Top Line */}
+      <main className="min-w-0 flex-1 px-5 py-5 sm:px-8 lg:px-10 lg:py-6">
         <div className="mx-auto w-full max-w-[1160px]">
-          <div className="mb-6 hidden items-center justify-end lg:flex">
-            <WalletHeaderButton />
-          </div>
+          <header className="mb-5 flex flex-wrap items-start justify-between gap-4">
+            <div className="min-w-0">
+              {title && (
+                <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+                  {title}
+                </h1>
+              )}
+              {subtitle && (
+                <p className="mt-1 text-sm text-slate-600 dark:text-neutral-300">{subtitle}</p>
+              )}
+            </div>
+            <div className="hidden shrink-0 items-center lg:flex">
+              <WalletHeaderButton />
+            </div>
+          </header>
           {children}
         </div>
       </main>

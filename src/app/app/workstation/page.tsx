@@ -18,7 +18,10 @@ export default function WorkstationDefaultPage() {
   );
 
   return (
-    <AppShell>
+    <AppShell
+      title="Treasury Workstation"
+      subtitle="Inspect ASC 820 fair-value tiers, DEX liquidity haircuts, LP cost basis, and export GAAP workpapers."
+    >
       <TreasuryWorkstation
         address={DEFAULT_WORKSTATION_ADDRESS}
         initialLabel={watchlistEntry?.label ?? 'Marinade Reserve'}
